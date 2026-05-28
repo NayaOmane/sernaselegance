@@ -1,29 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Header } from "@/components/lookbook/Header";
+import { Hero } from "@/components/lookbook/Hero";
+import { ValueRibbons } from "@/components/lookbook/ValueRibbons";
+import { Collection } from "@/components/lookbook/Collection";
+import { OrderModal } from "@/components/lookbook/OrderModal";
+import { Footer } from "@/components/lookbook/Footer";
+import type { Product } from "@/lib/lookbook";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Maison Atelier — Handcrafted Luxury Loafers, Delivered Nationwide" },
+      {
+        name: "description",
+        content:
+          "Handcrafted leather loafers from Maison Atelier. Editorial design, premium leather, nationwide delivery across Ghana with WhatsApp ordering.",
+      },
+      { property: "og:title", content: "Maison Atelier — The Art of the Stride" },
+      {
+        property: "og:description",
+        content: "Luxury handcrafted loafers, delivered nationwide across Ghana.",
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [selected, setSelected] = useState<Product | null>(null);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <Header />
+      <main>
+        <Hero />
+        <ValueRibbons />
+        <Collection onRequest={setSelected} />
+      </main>
+      <Footer />
+      <OrderModal product={selected} onClose={() => setSelected(null)} />
     </div>
   );
 }

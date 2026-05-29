@@ -1,4 +1,4 @@
-import heroImg from "@/assets/hero.jpg";
+import heroImg from "@/assets/hero-2.png";
 
 export function Hero() {
   const scrollTo = (id: string) =>
@@ -8,7 +8,7 @@ export function Hero() {
       <div className="relative h-[78vh] min-h-[560px] w-full overflow-hidden sm:h-[88vh]">
         <img
           src={heroImg}
-          alt="Handcrafted leather loafers displayed in editorial light"
+          alt="Premium leather loafers displayed in editorial light"
           width={1600}
           height={1100}
           fetchPriority="high"
@@ -30,23 +30,23 @@ export function Hero() {
               className="fade-in-up mt-5 max-w-md text-sm leading-relaxed opacity-90 sm:text-base"
               style={{ animationDelay: "240ms" }}
             >
-              Handcrafted loafers engineered for distinction. Delivered nationwide.
+              Premium loafers curated for distinction. Delivered nationwide.
             </p>
             <div
-              className="fade-in-up mt-8 flex flex-wrap gap-3"
+              className="fade-in-up mt-8 flex flex-col sm:flex-row gap-3"
               style={{ animationDelay: "360ms" }}
             >
               <button
                 onClick={() => scrollTo("collection")}
-                className="inline-flex items-center justify-center bg-[#FBF9F6] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                className="w-full sm:w-auto inline-flex items-center justify-center bg-[#FBF9F6] px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 Browse Collection
               </button>
               <button
-                onClick={() => scrollTo("delivery")}
-                className="inline-flex items-center justify-center border border-[#FBF9F6]/70 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#FBF9F6] transition-colors hover:border-[#FBF9F6] hover:bg-[#FBF9F6]/10"
+                onClick={() => scrollTo("how-it-works")}
+                className="w-full sm:w-auto inline-flex items-center justify-center border border-[#FBF9F6]/70 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#FBF9F6] transition-colors hover:border-[#FBF9F6] hover:bg-[#FBF9F6]/10"
               >
-                Track Delivery Policy
+                How It Works
               </button>
             </div>
           </div>

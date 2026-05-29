@@ -2,7 +2,7 @@ import { Scissors, Truck, RefreshCcw } from "lucide-react";
 import { Reveal } from "./Reveal";
 
 const PILLARS = [
-  { icon: Scissors, title: "100% Genuine Leather", sub: "Sourced, cut, and finished by master craftsmen." },
+  { icon: Scissors, title: "100% Genuine Leather", sub: "Curated from premium sources using 100% genuine leather." },
   { icon: Truck, title: "Nationwide Delivery", sub: "Dispatched via premium courier across all 16 regions." },
   { icon: RefreshCcw, title: "48-Hour Size Exchange", sub: "Effortless exchanges within 48 hours of receipt." },
 ];

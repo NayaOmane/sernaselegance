@@ -8,7 +8,7 @@ export function ProductCard({
   onRequest: (p: Product) => void;
 }) {
   return (
-    <article className="group flex flex-col">
+    <article className="group grid grid-rows-[subgrid] row-span-4 gap-y-0">
       <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3]">
         <img
           src={product.image}

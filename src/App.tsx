@@ -2,12 +2,11 @@ import { useState } from "react";
 import { AboutAtelier } from "@/components/lookbook/AboutAtelier";
 import { Collection } from "@/components/lookbook/Collection";
 import { Footer } from "@/components/lookbook/Footer";
-import { Header } from "@/components/lookbook/Header";
 import { Hero } from "@/components/lookbook/Hero";
 import { HowItWorks } from "@/components/lookbook/HowItWorks";
+import { NewPieces } from "@/components/lookbook/NewPieces";
 import { OrderModal } from "@/components/lookbook/OrderModal";
 import { Testimonials } from "@/components/lookbook/Testimonials";
-import { ValueRibbons } from "@/components/lookbook/ValueRibbons";
 import type { Product } from "@/lib/lookbook";
 
 export function App() {
@@ -15,12 +14,11 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header />
       <main>
         <Hero />
-        <ValueRibbons />
-        <HowItWorks />
+        <NewPieces onRequest={setSelected} />
         <Collection onRequest={setSelected} />
+        <HowItWorks />
         <Testimonials />
         <AboutAtelier />
       </main>

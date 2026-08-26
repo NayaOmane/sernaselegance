@@ -21,12 +21,14 @@ export function ProductCard({
       </div>
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+          <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
             {product.category}
           </p>
-          <h3 className="mt-1 font-serif text-xl leading-tight sm:text-2xl">{product.name}</h3>
+          <h3 className="mt-1 font-sans font-semibold text-sm sm:text-base uppercase tracking-tight text-foreground">
+            {product.name}
+          </h3>
         </div>
-        <span className="shrink-0 text-sm font-medium tracking-tight">
+        <span className="shrink-0 font-sans text-sm font-semibold tracking-tight text-foreground">
           {formatGHS(product.priceGHS)}
         </span>
       </div>

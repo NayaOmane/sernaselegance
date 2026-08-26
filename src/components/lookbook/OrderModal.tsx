@@ -172,7 +172,7 @@ export function OrderModal({ product, onClose }: Props) {
             <p className="text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground">
               {confirmed ? "Order Confirmed" : `Step ${step} of 3`}
             </p>
-            <h2 className="mt-1 font-serif text-xl leading-tight sm:text-2xl">
+            <h2 className="mt-1 font-sans font-bold text-xl leading-tight sm:text-2xl uppercase tracking-tight">
               {confirmed ? "Delivery Request Logged." : product.name}
             </h2>
           </div>
@@ -285,10 +285,10 @@ function Step1({
           className="h-20 w-20 shrink-0 object-cover sm:h-24 sm:w-24"
         />
         <div className="min-w-0">
-          <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
             {product.category}
           </p>
-          <p className="mt-0.5 truncate font-serif text-lg">{product.name}</p>
+          <p className="mt-0.5 truncate font-sans font-semibold text-base sm:text-lg uppercase tracking-tight">{product.name}</p>
           <p className="mt-1 text-sm font-medium">{formatGHS(product.priceGHS)}</p>
         </div>
       </div>

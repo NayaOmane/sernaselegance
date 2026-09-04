@@ -2,11 +2,11 @@ import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Product } from "@/lib/lookbook";
 
-import item1 from "@/assets/new-products/download - 2026-08-25T083236.879.jpg";
-import item2 from "@/assets/new-products/Gemini_Generated_Image_sm5j9nsm5j9nsm5j (1).jpg";
-import item3 from "@/assets/new-products/Preview Outono _ Inverno 🍁 Prepare-se para uma coleção repleta de produtos incríveis!.jpg";
-import item4 from "@/assets/new-products/ChatGPT Image Aug 25, 2026, 05_12_55 AM.png";
-import item5 from "@/assets/new-products/Simplicity is the ultimate sophistication__GIO+ FW25 Collection.jpg";
+import item1 from "@/assets/new-products/download - 2026-08-25T083236.879.webp";
+import item2 from "@/assets/new-products/Gemini_Generated_Image_sm5j9nsm5j9nsm5j (1).webp";
+import item3 from "@/assets/new-products/Preview Outono _ Inverno 🍁 Prepare-se para uma coleção repleta de produtos incríveis!.webp";
+import item4 from "@/assets/new-products/ChatGPT Image Aug 25, 2026, 05_12_55 AM.webp";
+import item5 from "@/assets/new-products/Simplicity is the ultimate sophistication__GIO+ FW25 Collection.webp";
 
 interface NewPiecesProps {
   onRequest?: (product: Product) => void;

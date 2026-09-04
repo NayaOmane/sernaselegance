@@ -23,31 +23,31 @@ export type Product = {
 };
 
 // Collection Assets (25 pieces)
-import col1 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 08_51_54 AM.png";
-import col2 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 08_53_11 AM.png";
-import col3 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 08_55_29 AM.png";
-import col4 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_01_33 AM.png";
-import col5 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_09_26 AM.png";
-import col6 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_17_24 AM.png";
-import col7 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_23_14 AM.png";
-import col8 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_25_12 AM.png";
-import col9 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_27_15 AM.png";
-import col10 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_33_04 AM.png";
-import col11 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_37_58 AM.png";
-import col12 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_40_21 AM.png";
-import col13 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_43_25 AM.png";
-import col14 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_47_17 AM.png";
-import col15 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_52_32 AM.png";
-import col16 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_57_41 AM.png";
-import col17 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_59_22 AM.png";
-import col18 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_01_02 AM.png";
-import col19 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_03_53 AM.png";
-import col20 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_05_32 AM.png";
-import col21 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_08_27 AM.png";
-import col22 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_10_35 AM.png";
-import col23 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_12_35 AM.png";
-import col24 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_14_04 AM.png";
-import col25 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_17_29 AM.png";
+import col1 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 08_51_54 AM.webp";
+import col2 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 08_53_11 AM.webp";
+import col3 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 08_55_29 AM.webp";
+import col4 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_01_33 AM.webp";
+import col5 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_09_26 AM.webp";
+import col6 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_17_24 AM.webp";
+import col7 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_23_14 AM.webp";
+import col8 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_25_12 AM.webp";
+import col9 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_27_15 AM.webp";
+import col10 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_33_04 AM.webp";
+import col11 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_37_58 AM.webp";
+import col12 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_40_21 AM.webp";
+import col13 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_43_25 AM.webp";
+import col14 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_47_17 AM.webp";
+import col15 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_52_32 AM.webp";
+import col16 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_57_41 AM.webp";
+import col17 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 09_59_22 AM.webp";
+import col18 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_01_02 AM.webp";
+import col19 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_03_53 AM.webp";
+import col20 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_05_32 AM.webp";
+import col21 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_08_27 AM.webp";
+import col22 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_10_35 AM.webp";
+import col23 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_12_35 AM.webp";
+import col24 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_14_04 AM.webp";
+import col25 from "@/assets/collection/ChatGPT Image Aug 25, 2026, 10_17_29 AM.webp";
 
 export const PRODUCTS: Product[] = [
   {

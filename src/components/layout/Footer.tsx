@@ -1,17 +1,26 @@
-import { BRAND_NAME, SOCIAL_LINKS } from "@/lib/lookbook";
+import { Link } from "react-router-dom";
+import { BRAND_NAME, SOCIAL_LINKS } from "@/lib/constants";
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
         <div>
-          <p className="font-sans font-bold text-sm tracking-[0.2em] uppercase text-foreground">{BRAND_NAME}</p>
+          <Link to="/" className="font-sans font-bold text-sm tracking-[0.2em] uppercase text-foreground hover:text-accent transition-colors">
+            {BRAND_NAME}
+          </Link>
           <p className="mt-1 font-sans text-xs text-muted-foreground">
             Curated premium footwear in beige & brown tones. Delivered across Ghana.
           </p>
         </div>
 
-        <div className="flex items-center gap-6 font-sans text-xs uppercase tracking-wider text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-6 font-sans text-xs uppercase tracking-wider text-muted-foreground">
+          <Link to="/collection" className="hover:text-foreground transition-colors">
+            Collection
+          </Link>
+          <Link to="/about" className="hover:text-foreground transition-colors">
+            About
+          </Link>
           <a
             href={SOCIAL_LINKS.instagram}
             target="_blank"

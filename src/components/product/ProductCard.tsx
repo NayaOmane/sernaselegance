@@ -1,15 +1,19 @@
-import { formatGHS, type Product } from "@/lib/lookbook";
+import { Link } from "react-router-dom";
+import { formatGHS } from "@/lib/utils";
+import type { Product } from "@/lib/products";
 
-export function ProductCard({
-  product,
-  onRequest,
-}: {
+interface ProductCardProps {
   product: Product;
-  onRequest: (p: Product) => void;
-}) {
+}
+
+export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group grid grid-rows-[subgrid] row-span-4 gap-y-0">
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3]">
+      {/* Product Image Link */}
+      <Link
+        to={`/collection/${product.id}`}
+        className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3] block focus-visible:ring-2 focus-visible:ring-accent outline-none"
+      >
         <img
           src={product.image}
           alt={product.name}
@@ -18,21 +22,26 @@ export function ProductCard({
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
         />
-      </div>
+      </Link>
+
+      {/* Header Info */}
       <div className="mt-4 flex items-start justify-between gap-4">
         <div>
           <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
             {product.category}
           </p>
-          <h3 className="mt-1 font-sans font-semibold text-sm sm:text-base uppercase tracking-tight text-foreground">
-            {product.name}
-          </h3>
+          <Link to={`/collection/${product.id}`} className="hover:text-accent transition-colors">
+            <h3 className="mt-1 font-sans font-semibold text-sm sm:text-base uppercase tracking-tight text-foreground">
+              {product.name}
+            </h3>
+          </Link>
         </div>
         <span className="shrink-0 font-sans text-sm font-semibold tracking-tight text-foreground">
           {formatGHS(product.priceGHS)}
         </span>
       </div>
 
+      {/* Colours & Sizing */}
       <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
         <div className="flex items-center gap-2">
           <span className="uppercase tracking-[0.16em]">Colours</span>
@@ -52,12 +61,13 @@ export function ProductCard({
         </span>
       </div>
 
-      <button
-        onClick={() => onRequest(product)}
+      {/* Action Button */}
+      <Link
+        to={`/collection/${product.id}`}
         className="mt-5 inline-flex items-center justify-center border border-foreground bg-foreground px-5 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-background transition-colors hover:bg-accent hover:border-accent"
       >
-        Request Nationwide Delivery
-      </button>
+        Select Size &amp; Buy
+      </Link>
     </article>
   );
 }

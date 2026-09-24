@@ -1,6 +1,6 @@
 import { ShoppingBag, MessageCircle, Banknote, Truck, Clock, ShieldCheck } from "lucide-react";
-import { MOMO_DETAILS } from "@/lib/lookbook";
-import { Reveal } from "./Reveal";
+import { MOMO_DETAILS } from "@/lib/constants";
+import { Reveal } from "@/components/ui/Reveal";
 
 const STEPS = [
   {
@@ -57,7 +57,7 @@ export function HowItWorks() {
           </div>
         </Reveal>
 
-        {/* 4-Step Process Grid - Spacious Cards with Generous Breathing Room */}
+        {/* 4-Step Process Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((step, i) => (
             <Reveal key={step.number} delay={i * 90}>

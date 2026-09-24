@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
-import { TESTIMONIALS, type Testimonial } from "@/lib/lookbook";
-import { Reveal } from "./Reveal";
+import { TESTIMONIALS, type Testimonial } from "@/lib/testimonials";
+import { Reveal } from "@/components/ui/Reveal";
 
 function StarRating({ rating }: { rating: number }) {
   return (

@@ -122,7 +122,7 @@ export function NewPieces() {
                   </span>
                 </div>
                 <span className="border border-border px-2 py-0.5 uppercase tracking-[0.16em]">
-                  EU 40–46
+                  EU 37–45
                 </span>
               </div>
 

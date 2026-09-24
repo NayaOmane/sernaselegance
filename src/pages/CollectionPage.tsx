@@ -16,21 +16,23 @@ const CATEGORY_OPTIONS = [
   { id: "all", label: "All Categories", badge: "25" },
   { id: "new-arrivals", label: "New Arrivals", badge: "6", icon: Sparkles },
   { id: "trending", label: "Trending", badge: "9", icon: TrendingUp },
-  { id: "Mary Jane Platform Loafers", label: "Mary Jane Platform", badge: "GHS 250" },
-  { id: "Flat Sole Loafers", label: "Flat Sole", badge: "GHS 250" },
-  { id: "Chunky Loafers", label: "Chunky", badge: "GHS 400" },
-  { id: "Extra Chunky Loafers", label: "Extra Chunky", badge: "GHS 400" },
+  { id: "Mary Jane Platform Loafers", label: "Mary Jane Platform", badge: "6" },
+  { id: "Flat Sole Loafers", label: "Flat Sole", badge: "6" },
+  { id: "Chunky Loafers", label: "Chunky", badge: "7" },
+  { id: "Extra Chunky Loafers", label: "Extra Chunky", badge: "6" },
 ];
 
 const SIZE_OPTIONS = [
   { id: "all", label: "All Sizes" },
+  { id: "37", label: "EU 37" },
+  { id: "38", label: "EU 38" },
+  { id: "39", label: "EU 39" },
   { id: "40", label: "EU 40" },
   { id: "41", label: "EU 41" },
   { id: "42", label: "EU 42" },
   { id: "43", label: "EU 43" },
   { id: "44", label: "EU 44" },
   { id: "45", label: "EU 45" },
-  { id: "46", label: "EU 46" },
 ];
 
 const COLOR_OPTIONS = [
@@ -150,7 +152,7 @@ export function CollectionPage() {
       // 2. Size Filter
       if (activeSize !== "all") {
         const sizeNum = parseInt(activeSize, 10);
-        if (sizeNum < 40 || sizeNum > 46) return false;
+        if (sizeNum < 37 || sizeNum > 45) return false;
       }
 
       // 3. Color Filter

@@ -14,12 +14,18 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 font-sans text-xs uppercase tracking-wider text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-5 sm:gap-6 font-sans text-xs uppercase tracking-wider text-muted-foreground">
           <Link to="/collection" className="hover:text-foreground transition-colors">
             Collection
           </Link>
           <Link to="/about" className="hover:text-foreground transition-colors">
             About
+          </Link>
+          <Link to="/privacy-policy" className="hover:text-foreground transition-colors">
+            Privacy
+          </Link>
+          <Link to="/terms-of-service" className="hover:text-foreground transition-colors">
+            Terms
           </Link>
           <a
             href={SOCIAL_LINKS.instagram}

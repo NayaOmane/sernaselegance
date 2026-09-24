@@ -8,7 +8,7 @@ const STEPS = [
     icon: ShoppingBag,
     title: "Browse & Select",
     description:
-      "Explore our 4 core catalogs: Mary Jane Platform (GHS 250), Flat Sole (GHS 250), Chunky (GHS 400), or Extra Chunky (GHS 400). Choose your size (EU 40–46).",
+      "Explore our 4 core catalogs: Mary Jane Platform, Flat Sole, Chunky, or Extra Chunky loafers (from GHS 250). Choose your size (EU 37–45).",
   },
   {
     number: "02",

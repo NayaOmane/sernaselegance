@@ -570,7 +570,7 @@ export function ProductDetailPage() {
                     </span>
                   </div>
                   <span className="border border-border px-2 py-0.5 uppercase tracking-[0.16em]">
-                    EU 40–46
+                    EU 37–45
                   </span>
                 </div>
 
@@ -632,7 +632,6 @@ export function ProductDetailPage() {
                   </thead>
                   <tbody>
                     {[
-                      { eu: 36, uk: "3.5", cm: "22.5 cm" },
                       { eu: 37, uk: "4.0", cm: "23.0 cm" },
                       { eu: 38, uk: "5.0", cm: "24.0 cm" },
                       { eu: 39, uk: "5.5", cm: "24.5 cm" },
@@ -642,7 +641,6 @@ export function ProductDetailPage() {
                       { eu: 43, uk: "9.0", cm: "27.5 cm" },
                       { eu: 44, uk: "9.5", cm: "28.5 cm" },
                       { eu: 45, uk: "10.5", cm: "29.0 cm" },
-                      { eu: 46, uk: "11.0", cm: "30.0 cm" },
                     ].map(({ eu, uk, cm }, i) => (
                       <tr
                         key={eu}

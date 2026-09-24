@@ -37,13 +37,13 @@ export function CheckoutOrderSummary({
         </div>
 
         <div className="flex items-center justify-between text-muted-foreground">
-          <span>Nationwide Dispatch</span>
+          <span>DELIVERY</span>
           <span className="text-[11px] font-medium text-foreground">Express Courier</span>
         </div>
 
         <div className="flex items-center justify-between text-muted-foreground">
-          <span>Payment Channel</span>
-          <span className="text-[11px] font-semibold text-emerald-600">Paystack / MoMo / Card</span>
+          <span>Payment</span>
+          <span className="text-[11px] font-semibold text-emerald-600">MoMo / Card</span>
         </div>
       </div>
 
@@ -82,6 +82,18 @@ export function CheckoutOrderSummary({
         {isSubmitting ? "Processing..." : hasPreorder ? "Proceed with Pre-Order" : "Proceed to Payment"}
         <ArrowRight className="h-4 w-4" />
       </button>
+
+      <p className="text-[11px] text-center text-muted-foreground">
+        By proceeding, you agree to our{" "}
+        <a href="/terms-of-service" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+          Terms of Service
+        </a>{" "}
+        and{" "}
+        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+          Privacy Policy
+        </a>
+        .
+      </p>
 
       {/* Trust & Guarantee Notes */}
       <div className="border-t border-border pt-5 space-y-3 text-xs text-muted-foreground">

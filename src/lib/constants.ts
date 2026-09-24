@@ -14,7 +14,7 @@ export const SOCIAL_LINKS = {
   instagram: "https://www.instagram.com/sernaselegancy?igsh=MXN3NHRybDE2bnNxeQ%3D%3D&utm_source=qr",
 };
 
-export const SIZES = [40, 41, 42, 43, 44, 45, 46] as const;
+export const SIZES = [37, 38, 39, 40, 41, 42, 43, 44, 45] as const;
 
 export const REGIONS = [
   "Greater Accra",

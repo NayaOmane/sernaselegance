@@ -1,12 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, Truck } from "lucide-react";
+import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, Truck, Clock } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { formatGHS } from "@/lib/utils";
+import { isPreorderColor } from "@/lib/products";
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, updateQuantity, removeItem, totalItems, subtotalGHS } = useCart();
   const navigate = useNavigate();
+
+  const hasPreorderItems = useMemo(
+    () => items.some((item) => isPreorderColor(item.product.id, item.color)),
+    [items]
+  );
 
   // Lock background scroll when cart drawer is open
   useEffect(() => {
@@ -78,78 +84,88 @@ export function CartDrawer() {
               </Link>
             </div>
           ) : (
-            items.map((item) => (
-              <div
-                key={item.id}
-                className="flex gap-4 border-b border-border/60 pb-5 last:border-0"
-              >
-                {/* Product Thumbnail */}
-                <Link
-                  to={`/collection/${item.product.id}`}
-                  onClick={closeCart}
-                  className="relative aspect-square h-24 w-24 shrink-0 overflow-hidden bg-[#F1ECE3] border border-border/80"
+            items.map((item) => {
+              const isPreorder = isPreorderColor(item.product.id, item.color);
+              return (
+                <div
+                  key={item.id}
+                  className="flex gap-4 border-b border-border/60 pb-5 last:border-0"
                 >
-                  <img
-                    src={item.product.image}
-                    alt={item.product.name}
-                    className="h-full w-full object-cover"
-                  />
-                </Link>
+                  {/* Product Thumbnail */}
+                  <Link
+                    to={`/collection/${item.product.id}`}
+                    onClick={closeCart}
+                    className="relative aspect-square h-24 w-24 shrink-0 overflow-hidden bg-[#F1ECE3] border border-border/80"
+                  >
+                    <img
+                      src={item.product.image}
+                      alt={item.product.name}
+                      className="h-full w-full object-cover"
+                    />
+                  </Link>
 
-                {/* Details */}
-                <div className="flex flex-1 flex-col justify-between">
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <Link
-                        to={`/collection/${item.product.id}`}
-                        onClick={closeCart}
-                        className="font-sans font-bold text-xs uppercase tracking-tight text-foreground hover:text-accent transition-colors"
-                      >
-                        {item.product.name}
-                      </Link>
-                      <button
-                        onClick={() => removeItem(item.id)}
-                        aria-label="Remove item"
-                        className="text-muted-foreground hover:text-destructive transition-colors p-0.5 cursor-pointer"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
+                  {/* Details */}
+                  <div className="flex flex-1 flex-col justify-between">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          to={`/collection/${item.product.id}`}
+                          onClick={closeCart}
+                          className="font-sans font-bold text-xs uppercase tracking-tight text-foreground hover:text-accent transition-colors"
+                        >
+                          {item.product.name}
+                        </Link>
+                        <button
+                          onClick={() => removeItem(item.id)}
+                          aria-label="Remove item"
+                          className="text-muted-foreground hover:text-destructive transition-colors p-0.5 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                        <p className="text-[11px] text-muted-foreground uppercase tracking-wider">
+                          Size EU {item.size} &middot; {item.color}
+                        </p>
+                        {isPreorder && (
+                          <span className="text-[9px] font-bold uppercase text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.2 border border-amber-300 dark:border-amber-800">
+                            Pre-Order
+                          </span>
+                        )}
+                      </div>
                     </div>
 
-                    <p className="text-[11px] text-muted-foreground mt-0.5 uppercase tracking-wider">
-                      Size EU {item.size} &middot; {item.color}
-                    </p>
-                  </div>
+                    {/* Quantity and Price */}
+                    <div className="flex items-center justify-between mt-3">
+                      <div className="flex items-center border border-border/80">
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          aria-label="Decrease quantity"
+                          className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
+                        >
+                          <Minus className="h-3 w-3" />
+                        </button>
+                        <span className="w-8 text-center text-xs font-semibold">
+                          {item.quantity}
+                        </span>
+                        <button
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          aria-label="Increase quantity"
+                          className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
+                        >
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
 
-                  {/* Quantity and Price */}
-                  <div className="flex items-center justify-between mt-3">
-                    <div className="flex items-center border border-border/80">
-                      <button
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                        aria-label="Decrease quantity"
-                        className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
-                      >
-                        <Minus className="h-3 w-3" />
-                      </button>
-                      <span className="w-8 text-center text-xs font-semibold">
-                        {item.quantity}
+                      <span className="font-sans text-xs font-bold text-foreground">
+                        {formatGHS(item.product.priceGHS * item.quantity)}
                       </span>
-                      <button
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        aria-label="Increase quantity"
-                        className="px-2 py-1 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
-                      >
-                        <Plus className="h-3 w-3" />
-                      </button>
                     </div>
-
-                    <span className="font-sans text-xs font-bold text-foreground">
-                      {formatGHS(item.product.priceGHS * item.quantity)}
-                    </span>
                   </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 
@@ -163,10 +179,19 @@ export function CartDrawer() {
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] text-muted-foreground bg-secondary/30 p-2.5 border border-border/60">
-              <Truck className="h-3.5 w-3.5 text-accent shrink-0" />
-              <span>Nationwide dispatch via express courier across all 16 regions.</span>
-            </div>
+            {hasPreorderItems ? (
+              <div className="flex items-start gap-2 text-[11px] text-amber-900 dark:text-amber-200 bg-amber-500/10 p-2.5 border border-amber-500/30 leading-snug">
+                <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                <span>
+                  Contains <span className="font-bold">Pre-Order pieces</span> (handcrafted timeline: 8–12 weeks). In-stock items dispatch in 24–48h.
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 text-[11px] text-muted-foreground bg-secondary/30 p-2.5 border border-border/60">
+                <Truck className="h-3.5 w-3.5 text-accent shrink-0" />
+                <span>Nationwide dispatch via express courier across all 16 regions (24–48h).</span>
+              </div>
+            )}
 
             <button
               onClick={handleCheckout}

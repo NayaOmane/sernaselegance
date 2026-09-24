@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { formatGHS } from "@/lib/utils";
-import type { Product } from "@/lib/products";
+import { type Product, isColorInStock } from "@/lib/products";
 
 interface ProductCardProps {
   product: Product;
@@ -49,8 +49,8 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.colors.map((c) => (
               <span
                 key={c.name}
-                title={c.name}
-                className="h-3 w-3 rounded-full border border-border"
+                title={`${c.name} (${isColorInStock(product.id, c.name) ? "In Stock" : "Pre-Order"})`}
+                className="h-3 w-3 rounded-full border border-border cursor-help"
                 style={{ backgroundColor: c.hex }}
               />
             ))}

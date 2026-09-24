@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   Star,
   ShieldCheck,
@@ -27,6 +27,13 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
   );
 
   const [reviews, setReviews] = useState<ProductReview[]>(initialReviews);
+
+  useEffect(() => {
+    setReviews(getProductReviews(productId, productName));
+    setFilterRating("all");
+    setSortBy("recent");
+  }, [productId, productName]);
+
   const [filterRating, setFilterRating] = useState<number | "all">("all");
   const [sortBy, setSortBy] = useState<"recent" | "helpful" | "rating">("recent");
   const [isWriteModalOpen, setIsWriteModalOpen] = useState(false);

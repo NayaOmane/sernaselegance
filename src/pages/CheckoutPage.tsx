@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ShoppingBag, CheckCircle2, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ShoppingBag, CheckCircle2, ShieldCheck, Clock } from "lucide-react";
 import { z } from "zod";
 import { useCart } from "@/hooks/useCart";
 import { DeliveryForm, type DeliveryFormData } from "@/components/checkout/DeliveryForm";
@@ -8,6 +8,7 @@ import { CheckoutItemsList } from "@/components/checkout/CheckoutItemsList";
 import { CheckoutOrderSummary } from "@/components/checkout/CheckoutOrderSummary";
 import { Reveal } from "@/components/ui/Reveal";
 import { BRAND_NAME } from "@/lib/constants";
+import { isPreorderColor } from "@/lib/products";
 
 const phoneRegex = /^(?:\+?233|0)\d{9}$/;
 
@@ -144,6 +145,21 @@ export function CheckoutPage() {
         </div>
       </Reveal>
 
+      {/* Pre-Order Disclosure Banner (shown if any items are pre-order) */}
+      {items.some((item) => isPreorderColor(item.product.id, item.color)) && (
+        <div className="mb-8 flex items-start gap-3.5 bg-amber-500/10 border border-amber-500/40 p-4 sm:p-5 text-xs text-amber-950 dark:text-amber-200">
+          <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <p className="font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200">
+              Pre-Order Items in Your Bag &mdash; 8 to 12 Weeks Production Timeline
+            </p>
+            <p className="text-foreground/80 leading-relaxed text-[11px] sm:text-xs">
+              You have selected handcrafted pre-order colorways. These bespoke pieces take <strong>8 – 12 weeks</strong> to arrive after WhatsApp payment confirmation. In-stock pairs (Black / Obsidian) dispatch immediately within 24–48 hours.
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Empty State */}
       {items.length === 0 ? (
         <div className="py-20 text-center flex flex-col items-center border border-border bg-secondary/10 p-8">
@@ -196,6 +212,7 @@ export function CheckoutPage() {
             <CheckoutOrderSummary
               subtotalGHS={subtotalGHS}
               totalItems={totalItems}
+              hasPreorder={items.some((item) => isPreorderColor(item.product.id, item.color))}
               onProceedToPayment={handleProceedToPayment}
             />
           </div>
@@ -222,6 +239,14 @@ export function CheckoutPage() {
               </p>
               <p>
                 <strong className="text-foreground uppercase tracking-wider">Email:</strong> {formData.email}
+              </p>
+              <p>
+                <strong className="text-foreground uppercase tracking-wider">Fulfillment:</strong>{" "}
+                <span className={items.some((item) => isPreorderColor(item.product.id, item.color)) ? "text-amber-700 dark:text-amber-400 font-bold" : "text-emerald-700 dark:text-emerald-400 font-bold"}>
+                  {items.some((item) => isPreorderColor(item.product.id, item.color))
+                    ? "Contains Pre-Order (8–12 Weeks Handcrafted Dispatch)"
+                    : "In-Stock (24–48h Express Courier Dispatch)"}
+                </span>
               </p>
               <p>
                 <strong className="text-foreground uppercase tracking-wider">Total:</strong>{" "}

@@ -18,8 +18,10 @@ import {
   X,
   Ruler,
   Star,
+  Clock,
+  CheckCircle2,
 } from "lucide-react";
-import { PRODUCTS, NEW_PIECES_DATA } from "@/lib/products";
+import { PRODUCTS, NEW_PIECES_DATA, isPreorderColor, isColorInStock } from "@/lib/products";
 import { formatGHS } from "@/lib/utils";
 import { BRAND_NAME } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
@@ -36,16 +38,51 @@ export function ProductDetailPage() {
 
   // Find product from either main catalog or new pieces
   const allProducts = useMemo(() => [...PRODUCTS, ...NEW_PIECES_DATA], []);
-  const product = allProducts.find((p) => p.id === productId);
+  const product = useMemo(() => {
+    if (!productId) return undefined;
+    const cleanId = productId.trim().toLowerCase();
+    return allProducts.find((p) => {
+      const pId = p.id.toLowerCase();
+      return (
+        pId === cleanId ||
+        pId.replace(/^new-/, "") === cleanId.replace(/^new-/, "") ||
+        p.name.toLowerCase() === cleanId ||
+        p.name.toLowerCase().replace(/^the\s+/i, "").trim() === cleanId
+      );
+    });
+  }, [allProducts, productId]);
 
   const [selectedColor, setSelectedColor] = useState<string>("");
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [quantity, setQuantity] = useState<number>(1);
   const [error, setError] = useState<string>("");
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  const ctaSectionRef = useRef<HTMLDivElement>(null);
+  const sizeSelectorRef = useRef<HTMLDivElement>(null);
 
   // Accordion state
   const [openSection, setOpenSection] = useState<"craft" | "delivery" | "exchange" | null>("craft");
+
+  // Scroll to top when product changes
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [productId]);
+
+  // Track when main CTA section is scrolled past
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!ctaSectionRef.current) return;
+      const rect = ctaSectionRef.current.getBoundingClientRect();
+      // Show sticky bar when the bottom of the main CTA section is above the viewport
+      setShowStickyBar(rect.bottom < 0);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Sync default color and document title
   useEffect(() => {
@@ -59,6 +96,8 @@ export function ProductDetailPage() {
       document.title = `Product Not Found — ${BRAND_NAME}`;
     }
   }, [product]);
+
+  const activeColor = selectedColor || product?.colors[0]?.name || "Obsidian";
 
   // Related products recommendation list: same category first, followed by others
   const relatedProducts = useMemo(() => {
@@ -101,19 +140,21 @@ export function ProductDetailPage() {
   const handleAddToCart = () => {
     if (!selectedSize) {
       setError("Please select your shoe size before adding to bag.");
+      sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     setError("");
-    addItem(product, selectedSize, selectedColor, quantity, true);
+    addItem(product, selectedSize, activeColor, quantity, true);
   };
 
   const handleBuyNow = () => {
     if (!selectedSize) {
       setError("Please select your shoe size before checkout.");
+      sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     setError("");
-    addItem(product, selectedSize, selectedColor, quantity, false);
+    addItem(product, selectedSize, activeColor, quantity, false);
     navigate("/checkout");
   };
 
@@ -154,9 +195,6 @@ export function ProductDetailPage() {
               alt={product.name}
               className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-102"
             />
-            <span className="absolute top-4 left-4 bg-background border border-border/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground">
-              100% Genuine Leather
-            </span>
           </div>
 
         </div>
@@ -166,9 +204,11 @@ export function ProductDetailPage() {
           <div className="space-y-6">
             {/* Header */}
             <div>
-              <p className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-accent">
-                {product.category}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-sans text-xs font-semibold uppercase tracking-[0.24em] text-accent">
+                  {product.category}
+                </p>
+              </div>
               <h1 className="mt-1.5 font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-foreground">
                 {product.name}
               </h1>
@@ -196,20 +236,23 @@ export function ProductDetailPage() {
 
             {/* Color Selector */}
             <ColorSelector
+              productId={product.id}
               colors={product.colors}
-              selectedColor={selectedColor}
+              selectedColor={activeColor}
               onSelectColor={setSelectedColor}
             />
 
             {/* Size Selector */}
-            <SizeSelector
-              selectedSize={selectedSize}
-              onSelectSize={(s) => {
-                setSelectedSize(s);
-                setError("");
-              }}
-              error={error}
-            />
+            <div ref={sizeSelectorRef}>
+              <SizeSelector
+                selectedSize={selectedSize}
+                onSelectSize={(s) => {
+                  setSelectedSize(s);
+                  setError("");
+                }}
+                error={error}
+              />
+            </div>
 
             {/* Size Guide Trigger */}
             <button
@@ -250,28 +293,56 @@ export function ProductDetailPage() {
             </div>
 
             {/* Actions */}
-            <div className="space-y-3 pt-2">
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
-              >
-                <ShoppingBag className="h-4 w-4" />
-                Add to Shopping Bag
-              </button>
+            <div ref={ctaSectionRef} className="space-y-3 pt-2">
+              {isPreorderColor(product.id, activeColor) ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    Add Pre-Order to Bag
+                  </button>
 
-              <button
-                type="button"
-                onClick={handleBuyNow}
-                className="w-full inline-flex items-center justify-center gap-2 border border-border bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-foreground hover:border-foreground transition-all duration-200 cursor-pointer"
-              >
-                <Zap className="h-3.5 w-3.5 text-accent" />
-                Buy Now &mdash; Fast Checkout
-              </button>
+                  <button
+                    type="button"
+                    onClick={handleBuyNow}
+                    className="w-full inline-flex items-center justify-center gap-2 border border-border bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-foreground hover:border-foreground transition-all duration-200 cursor-pointer"
+                  >
+                    <Zap className="h-3.5 w-3.5 text-accent" />
+                    Pre-Order Now &mdash; Fast Checkout
+                  </button>
 
-              <p className="text-center text-[11px] text-muted-foreground">
-                Delivered nationwide across all 16 regions with express courier dispatch.
-              </p>
+                  <p className="text-center text-[11px] text-muted-foreground">
+                    <span className="font-semibold text-foreground">Pre-Order Piece:</span> Handcrafted to order. Dispatched nationwide within 8–12 weeks.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
+                  >
+                    <ShoppingBag className="h-4 w-4" />
+                    Add to Shopping Bag
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleBuyNow}
+                    className="w-full inline-flex items-center justify-center gap-2 border border-border bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-foreground hover:border-foreground transition-all duration-200 cursor-pointer"
+                  >
+                    <Zap className="h-3.5 w-3.5 text-accent" />
+                    Buy Now &mdash; Fast Checkout
+                  </button>
+
+                  <p className="text-center text-[11px] text-muted-foreground">
+                    <span className="font-semibold text-foreground">In Stock:</span> Delivered nationwide across all 16 regions with express 24–48h courier dispatch.
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Product Details */}
@@ -332,7 +403,7 @@ export function ProductDetailPage() {
                 >
                   <span className="flex items-center gap-2">
                     <Truck className="h-4 w-4 text-accent" />
-                    Nationwide Dispatch
+                    Nationwide Dispatch &amp; Timeline
                   </span>
                   {openSection === "delivery" ? (
                     <ChevronUp className="h-4 w-4" />
@@ -341,10 +412,19 @@ export function ProductDetailPage() {
                   )}
                 </button>
                 {openSection === "delivery" && (
-                  <div className="p-4 pt-0 text-xs leading-relaxed text-muted-foreground space-y-1.5">
-                    <p><strong>Accra & Kumasi:</strong> Express dispatch within 48 hours.</p>
-                    <p><strong>Other Regions:</strong> Courier delivery within 72 hours.</p>
-                    <p className="text-[11px] opacity-80">* Delivery fees are borne by the customer.</p>
+                  <div className="p-4 pt-0 text-xs leading-relaxed text-muted-foreground space-y-2.5">
+                    {isPreorderColor(product.id, activeColor) ? (
+                      <div className="p-3 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
+                        <strong>Pre-Order Piece ({activeColor}):</strong> Handcrafted to order. Dispatched in <strong>8–12 weeks</strong> after WhatsApp confirmation.
+                      </div>
+                    ) : (
+                      <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-900 dark:text-emerald-200 font-medium leading-relaxed">
+                        <strong>In-Stock Piece ({activeColor}):</strong> Ready for immediate courier dispatch across all 16 regions within <strong>24–48 hours</strong>.
+                      </div>
+                    )}
+                    <p><strong>Accra &amp; Kumasi:</strong> Express dispatch within 48 hours for in-stock pairs.</p>
+                    <p><strong>Other 14 Regions:</strong> Reliable courier delivery nationwide.</p>
+                    <p className="text-[11px] opacity-80">* Delivery fees are borne by the customer upon receipt.</p>
                   </div>
                 )}
               </div>
@@ -482,8 +562,8 @@ export function ProductDetailPage() {
                       {p.colors.map((c) => (
                         <span
                           key={c.name}
-                          title={c.name}
-                          className="h-3 w-3 rounded-full border border-border"
+                          title={`${c.name} (${isColorInStock(p.id, c.name) ? "In Stock" : "Pre-Order"})`}
+                          className="h-3 w-3 rounded-full border border-border cursor-help"
                           style={{ backgroundColor: c.hex }}
                         />
                       ))}
@@ -599,6 +679,70 @@ export function ProductDetailPage() {
           </div>
         </div>
       )}
+
+      {/* Sticky Bottom CTA Bar (Displays when scrolled past main CTAs) */}
+      <div
+        className={`fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border shadow-[0_-4px_24px_-4px_rgba(0,0,0,0.12)] py-2.5 sm:py-3.5 px-4 sm:px-8 transition-transform duration-300 ease-out ${
+          showStickyBar ? "translate-y-0" : "translate-y-full pointer-events-none"
+        }`}
+      >
+        <div className="mx-auto max-w-[1440px] flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          
+          {/* Top on mobile / Left on desktop: Thumbnail & Info */}
+          <div className="flex items-center justify-between sm:justify-start gap-3 min-w-0">
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="h-10 w-9 sm:h-12 sm:w-10 object-cover border border-border shrink-0 bg-[#F1ECE3]"
+              />
+              <div className="min-w-0">
+                <h3 className="font-sans font-bold text-xs sm:text-sm uppercase tracking-tight text-foreground truncate">
+                  {product.name}
+                </h3>
+                <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
+                  <span className="font-bold text-foreground">{formatGHS(product.priceGHS)}</span>
+                  <span>&bull;</span>
+                  <span className="truncate">{activeColor}</span>
+                  <span>&bull;</span>
+                  <button
+                    type="button"
+                    onClick={() => sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
+                    className="font-semibold text-foreground underline decoration-border hover:decoration-foreground cursor-pointer shrink-0"
+                  >
+                    {selectedSize ? `EU ${selectedSize}` : "Select Size"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom on mobile / Right on desktop: Action Buttons */}
+          <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border border-foreground bg-foreground px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-background transition-colors hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
+            >
+              <ShoppingBag className="h-3.5 w-3.5" />
+              <span>
+                {isPreorderColor(product.id, activeColor) ? "Add Pre-Order" : "Add to Bag"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleBuyNow}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border border-border bg-background px-4 sm:px-5 py-2.5 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-foreground hover:border-foreground transition-colors cursor-pointer"
+            >
+              <Zap className="h-3 w-3 text-accent" />
+              <span>Buy Now</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
     </div>
   );
 }

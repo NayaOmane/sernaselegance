@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { NEW_PIECES_DATA } from "@/lib/products";
+import { NEW_ARRIVALS, isColorInStock } from "@/lib/products";
 import { formatGHS } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -59,7 +59,7 @@ export function NewPieces() {
                 <ChevronRight className="h-4 w-4" />
               </button>
               <Link
-                to="/collection"
+                to="/collection?category=new-arrivals"
                 className="hidden sm:inline-flex items-center gap-1.5 border border-border px-4 py-2.5 text-xs uppercase font-medium tracking-wider text-foreground hover:border-foreground transition-all ml-2"
               >
                 View All
@@ -74,7 +74,7 @@ export function NewPieces() {
           ref={scrollContainerRef}
           className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-4 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {NEW_PIECES_DATA.map((product) => (
+          {NEW_ARRIVALS.map((product) => (
             <div
               key={product.id}
               className="w-[280px] sm:w-[320px] lg:w-[340px] shrink-0 snap-start flex flex-col justify-between"
@@ -114,8 +114,8 @@ export function NewPieces() {
                     {product.colors.map((c) => (
                       <span
                         key={c.name}
-                        title={c.name}
-                        className="h-3 w-3 rounded-full border border-border"
+                        title={`${c.name} (${isColorInStock(product.id, c.name) ? "In Stock" : "Pre-Order"})`}
+                        className="h-3 w-3 rounded-full border border-border cursor-help"
                         style={{ backgroundColor: c.hex }}
                       />
                     ))}

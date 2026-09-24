@@ -1,9 +1,10 @@
-import { ArrowRight, ShieldCheck, Truck, RefreshCw, Lock } from "lucide-react";
+import { ArrowRight, ShieldCheck, Truck, RefreshCw, Lock, Clock } from "lucide-react";
 import { formatGHS } from "@/lib/utils";
 
 interface CheckoutOrderSummaryProps {
   subtotalGHS: number;
   totalItems: number;
+  hasPreorder?: boolean;
   isSubmitting?: boolean;
   onProceedToPayment: () => void;
 }
@@ -11,6 +12,7 @@ interface CheckoutOrderSummaryProps {
 export function CheckoutOrderSummary({
   subtotalGHS,
   totalItems,
+  hasPreorder = false,
   isSubmitting,
   onProceedToPayment,
 }: CheckoutOrderSummaryProps) {
@@ -45,6 +47,15 @@ export function CheckoutOrderSummary({
         </div>
       </div>
 
+      {hasPreorder && (
+        <div className="flex items-start gap-2 bg-amber-500/10 border border-amber-500/30 p-3 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
+          <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <span>
+            <strong className="uppercase tracking-wider">Pre-Order Notice:</strong> Your bag contains pieces made on pre-order (dispatches in 8–12 weeks).
+          </span>
+        </div>
+      )}
+
       <hr className="border-border" />
 
       {/* Total */}
@@ -68,7 +79,7 @@ export function CheckoutOrderSummary({
         className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
       >
         <Lock className="h-3.5 w-3.5" />
-        {isSubmitting ? "Processing..." : "Proceed to Payment"}
+        {isSubmitting ? "Processing..." : hasPreorder ? "Proceed with Pre-Order" : "Proceed to Payment"}
         <ArrowRight className="h-4 w-4" />
       </button>
 
@@ -76,7 +87,7 @@ export function CheckoutOrderSummary({
       <div className="border-t border-border pt-5 space-y-3 text-xs text-muted-foreground">
         <div className="flex items-start gap-2.5">
           <Truck className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-          <span>48-Hour delivery to Accra & Kumasi / 72 hours across all 16 regions.</span>
+          <span>48-Hour delivery for in-stock pairs across all 16 Ghana regions.</span>
         </div>
         <div className="flex items-start gap-2.5">
           <ShieldCheck className="h-4 w-4 text-accent shrink-0 mt-0.5" />

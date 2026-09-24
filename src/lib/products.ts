@@ -50,6 +50,8 @@ export interface Product {
   image: string;
   colors: ProductColor[];
   details?: ProductDetails;
+  isNewArrival?: boolean;
+  isTrending?: boolean;
 }
 
 export const PRODUCTS: Product[] = [
@@ -59,6 +61,7 @@ export const PRODUCTS: Product[] = [
     category: "Chunky Loafers",
     priceGHS: 400,
     image: aurelius,
+    isNewArrival: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Cognac", hex: "#8B4A24" },
@@ -81,6 +84,7 @@ export const PRODUCTS: Product[] = [
     category: "Extra Chunky Loafers",
     priceGHS: 400,
     image: valerius,
+    isTrending: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Espresso", hex: "#3D2B1F" },
@@ -103,6 +107,7 @@ export const PRODUCTS: Product[] = [
     category: "Mary Jane Platform Loafers",
     priceGHS: 250,
     image: celestia,
+    isNewArrival: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Ivory", hex: "#EFE8DA" },
@@ -125,6 +130,7 @@ export const PRODUCTS: Product[] = [
     category: "Flat Sole Loafers",
     priceGHS: 250,
     image: solstice,
+    isTrending: true,
     colors: [
       { name: "Cognac", hex: "#8B4A24" },
       { name: "Obsidian", hex: "#121212" },
@@ -147,6 +153,7 @@ export const PRODUCTS: Product[] = [
     category: "Chunky Loafers",
     priceGHS: 400,
     image: bellagio,
+    isTrending: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Oxblood", hex: "#5C1A1B" },
@@ -169,6 +176,7 @@ export const PRODUCTS: Product[] = [
     category: "Mary Jane Platform Loafers",
     priceGHS: 250,
     image: ravenna,
+    isNewArrival: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Taupe", hex: "#8B7355" },
@@ -191,6 +199,7 @@ export const PRODUCTS: Product[] = [
     category: "Extra Chunky Loafers",
     priceGHS: 400,
     image: elysian,
+    isTrending: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Charcoal", hex: "#2A2A2A" },
@@ -213,6 +222,7 @@ export const PRODUCTS: Product[] = [
     category: "Flat Sole Loafers",
     priceGHS: 250,
     image: tiberian,
+    isNewArrival: true,
     colors: [
       { name: "Espresso", hex: "#3D2B1F" },
       { name: "Obsidian", hex: "#121212" },
@@ -235,6 +245,7 @@ export const PRODUCTS: Product[] = [
     category: "Chunky Loafers",
     priceGHS: 400,
     image: sorano,
+    isNewArrival: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Cognac", hex: "#8B4A24" },
@@ -257,6 +268,7 @@ export const PRODUCTS: Product[] = [
     category: "Mary Jane Platform Loafers",
     priceGHS: 250,
     image: vespera,
+    isTrending: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Bordeaux", hex: "#4C1C24" },
@@ -279,6 +291,7 @@ export const PRODUCTS: Product[] = [
     category: "Extra Chunky Loafers",
     priceGHS: 400,
     image: maranello,
+    isTrending: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Espresso", hex: "#3D2B1F" },
@@ -301,6 +314,7 @@ export const PRODUCTS: Product[] = [
     category: "Flat Sole Loafers",
     priceGHS: 250,
     image: portofino,
+    isTrending: true,
     colors: [
       { name: "Cognac", hex: "#8B4A24" },
       { name: "Olive", hex: "#4A533C" },
@@ -323,17 +337,20 @@ export const PRODUCTS: Product[] = [
     category: "Mary Jane Platform Loafers",
     priceGHS: 250,
     image: artemisia,
+    isTrending: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
+      { name: "Burgundy", hex: "#5C1A1B" },
+      { name: "Brown", hex: "#8B4A24" },
       { name: "Ivory", hex: "#EFE8DA" },
     ],
     details: {
-      description: "Artemisia is the name of the ancient queen and botanist — a fitting tribute for a silhouette with equal parts authority and grace. The Ivory colourway, in particular, gives this Mary Jane Platform a sculptural quality — clean, bright, and strikingly modern against dark or neutral styling.",
+      description: "Artemisia is the name of the ancient queen and botanist — a fitting tribute for a silhouette with equal parts authority and grace. Available in-stock in Obsidian Black, rich Burgundy, and warm Brown, with Ivory on pre-order. This Mary Jane Platform holds a sculptural quality — clean, bright, and strikingly modern against dark or neutral styling.",
       bullets: [
         "Handcrafted from 100% genuine leather",
         "Refined Mary Jane strap with minimal hardware",
         "Platform sole with sharp edge detail",
-        "Available in Obsidian and Ivory",
+        "In-Stock in Obsidian, Burgundy, and Brown",
         "Full leather lining with padded insole",
         "Available in EU sizes 40–46",
       ],
@@ -367,6 +384,7 @@ export const PRODUCTS: Product[] = [
     category: "Extra Chunky Loafers",
     priceGHS: 400,
     image: octavia,
+    isNewArrival: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Espresso", hex: "#3D2B1F" },
@@ -587,6 +605,7 @@ export const PRODUCTS: Product[] = [
     category: "Chunky Loafers",
     priceGHS: 400,
     image: vicenza,
+    isTrending: true,
     colors: [
       { name: "Obsidian", hex: "#121212" },
       { name: "Taupe", hex: "#8B7355" },
@@ -690,8 +709,56 @@ export const CATALOGS = [
 
 export const CATEGORY_TABS = [
   { id: "all", label: "All Loafers" },
+  { id: "new-arrivals", label: "New Arrivals", badge: "6 Pieces" },
+  { id: "trending", label: "Trending", badge: "9 Pieces" },
   { id: "Mary Jane Platform Loafers", label: "Mary Jane Platform", price: "GHS 250.00" },
   { id: "Flat Sole Loafers", label: "Flat Sole", price: "GHS 250.00" },
   { id: "Chunky Loafers", label: "Chunky", price: "GHS 400.00" },
   { id: "Extra Chunky Loafers", label: "Extra Chunky", price: "GHS 400.00" },
 ];
+
+export const NEW_ARRIVALS = PRODUCTS.filter((p) => p.isNewArrival);
+export const TRENDING_PRODUCTS = PRODUCTS.filter((p) => p.isTrending);
+
+/**
+ * Color Availability Rules:
+ * - Black / Obsidian is available in stock for all products (immediate dispatch).
+ * - Every other color aside from Black is PRE-ORDER ONLY (8–12 weeks delivery).
+ * - Exception: For 'artemisia' (The Artemisia), Black (Obsidian), Burgundy, and Brown are ALSO available in-stock.
+ */
+export function isColorInStock(productId: string, colorName: string): boolean {
+  if (!colorName) return true;
+  const normColor = colorName.toLowerCase().trim();
+  const isBlack =
+    normColor === "black" ||
+    normColor === "obsidian" ||
+    normColor === "onyx" ||
+    normColor === "midnight";
+
+  if (isBlack) return true;
+
+  if (productId?.toLowerCase() === "artemisia") {
+    const isBurgundy =
+      normColor.includes("burgundy") ||
+      normColor.includes("oxblood") ||
+      normColor.includes("maroon") ||
+      normColor.includes("wine") ||
+      normColor.includes("bordeaux");
+    const isBrown =
+      normColor.includes("brown") ||
+      normColor.includes("cognac") ||
+      normColor.includes("espresso") ||
+      normColor.includes("tan") ||
+      normColor.includes("chocolate");
+    if (isBurgundy || isBrown) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+export function isPreorderColor(productId: string, colorName: string): boolean {
+  return !isColorInStock(productId, colorName);
+}
+

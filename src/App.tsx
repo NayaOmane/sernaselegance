@@ -9,6 +9,7 @@ import { CheckoutPage } from "@/pages/CheckoutPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { PrivacyPolicyPage } from "@/pages/PrivacyPolicyPage";
 import { TermsPage } from "@/pages/TermsPage";
+import { RefundPolicyPage } from "@/pages/RefundPolicyPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 
 export function App() {
@@ -26,6 +27,9 @@ export function App() {
           <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/refund-policy" element={<RefundPolicyPage />} />
+          <Route path="/refunds" element={<RefundPolicyPage />} />
+          <Route path="/returns" element={<RefundPolicyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

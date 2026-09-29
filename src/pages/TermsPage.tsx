@@ -166,7 +166,7 @@ export function TermsPage() {
             {/* Section 5 */}
             <section id="fulfillment" className="scroll-mt-28 space-y-4">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-                5. Delivery &amp; Preorder Production Timelines
+                5. Delivery &amp; Dispatch Timelines
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="border border-border p-5 bg-card">
@@ -175,10 +175,10 @@ export function TermsPage() {
                     <span>In-Stock Deliveries</span>
                   </div>
                   <ul className="text-xs text-muted-foreground space-y-1.5">
-                    <li>• <strong>Greater Accra:</strong> 24 to 48 hours.</li>
-                    <li>• <strong>Kumasi &amp; Other Regions:</strong> 48 to 72 hours.</li>
+                    <li>• <strong>Greater Accra:</strong> Within 24 hours.</li>
+                    <li>• <strong>Outside Accra / Other Regions:</strong> Within 48 hours.</li>
                     <li>• Dispatched across all 16 Ghana administrative regions.</li>
-                    <li>• Delivery courier fee is borne by the customer upon handoff.</li>
+                    <li>• Verified courier handoff upon payment confirmation.</li>
                   </ul>
                 </div>
                 <div className="border border-border p-5 bg-card">
@@ -200,29 +200,33 @@ export function TermsPage() {
               <div className="flex items-center gap-2">
                 <RefreshCw className="h-5 w-5 text-accent" />
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-                  6. 48-Hour Size Exchange Policy
+                  6. Returns &amp; Refund Policy
                 </h2>
               </div>
               <p>
-                We want every pair of Finesse Loafers to fit you impeccably. To guarantee peace of mind, we provide a <strong>48-Hour Size Exchange Guarantee</strong> subject to the following criteria:
+                We guarantee resolution for any store-side errors or fulfillment discrepancies. In accordance with our official{" "}
+                <Link to="/refund-policy" className="text-foreground underline hover:text-accent font-semibold">
+                  Refund &amp; Return Policy
+                </Link>
+                :
               </p>
-              <ul className="space-y-2.5 pl-2">
+              <ul className="space-y-2.5 pl-2 text-xs sm:text-sm text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent mt-2 shrink-0" />
                   <span>
-                    <strong>Notification Window:</strong> You must notify our customer care team via WhatsApp within <strong>48 hours of parcel receipt</strong> if you require a size swap (EU 37 to 45).
+                    <strong>Eligibility:</strong> Returns or refunds are strictly honored in the event of an error with sizing or color originating from our store's fulfillment.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent mt-2 shrink-0" />
                   <span>
-                    <strong>Condition of Footwear:</strong> Shoes must be in 100% unworn, brand new condition with zero creasing on the vamp, scuffs on the outsole, or interior markings. All original dust bags, tags, and packaging must be intact.
+                    <strong>24-Hour Notice Window:</strong> Claims must be submitted within <strong>24 hours of package delivery</strong>.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent mt-2 shrink-0" />
                   <span>
-                    <strong>Exchange Logistics:</strong> Courier transport fees for exchanging sizes are covered by the customer, except in the rare event of a verified manufacturing defect.
+                    <strong>Condition:</strong> Footwear must be 100% unworn, uncreased, and returned with complete original packaging and tags.
                   </span>
                 </li>
               </ul>
@@ -231,10 +235,10 @@ export function TermsPage() {
             {/* Section 7 */}
             <section id="cancellations" className="scroll-mt-28 space-y-4">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-                7. Cancellations &amp; Returns
+                7. Cancellations
               </h2>
               <p>
-                <strong>In-Stock Orders:</strong> Can be modified or cancelled prior to parcel handoff to the regional dispatch driver. Once the parcel is in transit, the order is subject to our 48-hour size exchange protocol.
+                <strong>In-Stock Orders:</strong> Can be modified or cancelled prior to parcel handoff to the regional dispatch driver. Once the parcel is in transit, the order is subject to our standard 24-hour fulfillment guarantee.
               </p>
               <p>
                 <strong>Pre-Order Reservations:</strong> Because bespoke preorder colorways are committed directly to factory material allocation and artisan crafting, pre-order payments are non-refundable once production has commenced.

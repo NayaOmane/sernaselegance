@@ -27,6 +27,9 @@ export function Footer() {
           <Link to="/terms-of-service" className="hover:text-foreground transition-colors">
             Terms
           </Link>
+          <Link to="/refund-policy" className="hover:text-foreground transition-colors">
+            Refunds
+          </Link>
           <a
             href={SOCIAL_LINKS.instagram}
             target="_blank"

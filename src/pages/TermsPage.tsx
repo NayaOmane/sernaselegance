@@ -1,10 +1,15 @@
+import { useEffect } from "react";
 import { FileCheck, RefreshCw, Truck, CreditCard, ShieldAlert, Sparkles, Phone, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { BRAND_NAME, MOMO_DETAILS, VENDOR_WHATSAPP } from "@/lib/constants";
+import { BRAND_NAME, VENDOR_WHATSAPP } from "@/lib/constants";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function TermsPage() {
   const lastUpdated = "September 2026";
+
+  useEffect(() => {
+    document.title = `Terms of Service — ${BRAND_NAME}`;
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -53,7 +58,7 @@ export function TermsPage() {
                   3. Order Placement &amp; Handoff
                 </a>
                 <a href="#pricing-payment" className="block py-1 hover:text-foreground transition-colors">
-                  4. Pricing &amp; MoMo Payment
+                  4. Pricing &amp; Secure Payment
                 </a>
                 <a href="#fulfillment" className="block py-1 hover:text-foreground transition-colors">
                   5. Delivery &amp; Preorder Timelines
@@ -94,7 +99,7 @@ export function TermsPage() {
                 1. Acceptance of Terms
               </h2>
               <p>
-                By accessing this website, configuring custom shoe selections in your shopping bag, or submitting an order to our official WhatsApp line, you acknowledge and agree to be bound by these Terms of Service. If you do not agree with any provision stated herein, we ask that you do not finalize your order.
+                By accessing this website, configuring shoe selections in your shopping bag, or submitting an order through our checkout, you acknowledge and agree to be bound by these Terms of Service. If you do not agree with any provision stated herein, we ask that you do not finalize your order.
               </p>
             </section>
 
@@ -119,20 +124,20 @@ export function TermsPage() {
             {/* Section 3 */}
             <section id="ordering" className="scroll-mt-28 space-y-4">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-                3. Order Placement &amp; Direct Concierge Handoff
+                3. Order Placement
               </h2>
               <p>
-                Our store employs a high-touch direct communication model:
+                Our store uses a secure online checkout flow:
               </p>
               <div className="space-y-3">
                 <p>
                   1. You select your preferred loafer silhouette, size (EU 37–45), colorway, and enter your delivery address details.
                 </p>
                 <p>
-                  2. Clicking &ldquo;Request via WhatsApp&rdquo; or &ldquo;Complete Checkout via WhatsApp&rdquo; compiles your order parameters into an official dispatch request sent directly to our verified vendor number (<strong>+233 54 530 8130</strong>).
+                  2. You review the order summary and complete payment by Mobile Money or card through our secure Paystack checkout.
                 </p>
                 <p>
-                  3. An order is formally confirmed and reserved once verified by our customer care team and after payment advice is received.
+                  3. An order is formally confirmed and reserved after Paystack verifies payment. Your confirmation page provides a private downloadable receipt.
                 </p>
               </div>
             </section>
@@ -140,7 +145,7 @@ export function TermsPage() {
             {/* Section 4 */}
             <section id="pricing-payment" className="scroll-mt-28 space-y-4">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-                4. Pricing &amp; Mobile Money (MoMo) Payment Policy
+                4. Pricing &amp; Secure Payment Policy
               </h2>
               <p>
                 All prices on this website are listed in <strong>Ghana Cedis (GHS)</strong>. We reserve the right to adjust catalog pricing without prior notice; however, active orders confirmed prior to a price update will be honored at the quoted rate.
@@ -148,17 +153,13 @@ export function TermsPage() {
               <div className="border border-border p-5 bg-secondary/15 space-y-3">
                 <div className="flex items-center gap-2 text-foreground font-bold text-xs uppercase tracking-wider">
                   <CreditCard className="h-4 w-4 text-accent" />
-                  <span>Official Payment Credentials</span>
+                  <span>Secure Paystack Checkout</span>
                 </div>
                 <p className="text-xs text-foreground/80 leading-relaxed">
-                  Payments are accepted strictly via verified Mobile Money transfer to:
+                  Payments are processed securely through Paystack. Customers may pay by supported Mobile Money or card methods presented at checkout.
                 </p>
-                <div className="bg-background border border-border p-3 text-xs space-y-1 font-mono">
-                  <p><strong>Account Name:</strong> {MOMO_DETAILS.name}</p>
-                  <p><strong>MoMo Number:</strong> {MOMO_DETAILS.formattedNumber}</p>
-                </div>
                 <p className="text-xs text-muted-foreground">
-                  <strong>Important:</strong> Never send payments to unauthorized third-party numbers. Full payment confirmation (with a screenshot of the telecommunication provider&rsquo;s confirmation SMS or receipt advice) is required prior to parcel dispatch.
+                  <strong>Important:</strong> Never share card details, Mobile Money PINs, OTPs, or payment credentials with anyone. Payment is confirmed only after Paystack verifies the transaction.
                 </p>
               </div>
             </section>
@@ -189,7 +190,7 @@ export function TermsPage() {
                   <ul className="text-xs text-muted-foreground space-y-1.5">
                     <li>• Non-black custom leather colorways are bespoke preorders.</li>
                     <li>• <strong>Production &amp; Logistics Window:</strong> 8 to 12 weeks.</li>
-                    <li>• Regular WhatsApp status updates provided by our concierge.</li>
+                    <li>• Order updates are shared through our concierge support channel when needed.</li>
                   </ul>
                 </div>
               </div>
@@ -241,7 +242,7 @@ export function TermsPage() {
                 <strong>In-Stock Orders:</strong> Can be modified or cancelled prior to parcel handoff to the regional dispatch driver. Once the parcel is in transit, the order is subject to our standard 24-hour fulfillment guarantee.
               </p>
               <p>
-                <strong>Pre-Order Reservations:</strong> Because bespoke preorder colorways are committed directly to factory material allocation and artisan crafting, pre-order payments are non-refundable once production has commenced.
+                <strong>Pre-Order Reservations:</strong> Once a pre-order has been initiated and moved into processing, it cannot be cancelled. Because bespoke colorways are committed to factory material allocation and artisan crafting, payments for processed pre-orders are non-refundable, except where a store-side fulfillment error is covered by our Refund &amp; Return Policy.
               </p>
             </section>
 

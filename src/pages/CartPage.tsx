@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ShoppingBag,
@@ -13,10 +14,15 @@ import {
 import { useCart } from "@/hooks/useCart";
 import { formatGHS } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
+import { BRAND_NAME } from "@/lib/constants";
 
 export function CartPage() {
   const { items, updateQuantity, removeItem, clearCart, totalItems, subtotalGHS } = useCart();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = `Shopping Bag — ${BRAND_NAME}`;
+  }, []);
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20">

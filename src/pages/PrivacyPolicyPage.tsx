@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Shield, Lock, Eye, FileText, Phone, CheckCircle2, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { BRAND_NAME, VENDOR_WHATSAPP } from "@/lib/constants";
@@ -5,6 +6,10 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function PrivacyPolicyPage() {
   const lastUpdated = "September 2026";
+
+  useEffect(() => {
+    document.title = `Privacy Policy — ${BRAND_NAME}`;
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -53,7 +58,7 @@ export function PrivacyPolicyPage() {
                   3. Purpose of Processing
                 </a>
                 <a href="#whatsapp-momo" className="block py-1 hover:text-foreground transition-colors">
-                  4. WhatsApp &amp; MoMo Security
+                  4. Payment &amp; Support Security
                 </a>
                 <a href="#third-party" className="block py-1 hover:text-foreground transition-colors">
                   5. Delivery &amp; Courier Sharing
@@ -131,7 +136,7 @@ export function PrivacyPolicyPage() {
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-accent shrink-0 mt-0.5" />
                   <span>
-                    <strong>Payment Verification Data:</strong> Mobile Money (MTN / Telecel / AT) transaction ID, sender reference name, and payment advice receipt screenshot shared via WhatsApp. We never request or store your Mobile Money PIN, secret credentials, or banking passwords.
+                    <strong>Payment &amp; Order Data:</strong> Paystack payment reference, payment status, order total, and receipt-access data needed to confirm payment and issue your private order receipt. We never request or store card numbers, Mobile Money PINs, OTPs, or banking passwords.
                   </span>
                 </li>
               </ul>
@@ -184,17 +189,17 @@ export function PrivacyPolicyPage() {
             {/* Section 4 */}
             <section id="whatsapp-momo" className="scroll-mt-28 space-y-4">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-                4. WhatsApp &amp; MoMo Security
+                4. Payment Security &amp; Support Channels
               </h2>
               <p>
-                Our store utilizes a streamlined direct-to-concierge checkout model:
+                Our store uses secure Paystack checkout for all transactions, with WhatsApp available exclusively for customer support:
               </p>
               <div className="space-y-3">
                 <p>
-                  <strong>End-to-End Encrypted Communications:</strong> When you generate your order from our website, an encrypted message payload is routed directly to our official WhatsApp line (<strong>+233 54 530 8130</strong>). WhatsApp conversations are protected with end-to-end encryption according to Meta&rsquo;s security architecture.
+                  <strong>Secure Payment Processing:</strong> Payments are initiated and verified through Paystack. We do not collect or store your card number, Mobile Money PIN, OTP, or banking credentials.
                 </p>
                 <p>
-                  <strong>Zero Payment Credential Exposure:</strong> Mobile Money transfers are initiated directly through your telecommunications provider&rsquo;s USSD menu (*170#, *110#, etc.) or verified provider apps to our official recipient account (<strong>Nana Yaa Omane Mensah / 054 530 8130</strong>). Our web application does not process, capture, or store your private MoMo authorization codes.
+                  <strong>Support Communications:</strong> WhatsApp may be used for order support, sizing guidance, delivery coordination, or claims. It is not used to submit payment proof or authorize payment.
                 </p>
               </div>
             </section>
@@ -221,7 +226,7 @@ export function PrivacyPolicyPage() {
                 Your shopping bag items and cart selections are stored locally in your web browser&rsquo;s local storage for your convenience, allowing you to return to your selections without requiring an account login.
               </p>
               <p>
-                Transaction communication records on WhatsApp are retained for accounting, warranty, and 48-hour size exchange audit purposes. Inactive records are periodically purged in accordance with standard business bookkeeping standards.
+                Order and payment-confirmation records are retained for accounting, warranty, fulfilment, and 48-hour size exchange audit purposes. Inactive records are periodically purged in accordance with standard business bookkeeping standards.
               </p>
             </section>
 

@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { PRODUCTS } from "@/lib/products";
+import { BRAND_NAME } from "@/lib/constants";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/ui/Reveal";
 import {
@@ -60,6 +61,10 @@ export function CollectionPage() {
   const [showStickyBar, setShowStickyBar] = useState(false);
 
   const filterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.title = `Collection — ${BRAND_NAME}`;
+  }, []);
 
   useEffect(() => {
     setActiveCategory(categoryParam);

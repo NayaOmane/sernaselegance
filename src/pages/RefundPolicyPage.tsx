@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { RotateCcw, Clock, AlertCircle, CheckCircle2, Truck, ShieldCheck, Phone, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { BRAND_NAME, VENDOR_WHATSAPP } from "@/lib/constants";
@@ -5,6 +6,10 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function RefundPolicyPage() {
   const lastUpdated = "September 2026";
+
+  useEffect(() => {
+    document.title = `Refund & Return Policy — ${BRAND_NAME}`;
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -192,6 +197,7 @@ export function RefundPolicyPage() {
                 <li>The shoes show signs of wear, sole scuffing, vamp creasing, or outdoor use.</li>
                 <li>Claims submitted past the 24-hour delivery inspection window.</li>
                 <li>Damage or alterations caused by customer handling or unauthorized third-party cleaning/stretching.</li>
+                <li>A pre-order has been initiated and moved into processing. Processed bespoke pre-orders cannot be cancelled or refunded, except for a verified store-side fulfillment error.</li>
               </ul>
             </div>
 

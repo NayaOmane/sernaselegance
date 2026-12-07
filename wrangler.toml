@@ -1,0 +1,20 @@
+name = "the-leather-dispatch"
+compatibility_date = "2026-11-17"
+pages_build_output_dir = "dist"
+
+# The base binding is used by production deployments.
+[[d1_databases]]
+binding = "DB"
+database_name = "the-leather-dispatch-production"
+database_id = "642d7fd8-1d2d-45b4-a0aa-0d46bf43cb3c"
+# Required by Cloudflare Pages local development; it is a binding name, not a
+# remote database UUID.
+preview_database_id = "DB"
+
+# Pages preview deployments use an isolated database. Cloudflare applies this
+# override to every non-production branch deployment.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "the-leather-dispatch-preview"
+database_id = "85d6a2df-961b-4679-91b5-acddd4b01e66"
+preview_database_id = "DB"

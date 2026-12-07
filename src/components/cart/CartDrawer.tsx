@@ -4,10 +4,12 @@ import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, Truck, Clock } from "l
 import { useCart } from "@/hooks/useCart";
 import { formatGHS } from "@/lib/utils";
 import { isPreorderColor } from "@/lib/products";
+import { useDialogAccessibility } from "@/hooks/useDialogAccessibility";
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, updateQuantity, removeItem, totalItems, subtotalGHS } = useCart();
   const navigate = useNavigate();
+  const { dialogRef, initialFocusRef } = useDialogAccessibility(isOpen, closeCart, "cart-drawer-trigger");
 
   const hasPreorderItems = useMemo(
     () => items.some((item) => isPreorderColor(item.product.id, item.color)),
@@ -43,16 +45,24 @@ export function CartDrawer() {
       />
 
       {/* Slide-out Drawer Panel */}
-      <div className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col justify-between bg-background border-l border-border shadow-2xl transition-transform duration-300">
+      <div
+        ref={dialogRef}
+        id="shopping-bag-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shopping-bag-title"
+        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col justify-between bg-background border-l border-border shadow-2xl transition-transform duration-300"
+      >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-accent" />
-            <h2 className="font-sans font-bold text-sm uppercase tracking-[0.2em] text-foreground">
+            <h2 id="shopping-bag-title" className="font-sans font-bold text-sm uppercase tracking-[0.2em] text-foreground">
               Shopping Bag ({totalItems})
             </h2>
           </div>
           <button
+            ref={initialFocusRef}
             onClick={closeCart}
             aria-label="Close cart"
             className="p-1.5 text-foreground/70 hover:text-foreground transition-colors cursor-pointer"

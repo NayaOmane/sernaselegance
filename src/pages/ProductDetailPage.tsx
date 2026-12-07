@@ -415,7 +415,7 @@ export function ProductDetailPage() {
                   <div className="p-4 pt-0 text-xs leading-relaxed text-muted-foreground space-y-2.5">
                     {isPreorderColor(product.id, activeColor) ? (
                       <div className="p-3 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
-                        <strong>Pre-Order Piece ({activeColor}):</strong> Handcrafted to order. Dispatched in <strong>8–12 weeks</strong> after WhatsApp confirmation.
+                        <strong>Pre-Order Piece ({activeColor}):</strong> Handcrafted to order. Dispatched in <strong>8–12 weeks</strong> after verified payment.
                       </div>
                     ) : (
                       <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-900 dark:text-emerald-200 font-medium leading-relaxed">

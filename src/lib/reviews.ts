@@ -335,7 +335,7 @@ export function getProductReviews(productId: string, productName?: string): Prod
       rating: 5,
       date: "1 week ago",
       title: "Fast dispatch and immaculate luxury packaging",
-      comment: "Arrived in Kumasi within 48 hours after WhatsApp confirmation. Shoes arrived securely boxed with dust covers and care cards. Fits true to EU sizing.",
+      comment: "Arrived in Kumasi within 48 hours after verified payment. Shoes arrived securely boxed with dust covers and care cards. Fits true to EU sizing.",
       verifiedPurchase: true,
       sizePurchased: 40,
       fit: "True to Size",

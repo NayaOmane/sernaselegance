@@ -1,0 +1,8 @@
+# Local development only. Store production values as encrypted Cloudflare Pages secrets.
+PAYSTACK_SECRET_KEY=
+RATE_LIMIT_SALT=
+# Operator-only token for /api/internal/reconcile-pending. Use a distinct secret
+# in each environment; never expose it to the browser.
+RECONCILIATION_TOKEN=
+# Flat delivery charge in pesewas, for example 2500 for GHS 25.00.
+DELIVERY_FEE_PESEWAS=

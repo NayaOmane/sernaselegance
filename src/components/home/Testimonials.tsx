@@ -63,7 +63,7 @@ export function Testimonials() {
               Real People. Real Pairs.
             </h2>
             <p className="font-sans text-sm leading-relaxed text-muted-foreground mt-1">
-              Read authentic feedback from customers across Ghana after WhatsApp confirmation and courier delivery.
+              Read authentic feedback from customers across Ghana after secure payment and courier delivery.
             </p>
           </div>
           <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:gap-1 bg-secondary/30 border border-border/60 px-5 py-3.5">

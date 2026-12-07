@@ -31,6 +31,7 @@ import remTrench2 from "@/assets/new-products/rem-trench-2.webp";
 import remTrench3 from "@/assets/new-products/rem-trench-3.webp";
 import remTrench4 from "@/assets/new-products/rem-trench-4.webp";
 import remTrench5 from "@/assets/new-products/rem-trench-5.webp";
+import { COMMERCE_PRODUCTS, isInStock } from "../../functions/lib/catalog.js";
 
 export interface ProductColor {
   name: string;
@@ -54,7 +55,7 @@ export interface Product {
   isTrending?: boolean;
 }
 
-export const PRODUCTS: Product[] = [
+const PRODUCT_PRESENTATION: Product[] = [
   {
     id: "aurelius",
     name: "The Aurelius",
@@ -636,7 +637,7 @@ const REM_TRENCH_DETAILS = {
   ],
 };
 
-export const NEW_PIECES_DATA: Product[] = [
+const NEW_PIECES_PRESENTATION: Product[] = [
   {
     id: "new-rem-trench-1",
     name: "REM TRENCH - TAUPE",
@@ -699,6 +700,37 @@ export const NEW_PIECES_DATA: Product[] = [
   },
 ];
 
+const COLOR_HEX: Record<string, string> = {
+  Obsidian: "#121212",
+  Cognac: "#8B4A24",
+  Espresso: "#3D2B1F",
+  Ivory: "#EFE8DA",
+  Oxblood: "#5C1A1B",
+  Taupe: "#8B7355",
+  Charcoal: "#2A2A2A",
+  Bordeaux: "#4C1C24",
+  Olive: "#4A533C",
+  Burgundy: "#5C1A1B",
+  Brown: "#8B4A24",
+};
+
+const commerceById = new Map(COMMERCE_PRODUCTS.map((product) => [product.id, product]));
+
+function hydrateCommerceProduct(product: Product): Product {
+  const commerce = commerceById.get(product.id);
+  if (!commerce) throw new Error(`Missing commerce catalog data for ${product.id}`);
+  return {
+    ...product,
+    name: commerce.name,
+    category: commerce.category,
+    priceGHS: commerce.unitPricePesewas / 100,
+    colors: commerce.colors.map((name: string) => ({ name, hex: COLOR_HEX[name] || "#6B665E" })),
+  };
+}
+
+export const PRODUCTS = PRODUCT_PRESENTATION.map(hydrateCommerceProduct);
+export const NEW_PIECES_DATA = NEW_PIECES_PRESENTATION.map(hydrateCommerceProduct);
+
 export const CATALOGS = [
   { name: "All", count: PRODUCTS.length },
   { name: "Mary Jane Platform Loafers", count: PRODUCTS.filter((p) => p.category === "Mary Jane Platform Loafers").length },
@@ -727,35 +759,7 @@ export const TRENDING_PRODUCTS = PRODUCTS.filter((p) => p.isTrending);
  * - Exception: For 'artemisia' (The Artemisia), Black (Obsidian), Burgundy, and Brown are ALSO available in-stock.
  */
 export function isColorInStock(productId: string, colorName: string): boolean {
-  if (!colorName) return true;
-  const normColor = colorName.toLowerCase().trim();
-  const isBlack =
-    normColor === "black" ||
-    normColor === "obsidian" ||
-    normColor === "onyx" ||
-    normColor === "midnight";
-
-  if (isBlack) return true;
-
-  if (productId?.toLowerCase() === "artemisia") {
-    const isBurgundy =
-      normColor.includes("burgundy") ||
-      normColor.includes("oxblood") ||
-      normColor.includes("maroon") ||
-      normColor.includes("wine") ||
-      normColor.includes("bordeaux");
-    const isBrown =
-      normColor.includes("brown") ||
-      normColor.includes("cognac") ||
-      normColor.includes("espresso") ||
-      normColor.includes("tan") ||
-      normColor.includes("chocolate");
-    if (isBurgundy || isBrown) {
-      return true;
-    }
-  }
-
-  return false;
+  return !colorName || isInStock(productId, colorName);
 }
 
 export function isPreorderColor(productId: string, colorName: string): boolean {

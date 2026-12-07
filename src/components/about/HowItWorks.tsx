@@ -1,5 +1,4 @@
-import { ShoppingBag, MessageCircle, Banknote, Truck, Clock, ShieldCheck } from "lucide-react";
-import { MOMO_DETAILS } from "@/lib/constants";
+import { ShoppingBag, ClipboardCheck, CreditCard, Truck, Clock, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 const STEPS = [
@@ -12,16 +11,15 @@ const STEPS = [
   },
   {
     number: "02",
-    icon: MessageCircle,
-    title: "Request via WhatsApp",
-    description:
-      "Tap the request button on any piece. Your order details are pre-filled and sent directly to our official line for immediate processing.",
+    icon: ClipboardCheck,
+    title: "Secure Checkout",
+    description: "Review your selected pairs, enter your delivery details, and confirm the final order summary before payment.",
   },
   {
     number: "03",
-    icon: Banknote,
-    title: "MoMo Payment & Advice",
-    description: `Transfer full payment via Mobile Money to our verified account: ${MOMO_DETAILS.name} (${MOMO_DETAILS.formattedNumber}). Share your payment advice screenshot to confirm.`,
+    icon: CreditCard,
+    title: "Pay Securely",
+    description: "Complete payment by Mobile Money or card through our secure Paystack checkout. Your order is confirmed after verified payment.",
   },
   {
     number: "04",
@@ -52,7 +50,7 @@ export function HowItWorks() {
               How Ordering Works.
             </h2>
             <p className="font-sans text-sm leading-relaxed text-muted-foreground mt-1">
-              Transparent parameters, fast dispatch, and verified payments. Deliveries are processed after full payment confirmation and payment advice submission.
+              Transparent parameters, fast dispatch, and verified Paystack payments. Deliveries are processed after payment is securely confirmed.
             </p>
           </div>
         </Reveal>
@@ -88,7 +86,7 @@ export function HowItWorks() {
 
         {/* Trust Signals: Delivery Timelines & Preorder Disclosures */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* MoMo & Payment Advice Guarantee */}
+          {/* Secure payment guarantee */}
           <Reveal delay={350}>
             <div className="h-full flex items-start gap-4 border border-accent/25 bg-accent/5 p-6 sm:p-7">
               <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 text-accent">
@@ -96,13 +94,12 @@ export function HowItWorks() {
               </span>
               <div>
                 <h4 className="font-sans font-bold text-xs uppercase tracking-wider text-foreground">
-                  Official Mobile Money Account
+                  Secure Paystack Checkout
                 </h4>
                 <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground">
-                  <span className="font-semibold text-foreground">Name:</span> {MOMO_DETAILS.name} <br />
-                  <span className="font-semibold text-foreground">Number:</span> {MOMO_DETAILS.formattedNumber} ({MOMO_DETAILS.number}) <br />
+                  Pay securely by card or Mobile Money through Paystack at checkout.
                   <span className="text-[12px] text-foreground/80 mt-1.5 inline-block">
-                    * Deliveries are executed after confirmation of full payment. Please share your payment advice screenshot.
+                    * Deliveries begin after verified payment. WhatsApp is available for support, not payment confirmation.
                   </span>
                 </p>
               </div>
@@ -121,7 +118,7 @@ export function HowItWorks() {
                 </h4>
                 <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground">
                   <span className="font-semibold text-foreground">Standard In-Stock:</span> 48 hrs (Accra & Kumasi) / 72 hrs (Rest of Ghana). <br />
-                  <span className="font-semibold text-foreground">Preorders:</span> Take <span className="font-semibold text-foreground">8 – 12 weeks</span> to arrive after payment confirmation. <br />
+                  <span className="font-semibold text-foreground">Preorders:</span> Take <span className="font-semibold text-foreground">8 – 12 weeks</span> to arrive after verified payment. <br />
                   <span className="text-[12px] text-foreground/80 mt-1.5 inline-block">
                     * Delivery costs are borne by the customer upon handover.
                   </span>

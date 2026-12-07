@@ -3,6 +3,10 @@ import { formatGHS } from "@/lib/utils";
 
 interface CheckoutOrderSummaryProps {
   subtotalGHS: number;
+  quotedSubtotalGHS?: number;
+  deliveryFeeGHS?: number;
+  totalGHS?: number;
+  quoteStatus?: "loading" | "ready" | "unavailable";
   totalItems: number;
   hasPreorder?: boolean;
   isSubmitting?: boolean;
@@ -11,6 +15,10 @@ interface CheckoutOrderSummaryProps {
 
 export function CheckoutOrderSummary({
   subtotalGHS,
+  quotedSubtotalGHS,
+  deliveryFeeGHS,
+  totalGHS,
+  quoteStatus = "unavailable",
   totalItems,
   hasPreorder = false,
   isSubmitting,
@@ -32,13 +40,15 @@ export function CheckoutOrderSummary({
         <div className="flex items-center justify-between text-muted-foreground">
           <span>Items Subtotal</span>
           <span className="font-sans font-bold text-foreground text-sm">
-            {formatGHS(subtotalGHS)}
+            {formatGHS(quotedSubtotalGHS ?? subtotalGHS)}
           </span>
         </div>
 
         <div className="flex items-center justify-between text-muted-foreground">
-          <span>DELIVERY</span>
-          <span className="text-[11px] font-medium text-foreground">Express Courier</span>
+          <span>Delivery</span>
+          <span className="font-sans font-bold text-foreground text-sm">
+            {quoteStatus === "ready" && deliveryFeeGHS !== undefined ? formatGHS(deliveryFeeGHS) : "Calculated at checkout"}
+          </span>
         </div>
 
         <div className="flex items-center justify-between text-muted-foreground">
@@ -64,10 +74,12 @@ export function CheckoutOrderSummary({
           <span className="font-sans font-bold text-sm uppercase tracking-wider text-foreground block">
             Total Payable
           </span>
-          <span className="text-[10px] text-muted-foreground lowercase">Delivery fee borne by receiver</span>
+          <span className="text-[10px] text-muted-foreground lowercase">
+            {quoteStatus === "ready" ? "Verified server-side before Paystack" : "Complete delivery details to calculate"}
+          </span>
         </div>
         <span className="font-sans font-extrabold text-2xl sm:text-3xl text-foreground">
-          {formatGHS(subtotalGHS)}
+          {quoteStatus === "ready" && totalGHS !== undefined ? formatGHS(totalGHS) : "—"}
         </span>
       </div>
 

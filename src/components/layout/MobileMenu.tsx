@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { X, ArrowRight, MessageCircle, ShoppingBag } from "lucide-react";
 import { BRAND_NAME, VENDOR_WHATSAPP, SOCIAL_LINKS } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
+import { useDialogAccessibility } from "@/hooks/useDialogAccessibility";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -16,6 +17,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   // only unmount after the transition has fully completed.
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
+  const { dialogRef, initialFocusRef } = useDialogAccessibility(isOpen && mounted, onClose, "mobile-menu-trigger");
 
   useEffect(() => {
     if (isOpen) {
@@ -57,6 +59,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
       {/* Slide-out panel — translates from right */}
       <div
+        ref={dialogRef}
+        id="mobile-navigation-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mobile-navigation-title"
         className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col justify-between bg-background border-l border-border p-6 shadow-2xl"
         style={{
           transform: visible ? "translateX(0)" : "translateX(100%)",
@@ -67,6 +74,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           {/* Header */}
           <div className="flex items-center justify-between border-b border-border pb-5">
             <Link
+              id="mobile-navigation-title"
               to="/"
               onClick={onClose}
               className="font-serif text-base tracking-[0.2em] font-semibold uppercase text-foreground"
@@ -74,6 +82,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               {BRAND_NAME}
             </Link>
             <button
+              ref={initialFocusRef}
               onClick={onClose}
               aria-label="Close menu"
               className="p-1.5 text-foreground/70 hover:text-foreground transition-colors cursor-pointer"

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ShoppingBag, CheckCircle2, ShieldCheck, Clock } from "lucide-react";
 import { z } from "zod";
@@ -23,16 +23,38 @@ const checkoutSchema = z.object({
   notes: z.string().max(200).optional(),
 });
 
-const STORAGE_KEY = "the_leather_dispatch_delivery_v1";
+const LEGACY_DELIVERY_STORAGE_KEY = "the_leather_dispatch_delivery_v1";
+const DELIVERY_SESSION_STORAGE_KEY = "the_leather_dispatch_delivery_session_v1";
+const CHECKOUT_ATTEMPT_STORAGE_KEY = "the_leather_dispatch_checkout_attempt_v1";
+const DELIVERY_DRAFT_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+
+type CheckoutAttempt = {
+  idempotencyKey: string;
+  receiptToken: string;
+  signature: string;
+};
+
+type CheckoutQuote = {
+  subtotalPesewas: number;
+  deliveryFeePesewas: number;
+  totalPesewas: number;
+};
+
+type DeliveryDraft = {
+  savedAt: number;
+  data: DeliveryFormData;
+};
 
 export function CheckoutPage() {
   const { items, updateQuantity, removeItem, clearCart, totalItems, subtotalGHS } = useCart();
 
   const [formData, setFormData] = useState<DeliveryFormData>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = sessionStorage.getItem(DELIVERY_SESSION_STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved);
+        const draft = JSON.parse(saved) as DeliveryDraft;
+        if (Date.now() - draft.savedAt < DELIVERY_DRAFT_MAX_AGE_MS && draft.data) return draft.data;
+        sessionStorage.removeItem(DELIVERY_SESSION_STORAGE_KEY);
       }
     } catch {
       // ignore
@@ -50,20 +72,61 @@ export function CheckoutPage() {
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof DeliveryFormData, string>>>({});
-  const [isReadyForPayment, setIsReadyForPayment] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const checkoutAttemptRef = useRef<CheckoutAttempt | null>(null);
+  const [quote, setQuote] = useState<CheckoutQuote | null>(null);
+  const [quoteStatus, setQuoteStatus] = useState<"loading" | "ready" | "unavailable">("unavailable");
 
   useEffect(() => {
     document.title = `Checkout — ${BRAND_NAME}`;
+    try { localStorage.removeItem(LEGACY_DELIVERY_STORAGE_KEY); } catch { /* ignore */ }
   }, []);
 
-  // Persist form data locally
+  // Keep a short-lived draft only for this browser tab's checkout flow.
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+      sessionStorage.setItem(DELIVERY_SESSION_STORAGE_KEY, JSON.stringify({ savedAt: Date.now(), data: formData } satisfies DeliveryDraft));
     } catch {
       // ignore
     }
   }, [formData]);
+
+  const quoteSignature = JSON.stringify({
+    items: items.map((item) => ({ productId: item.product.id, size: item.size, colour: item.color, quantity: item.quantity })),
+    delivery: formData,
+  });
+
+  useEffect(() => {
+    const valid = checkoutSchema.safeParse(formData);
+    if (!valid.success || items.length === 0) {
+      setQuote(null);
+      setQuoteStatus("unavailable");
+      return;
+    }
+    const controller = new AbortController();
+    setQuoteStatus("loading");
+    const timer = window.setTimeout(async () => {
+      try {
+        const response = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({ intent: "quote", items: JSON.parse(quoteSignature).items, delivery: valid.data }),
+        });
+        const data = await response.json().catch(() => null);
+        if (!response.ok || !Number.isInteger(data?.totalPesewas)) throw new Error("Quote unavailable");
+        setQuote(data);
+        setQuoteStatus("ready");
+      } catch (error) {
+        if ((error as Error).name !== "AbortError") {
+          setQuote(null);
+          setQuoteStatus("unavailable");
+        }
+      }
+    }, 350);
+    return () => { controller.abort(); window.clearTimeout(timer); };
+  }, [quoteSignature]);
 
   const handleChange = <K extends keyof DeliveryFormData>(field: K, value: DeliveryFormData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -76,28 +139,59 @@ export function CheckoutPage() {
     }
   };
 
-  const handleProceedToPayment = () => {
+  const handleProceedToPayment = async () => {
     const result = checkoutSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Partial<Record<keyof DeliveryFormData, string>> = {};
       result.error.issues.forEach((issue) => {
         const field = issue.path[0] as keyof DeliveryFormData;
-        if (!fieldErrors[field]) {
-          fieldErrors[field] = issue.message;
-        }
+        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
       });
       setErrors(fieldErrors);
-
-      // Scroll to delivery section if errors exist
-      const formElement = document.getElementById("delivery-section");
-      if (formElement) {
-        formElement.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      document.getElementById("delivery-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
 
     setErrors({});
-    setIsReadyForPayment(true);
+    setCheckoutError(null);
+    setIsSubmitting(true);
+
+    const checkoutSignature = JSON.stringify({
+      items: items.map((item) => ({ id: item.product.id, size: item.size, color: item.color, quantity: item.quantity })),
+      delivery: result.data,
+    });
+    const checkoutAttempt = getCheckoutAttempt(checkoutAttemptRef.current, checkoutSignature);
+    checkoutAttemptRef.current = checkoutAttempt;
+
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((item) => ({
+            productId: item.product.id,
+            size: item.size,
+            colour: item.color,
+            quantity: item.quantity,
+          })),
+          delivery: formData,
+          idempotencyKey: checkoutAttempt.idempotencyKey,
+          receiptToken: checkoutAttempt.receiptToken,
+        }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.authorizationUrl) {
+        throw new Error(data?.error || "Payment checkout could not be prepared. Please try again.");
+      }
+      window.location.assign(data.authorizationUrl);
+    } catch (error) {
+      if (error instanceof Error && !/network|fetch/i.test(error.message)) {
+        checkoutAttemptRef.current = null;
+        clearCheckoutAttempt();
+      }
+      setCheckoutError(error instanceof Error ? error.message : "Payment checkout could not be prepared. Please try again.");
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -154,7 +248,7 @@ export function CheckoutPage() {
               Pre-Order Items in Your Bag &mdash; 8 to 12 Weeks Production Timeline
             </p>
             <p className="text-foreground/80 leading-relaxed text-[11px] sm:text-xs">
-              You have selected handcrafted pre-order colorways. These bespoke pieces take <strong>8 – 12 weeks</strong> to arrive after WhatsApp payment confirmation. In-stock pairs (Black / Obsidian) dispatch immediately within 24–48 hours.
+              You have selected handcrafted pre-order colorways. These bespoke pieces take <strong>8 – 12 weeks</strong> to arrive to dispatch after verified payment. In-stock pairs (Black / Obsidian) dispatch within 24–48 hours after verified payment.
             </p>
           </div>
         </div>
@@ -209,67 +303,48 @@ export function CheckoutPage() {
 
           {/* Right Column: Sticky Order Summary */}
           <div className="lg:col-span-5 xl:col-span-4">
+            {checkoutError && (
+              <p role="alert" className="mb-4 border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
+                {checkoutError}
+              </p>
+            )}
             <CheckoutOrderSummary
               subtotalGHS={subtotalGHS}
+              quotedSubtotalGHS={quote ? quote.subtotalPesewas / 100 : undefined}
+              deliveryFeeGHS={quote ? quote.deliveryFeePesewas / 100 : undefined}
+              totalGHS={quote ? quote.totalPesewas / 100 : undefined}
+              quoteStatus={quoteStatus}
               totalItems={totalItems}
               hasPreorder={items.some((item) => isPreorderColor(item.product.id, item.color))}
+              isSubmitting={isSubmitting}
               onProceedToPayment={handleProceedToPayment}
             />
           </div>
         </div>
       )}
 
-      {/* Phase 4 Confirmation Ready Notification Modal */}
-      {isReadyForPayment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="w-full max-w-lg bg-background border border-border p-6 sm:p-8 space-y-6 shadow-2xl">
-            <div className="flex items-center gap-3 text-emerald-600">
-              <CheckCircle2 className="h-6 w-6 shrink-0" />
-              <h3 className="font-sans font-bold text-lg uppercase tracking-tight text-foreground">
-                Delivery Details Validated!
-              </h3>
-            </div>
 
-            <div className="space-y-3 text-xs text-muted-foreground border-y border-border py-4">
-              <p>
-                <strong className="text-foreground uppercase tracking-wider">Recipient:</strong> {formData.fullName} ({formData.phone})
-              </p>
-              <p>
-                <strong className="text-foreground uppercase tracking-wider">Destination:</strong> {formData.city}, {formData.region} Region &mdash; {formData.address}
-              </p>
-              <p>
-                <strong className="text-foreground uppercase tracking-wider">Email:</strong> {formData.email}
-              </p>
-              <p>
-                <strong className="text-foreground uppercase tracking-wider">Fulfillment:</strong>{" "}
-                <span className={items.some((item) => isPreorderColor(item.product.id, item.color)) ? "text-amber-700 dark:text-amber-400 font-bold" : "text-emerald-700 dark:text-emerald-400 font-bold"}>
-                  {items.some((item) => isPreorderColor(item.product.id, item.color))
-                    ? "Contains Pre-Order (8–12 Weeks Handcrafted Dispatch)"
-                    : "In-Stock (24–48h Express Courier Dispatch)"}
-                </span>
-              </p>
-              <p>
-                <strong className="text-foreground uppercase tracking-wider">Total:</strong>{" "}
-                <span className="text-foreground font-bold text-sm">GHS {subtotalGHS.toLocaleString()}</span> ({totalItems} items)
-              </p>
-            </div>
-
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Phase 4 is complete! The single-page checkout and delivery validator is active. In <strong>Phase 5</strong>, this action triggers the Paystack inline payment popup directly.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsReadyForPayment(false)}
-                className="w-full border border-foreground bg-foreground px-5 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-background hover:bg-accent hover:border-accent transition-colors cursor-pointer"
-              >
-                Close & Return to Checkout
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
+}
+
+function getCheckoutAttempt(current: CheckoutAttempt | null, signature: string): CheckoutAttempt {
+  if (current?.signature === signature) return current;
+  try {
+    const stored = sessionStorage.getItem(CHECKOUT_ATTEMPT_STORAGE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored) as CheckoutAttempt;
+      if (parsed.signature === signature && /^[0-9a-f-]{36}$/i.test(parsed.idempotencyKey) && /^[0-9a-f]{64}$/i.test(parsed.receiptToken)) return parsed;
+    }
+  } catch {
+    // Use a fresh attempt when session storage is unavailable or malformed.
+  }
+  const receiptToken = [...crypto.getRandomValues(new Uint8Array(32))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  const attempt = { idempotencyKey: crypto.randomUUID(), receiptToken, signature };
+  try { sessionStorage.setItem(CHECKOUT_ATTEMPT_STORAGE_KEY, JSON.stringify(attempt)); } catch { /* ignore */ }
+  return attempt;
+}
+
+function clearCheckoutAttempt() {
+  try { sessionStorage.removeItem(CHECKOUT_ATTEMPT_STORAGE_KEY); } catch { /* ignore */ }
 }

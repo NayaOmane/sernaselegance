@@ -1,5 +1,5 @@
 import { Check, MapPin, Instagram, ExternalLink } from "lucide-react";
-import { MOMO_DETAILS, SOCIAL_LINKS, VENDOR_WHATSAPP } from "@/lib/constants";
+import { SOCIAL_LINKS, VENDOR_WHATSAPP } from "@/lib/constants";
 import { Reveal } from "@/components/ui/Reveal";
 
 const STATS = [
@@ -9,9 +9,9 @@ const STATS = [
 ];
 
 const CREDENTIALS = [
-  `Verified MoMo account: ${MOMO_DETAILS.name} (${MOMO_DETAILS.formattedNumber})`,
+  "Secure Paystack checkout for Mobile Money and card payments",
   "Nationwide delivery across Ghana (delivery fee borne by customer)",
-  "Full payment confirmation with verified payment advice receipts",
+  "Verified payment confirmation and downloadable order receipts",
   "Preorder transparent timeline: 8 – 12 weeks after confirmation",
   "Curated premium genuine leather loafers in signature beige & brown tones",
 ];
@@ -51,7 +51,7 @@ export function AboutAtelier() {
                   We believe in 100% transparency: every pair is vetted for genuine leather construction, comfort, and distinction. Deliveries are fulfilled across all 16 regions with dedicated 48-hour delivery in Accra & Kumasi, and 72-hour delivery across all other regions.
                 </p>
                 <p>
-                  Whether ordering our in-stock Mary Jane Platform, Flat Sole, Chunky, and Extra Chunky loafers or booking exclusive preorders, we ensure every transaction is secure and confirmed directly on WhatsApp with official payment advice.
+                  Whether ordering our in-stock Mary Jane Platform, Flat Sole, Chunky, and Extra Chunky loafers or booking exclusive preorders, we ensure every transaction is securely processed through Paystack, with WhatsApp available for concierge support.
                 </p>
               </div>
 

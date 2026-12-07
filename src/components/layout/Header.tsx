@@ -7,7 +7,7 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { totalItems, openCart } = useCart();
+  const { totalItems, isOpen: isCartOpen, openCart } = useCart();
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
@@ -69,8 +69,12 @@ export function Header() {
 
           {/* Cart Drawer Trigger */}
           <button
+            id="cart-drawer-trigger"
             onClick={openCart}
             aria-label={`Open shopping bag (${totalItems} items)`}
+            aria-haspopup="dialog"
+            aria-expanded={isCartOpen}
+            aria-controls="shopping-bag-dialog"
             className="relative inline-flex h-9 items-center gap-2 border border-border px-3 text-xs font-semibold uppercase tracking-wider text-foreground hover:border-foreground hover:bg-secondary/40 transition-colors cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4 text-accent" />
@@ -82,8 +86,12 @@ export function Header() {
 
           {/* Hamburger toggle button */}
           <button
+            id="mobile-menu-trigger"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open navigation menu"
+            aria-haspopup="dialog"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation-dialog"
             className="inline-flex h-9 w-9 items-center justify-center border border-border text-foreground/80 hover:text-foreground hover:border-foreground transition-colors lg:hidden cursor-pointer"
           >
             <Menu className="h-4.5 w-4.5" />

@@ -6,12 +6,16 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/ui/Reveal";
 import {
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Sparkles,
   TrendingUp,
   RotateCcw,
   SlidersHorizontal,
   ArrowUp,
 } from "lucide-react";
+
+const ITEMS_PER_PAGE = 12;
 
 const CATEGORY_OPTIONS = [
   { id: "all", label: "All Categories", badge: "25" },
@@ -111,22 +115,34 @@ export function CollectionPage() {
   const handleSelectCategory = (catId: string) => {
     setActiveCategory(catId);
     setOpenDropdown(null);
+    const next = new URLSearchParams(searchParams);
+    next.delete("page");
     if (catId === "all") {
-      searchParams.delete("category");
-      setSearchParams(searchParams, { replace: true });
+      next.delete("category");
     } else {
-      setSearchParams({ category: catId }, { replace: true });
+      next.set("category", catId);
     }
+    setSearchParams(next, { replace: true });
   };
 
   const handleSelectSize = (sizeId: string) => {
     setActiveSize(sizeId);
     setOpenDropdown(null);
+    if (searchParams.has("page")) {
+      const next = new URLSearchParams(searchParams);
+      next.delete("page");
+      setSearchParams(next, { replace: true });
+    }
   };
 
   const handleSelectColor = (colorId: string) => {
     setActiveColor(colorId);
     setOpenDropdown(null);
+    if (searchParams.has("page")) {
+      const next = new URLSearchParams(searchParams);
+      next.delete("page");
+      setSearchParams(next, { replace: true });
+    }
   };
 
   const resetAllFilters = () => {
@@ -134,8 +150,10 @@ export function CollectionPage() {
     setActiveSize("all");
     setActiveColor("all");
     setOpenDropdown(null);
-    searchParams.delete("category");
-    setSearchParams(searchParams, { replace: true });
+    const next = new URLSearchParams(searchParams);
+    next.delete("category");
+    next.delete("page");
+    setSearchParams(next, { replace: true });
   };
 
   const isFilterApplied = activeCategory !== "all" || activeSize !== "all" || activeColor !== "all";
@@ -185,6 +203,40 @@ export function CollectionPage() {
     });
   }, [activeCategory, activeSize, activeColor]);
 
+  // Pagination
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+  const rawPage = parseInt(searchParams.get("page") || "1", 10);
+  const currentPage = Number.isFinite(rawPage)
+    ? Math.min(Math.max(1, rawPage), totalPages)
+    : 1;
+
+  const paginatedProducts = useMemo(() => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredProducts, currentPage]);
+
+  const startItem = filteredProducts.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endItem = Math.min(currentPage * ITEMS_PER_PAGE, filteredProducts.length);
+  const rangeLabel =
+    filteredProducts.length === 0
+      ? "0"
+      : startItem === endItem
+        ? `${startItem}`
+        : `${startItem}\u2013${endItem}`;
+
+  const handlePageChange = (page: number) => {
+    const clamped = Math.min(Math.max(1, page), totalPages);
+    if (clamped === currentPage) return;
+    const next = new URLSearchParams(searchParams);
+    if (clamped <= 1) {
+      next.delete("page");
+    } else {
+      next.set("page", String(clamped));
+    }
+    setSearchParams(next);
+    scrollToFilters();
+  };
+
   // Selected label helpers
   const selectedCategoryObj =
     CATEGORY_OPTIONS.find((c) => c.id === activeCategory) || CATEGORY_OPTIONS[0];
@@ -192,7 +244,7 @@ export function CollectionPage() {
   const selectedColorObj = COLOR_OPTIONS.find((c) => c.id === activeColor) || COLOR_OPTIONS[0];
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-14 py-10 sm:py-16 lg:py-20">
+    <section className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-14 pt-10 sm:pt-16 lg:pt-20 pb-24">
       
       {/* Header */}
       <Reveal>
@@ -420,7 +472,8 @@ export function CollectionPage() {
           {/* Right Status Count */}
           <div className="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t border-border/60 md:border-t-0">
             <span className="font-sans text-xs uppercase tracking-wider text-muted-foreground font-medium">
-              Showing <strong className="text-foreground font-bold">{filteredProducts.length}</strong> of {PRODUCTS.length} Pieces
+              Showing <strong className="text-foreground font-bold">{rangeLabel}</strong> of{" "}
+              {filteredProducts.length} Pieces
             </span>
           </div>
 
@@ -489,13 +542,70 @@ export function CollectionPage() {
 
       {/* Product Grid or Empty State */}
       {filteredProducts.length > 0 ? (
-        <div className="mt-8 sm:mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14">
-          {filteredProducts.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 4) * 50} className="grid grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
-              <ProductCard product={p} />
-            </Reveal>
-          ))}
-        </div>
+        <>
+          <div className="mt-8 sm:mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14">
+            {paginatedProducts.map((p, i) => (
+              <Reveal key={p.id} delay={(i % 4) * 50} className="grid grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
+                <ProductCard product={p} />
+              </Reveal>
+            ))}
+          </div>
+
+          {totalPages > 1 && (
+            <nav
+              aria-label="Collection pagination"
+              className="mt-12 sm:mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4"
+            >
+              <p className="font-sans text-xs uppercase tracking-wider text-muted-foreground">
+                Showing <strong className="text-foreground font-bold">{rangeLabel}</strong> of{" "}
+                {filteredProducts.length} Pieces
+              </p>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(currentPage - 1)}
+                  disabled={currentPage === 1}
+                  aria-label="Previous page"
+                  className="inline-flex h-9 items-center gap-1 border border-border bg-background px-3 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-foreground disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Prev</span>
+                </button>
+
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => {
+                  const isActive = pageNum === currentPage;
+                  return (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => handlePageChange(pageNum)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`inline-flex h-9 min-w-9 items-center justify-center border px-2.5 text-xs font-bold transition-colors cursor-pointer ${
+                        isActive
+                          ? "border-foreground bg-foreground text-background"
+                          : "border-border bg-background text-foreground hover:border-foreground"
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(currentPage + 1)}
+                  disabled={currentPage === totalPages}
+                  aria-label="Next page"
+                  className="inline-flex h-9 items-center gap-1 border border-border bg-background px-3 text-xs font-semibold uppercase tracking-wider text-foreground transition-colors hover:border-foreground disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  <span className="hidden sm:inline">Next</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </nav>
+          )}
+        </>
       ) : (
         <Reveal>
           <div className="mt-16 text-center border border-dashed border-border p-12 bg-secondary/10 max-w-xl mx-auto">

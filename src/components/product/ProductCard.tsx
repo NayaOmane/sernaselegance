@@ -20,7 +20,7 @@ export function ProductCard({ product }: ProductCardProps) {
           width={1000}
           height={1200}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
         />
       </Link>
 

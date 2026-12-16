@@ -87,7 +87,7 @@ export function NewPieces() {
                   src={product.image}
                   alt={product.name}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 />
               </Link>
 

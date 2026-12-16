@@ -8,11 +8,11 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group grid grid-rows-[subgrid] row-span-4 gap-y-0">
+    <article className="group grid grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
       {/* Product Image Link */}
       <Link
         to={`/collection/${product.id}`}
-        className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3] block focus-visible:ring-2 focus-visible:ring-accent outline-none"
+        className="relative aspect-square sm:aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3] block focus-visible:ring-2 focus-visible:ring-accent outline-none"
       >
         <img
           src={product.image}
@@ -25,26 +25,26 @@ export function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Header Info */}
-      <div className="mt-4 flex items-start justify-between gap-4">
-        <div>
-          <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+      <div className="mt-2.5 sm:mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
+        <div className="min-w-0">
+          <p className="font-sans text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-muted-foreground truncate">
             {product.category}
           </p>
-          <Link to={`/collection/${product.id}`} className="hover:text-accent transition-colors">
-            <h3 className="mt-1 font-sans font-semibold text-sm sm:text-base uppercase tracking-tight text-foreground">
+          <Link to={`/collection/${product.id}`} className="block min-w-0 hover:text-accent transition-colors">
+            <h3 className="mt-0.5 sm:mt-1 font-sans font-semibold text-xs sm:text-base uppercase tracking-tight text-foreground truncate">
               {product.name}
             </h3>
           </Link>
         </div>
-        <span className="shrink-0 font-sans text-sm font-semibold tracking-tight text-foreground">
+        <span className="shrink-0 font-sans text-xs sm:text-sm font-semibold tracking-tight text-foreground">
           {formatGHS(product.priceGHS)}
         </span>
       </div>
 
       {/* Colours & Sizing */}
-      <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <span className="uppercase tracking-[0.16em]">Colours</span>
+      <div className="mt-2 sm:mt-3 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <span className="hidden sm:inline uppercase tracking-[0.16em]">Colours</span>
           <span className="flex items-center gap-1.5">
             {product.colors.map((c) => (
               <span
@@ -56,7 +56,7 @@ export function ProductCard({ product }: ProductCardProps) {
             ))}
           </span>
         </div>
-        <span className="border border-border px-2 py-0.5 uppercase tracking-[0.16em]">
+        <span className="border border-border px-1.5 sm:px-2 py-0.5 uppercase tracking-[0.12em] sm:tracking-[0.16em] shrink-0">
           EU 37–45
         </span>
       </div>
@@ -64,7 +64,7 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Action Button */}
       <Link
         to={`/collection/${product.id}`}
-        className="mt-5 inline-flex items-center justify-center border border-foreground bg-foreground px-5 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-background transition-colors hover:bg-accent hover:border-accent"
+        className="mt-3 sm:mt-5 inline-flex items-center justify-center border border-foreground bg-foreground px-3 py-2.5 sm:px-5 sm:py-3 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.22em] text-background transition-colors hover:bg-accent hover:border-accent text-center"
       >
         Select Size &amp; Buy
       </Link>

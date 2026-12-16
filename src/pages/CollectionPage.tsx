@@ -192,7 +192,7 @@ export function CollectionPage() {
   const selectedColorObj = COLOR_OPTIONS.find((c) => c.id === activeColor) || COLOR_OPTIONS[0];
 
   return (
-    <section className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-12 sm:py-16 lg:py-20">
+    <section className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-14 py-10 sm:py-16 lg:py-20">
       
       {/* Header */}
       <Reveal>
@@ -498,9 +498,9 @@ export function CollectionPage() {
 
       {/* Product Grid or Empty State */}
       {filteredProducts.length > 0 ? (
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-12 sm:gap-x-6 sm:gap-y-14 lg:gap-x-8 lg:gap-y-16">
+        <div className="mt-8 sm:mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14">
           {filteredProducts.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 4) * 50} className="grid grid-rows-[subgrid] row-span-4 gap-y-0">
+            <Reveal key={p.id} delay={(i % 4) * 50} className="grid grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
               <ProductCard product={p} />
             </Reveal>
           ))}

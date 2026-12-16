@@ -64,7 +64,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="mobile-navigation-title"
-        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col justify-between bg-background border-l border-border p-6 shadow-2xl"
+        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col justify-between bg-background border-l border-border p-6 shadow-md"
         style={{
           transform: visible ? "translateX(0)" : "translateX(100%)",
           transition: "transform 500ms cubic-bezier(0.16, 1, 0.3, 1)",
@@ -162,16 +162,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           </nav>
         </div>
 
-        {/* Footer / Status */}
+        {/* Footer */}
         <div className="border-t border-border pt-6 space-y-4">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span>Nationwide Dispatch Active</span>
-          </div>
-
           <a
             href={`https://wa.me/${VENDOR_WHATSAPP}`}
             target="_blank"

@@ -80,7 +80,7 @@ export function ShopTrending() {
                   className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-end p-2.5 pb-3 sm:pb-5 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out">
-                  <span className="inline-flex max-w-[calc(100%-16px)] items-center justify-center gap-1.5 bg-background/95 border border-border/80 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground shadow-lg translate-y-2 group-hover:translate-y-0 transition-transform duration-300 ease-out">
+                  <span className="inline-flex max-w-[calc(100%-16px)] items-center justify-center gap-1.5 bg-background/95 border border-border/80 px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground shadow-sm translate-y-2 group-hover:translate-y-0 transition-transform duration-300 ease-out">
                     <ShoppingBag className="h-3 w-3 text-accent shrink-0" />
                     <span>Shop</span>
                   </span>

@@ -107,15 +107,8 @@ export function ValueRibbons() {
                 className="h-full w-full object-cover"
               />
               
-              {/* Overlay Gradient & Badge */}
+              {/* Overlay Gradient */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
-              
-              <div className="absolute top-4 left-4 sm:top-6 sm:left-6">
-                <span className="inline-flex items-center gap-2 bg-background/90 backdrop-blur-sm border border-border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-foreground shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-                  Master Finish
-                </span>
-              </div>
 
               <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-end justify-between text-white">
                 <div>

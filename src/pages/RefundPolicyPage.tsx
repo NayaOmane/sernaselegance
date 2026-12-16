@@ -18,10 +18,9 @@ export function RefundPolicyPage() {
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Reveal>
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 border border-border/80 bg-background px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.25em] text-muted-foreground mb-4">
-                <RotateCcw className="h-3.5 w-3.5 text-accent" />
-                <span>Customer Guarantee &amp; Returns</span>
-              </div>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-accent mb-3">
+                Customer Guarantee &amp; Returns
+              </p>
               <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
                 Refund &amp; Return Policy
               </h1>

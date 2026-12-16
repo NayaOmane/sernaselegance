@@ -59,14 +59,6 @@ export function Header() {
 
         {/* Right Actions / Cart & Mobile Menu */}
         <div className="flex items-center gap-2.5 sm:gap-4">
-          <span className="hidden md:inline-flex items-center gap-2 border border-border px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-foreground/80 sm:text-[11px]">
-            <span className="relative inline-flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-600" />
-            </span>
-            <span>Nationwide Active</span>
-          </span>
-
           {/* Cart Drawer Trigger */}
           <button
             id="cart-drawer-trigger"

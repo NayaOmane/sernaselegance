@@ -19,7 +19,7 @@ function StarRating({ rating }: { rating: number }) {
 function TestimonialCard({ t, delay }: { t: Testimonial; delay: number }) {
   return (
     <Reveal delay={delay} className="flex">
-      <article className="flex flex-col justify-between h-full gap-4 border border-border/80 bg-background p-6 sm:p-7 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)]">
+      <article className="flex flex-col justify-between h-full gap-4 border border-border/80 bg-background p-6 sm:p-7">
         <div>
           <StarRating rating={t.rating} />
           <blockquote className="mt-4 font-sans text-xs sm:text-[13px] leading-relaxed text-foreground/80">

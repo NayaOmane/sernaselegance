@@ -593,7 +593,7 @@ export function ProductDetailPage() {
           onClick={() => setSizeGuideOpen(false)}
         >
           <div
-            className="w-full max-w-md max-h-[85vh] flex flex-col bg-background border border-border shadow-2xl overflow-hidden"
+            className="w-full max-w-md max-h-[85vh] flex flex-col bg-background border border-border shadow-md overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
@@ -680,7 +680,7 @@ export function ProductDetailPage() {
 
       {/* Sticky Bottom CTA Bar (Displays when scrolled past main CTAs) */}
       <div
-        className={`fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border shadow-[0_-4px_24px_-4px_rgba(0,0,0,0.12)] py-2.5 sm:py-3.5 px-4 sm:px-8 transition-transform duration-300 ease-out ${
+        className={`fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border shadow-sm py-2.5 sm:py-3.5 px-4 sm:px-8 transition-transform duration-300 ease-out ${
           showStickyBar ? "translate-y-0" : "translate-y-full pointer-events-none"
         }`}
       >

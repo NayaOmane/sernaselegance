@@ -252,7 +252,7 @@ export function CollectionPage() {
               </button>
 
               {openDropdown === "category" && (
-                <div className="absolute left-0 top-full mt-1.5 w-full md:w-[240px] bg-background border border-border/80 shadow-xl py-1.5 z-50">
+                <div className="absolute left-0 top-full mt-1.5 w-full md:w-[240px] bg-background border border-border/80 shadow-md py-1.5 z-50">
                   {CATEGORY_OPTIONS.map((cat) => {
                     const isSelected = activeCategory === cat.id;
                     const Icon = cat.icon;
@@ -318,7 +318,7 @@ export function CollectionPage() {
               </button>
 
               {openDropdown === "size" && (
-                <div className="absolute left-0 top-full mt-1.5 w-full md:w-[170px] bg-background border border-border/80 shadow-xl py-1.5 z-50 max-h-60 overflow-y-auto">
+                <div className="absolute left-0 top-full mt-1.5 w-full md:w-[170px] bg-background border border-border/80 shadow-md py-1.5 z-50 max-h-60 overflow-y-auto">
                   {SIZE_OPTIONS.map((size) => {
                     const isSelected = activeSize === size.id;
                     return (
@@ -373,7 +373,7 @@ export function CollectionPage() {
               </button>
 
               {openDropdown === "color" && (
-                <div className="absolute left-0 top-full mt-1.5 w-full md:w-[200px] bg-background border border-border/80 shadow-xl py-1.5 z-50 max-h-64 overflow-y-auto">
+                <div className="absolute left-0 top-full mt-1.5 w-full md:w-[200px] bg-background border border-border/80 shadow-md py-1.5 z-50 max-h-64 overflow-y-auto">
                   {COLOR_OPTIONS.map((color) => {
                     const isSelected = activeColor === color.id;
                     return (
@@ -428,11 +428,11 @@ export function CollectionPage() {
 
       </div>
 
-      {/* Crisp Solid Sticky Active Filter Bar (Appears under navbar when main filter is scrolled out) */}
+      {/* Crisp Solid Sticky Active Filter Bar (Appears at bottom when main filter is scrolled out) */}
       <div
         onClick={scrollToFilters}
-        className={`fixed top-14 sm:top-16 left-0 right-0 z-40 bg-background border-b border-border shadow-md transition-all duration-300 cursor-pointer ${
-          showStickyBar ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-2 pointer-events-none"
+        className={`fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border shadow-sm transition-transform duration-300 ease-out cursor-pointer ${
+          showStickyBar ? "translate-y-0 pointer-events-auto" : "translate-y-full pointer-events-none"
         }`}
         title="Click to jump to filters at the top"
       >

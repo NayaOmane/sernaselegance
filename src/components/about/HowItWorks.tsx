@@ -59,7 +59,7 @@ export function HowItWorks() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {STEPS.map((step, i) => (
             <Reveal key={step.number} delay={i * 90}>
-              <div className="group relative flex flex-col justify-between h-full bg-white dark:bg-card border border-border/80 p-6 sm:p-7 lg:p-8 hover:border-accent/50 transition-all duration-300 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)]">
+              <div className="group relative flex flex-col justify-between h-full bg-white dark:bg-card border border-border/80 p-6 sm:p-7 lg:p-8 hover:border-accent/50 transition-all duration-300">
                 {/* Top bar with Icon & Step Badge */}
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
@@ -108,7 +108,7 @@ export function HowItWorks() {
 
           {/* Preorder & Delivery Timelines */}
           <Reveal delay={450}>
-            <div className="h-full flex items-start gap-4 border border-border/80 bg-white dark:bg-card p-6 sm:p-7 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)]">
+            <div className="h-full flex items-start gap-4 border border-border/80 bg-white dark:bg-card p-6 sm:p-7">
               <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary text-foreground">
                 <Clock className="h-4.5 w-4.5" />
               </span>

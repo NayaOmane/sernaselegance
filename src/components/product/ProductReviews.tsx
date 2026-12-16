@@ -321,7 +321,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
           filteredAndSortedReviews.map((rev) => (
             <article
               key={rev.id}
-              className="border border-border bg-background p-6 sm:p-7 transition-all duration-200 hover:border-foreground/40 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)]"
+              className="border border-border bg-background p-6 sm:p-7 transition-all duration-200 hover:border-foreground/40"
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 {/* Stars & Verified Badge */}
@@ -404,7 +404,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
           onClick={() => setIsWriteModalOpen(false)}
         >
           <div
-            className="w-full max-w-lg max-h-[90vh] flex flex-col bg-background border border-border shadow-2xl overflow-hidden"
+            className="w-full max-w-lg max-h-[90vh] flex flex-col bg-background border border-border shadow-md overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}

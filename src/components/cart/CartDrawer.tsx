@@ -51,7 +51,7 @@ export function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="shopping-bag-title"
-        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col justify-between bg-background border-l border-border shadow-2xl transition-transform duration-300"
+        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col justify-between bg-background border-l border-border shadow-md transition-transform duration-300"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border px-6 py-5">

@@ -438,51 +438,42 @@ export function CollectionPage() {
       >
         <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-2.5 sm:py-3 flex items-center justify-between gap-3">
           
-          {/* Active Filter Pills List */}
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5">
-            <div className="flex items-center gap-1.5 text-accent shrink-0 mr-1">
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-foreground">
-                Active:
-              </span>
-            </div>
+          {/* Active Filter Summary */}
+          <div className="flex items-center gap-2.5 min-w-0 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-foreground">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-accent shrink-0" />
 
-            {/* Category Pill */}
-            <span
-              className={`shrink-0 inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider ${
-                activeCategory !== "all"
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border/80 bg-secondary/30 text-foreground"
-              }`}
-            >
+            {/* Category */}
+            <span className="inline-flex items-center gap-1.5 truncate">
               {selectedCategoryObj.icon && (
-                <selectedCategoryObj.icon className="h-3 w-3 text-accent" />
+                <selectedCategoryObj.icon className="h-3 w-3 text-accent shrink-0" />
               )}
-              <span>{selectedCategoryObj.label}</span>
+              <span className="truncate">{selectedCategoryObj.label}</span>
             </span>
 
-            {/* Size Pill */}
+            {/* Size */}
             {activeSize !== "all" && (
-              <span className="shrink-0 inline-flex items-center gap-1 border border-foreground bg-foreground text-background px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider">
-                <span>Size: {selectedSizeObj.label}</span>
-              </span>
+              <>
+                <span aria-hidden="true" className="text-border">|</span>
+                <span className="shrink-0">{selectedSizeObj.label}</span>
+              </>
             )}
 
-            {/* Color Pill */}
-            {activeColor !== "all" && (
-              <span className="shrink-0 inline-flex items-center gap-1.5 border border-foreground bg-foreground text-background px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider">
-                {selectedColorObj.hex && (
-                  <span
-                    className="h-2 w-2 rounded-full border border-white/40"
-                    style={{ backgroundColor: selectedColorObj.hex }}
-                  />
-                )}
-                <span>{selectedColorObj.label}</span>
-              </span>
+            {/* Color Swatch Only */}
+            {activeColor !== "all" && selectedColorObj.hex && (
+              <>
+                <span aria-hidden="true" className="text-border">|</span>
+                <span
+                  role="img"
+                  aria-label={`Color: ${selectedColorObj.label}`}
+                  title={selectedColorObj.label}
+                  className="h-3.5 w-3.5 rounded-full border border-foreground/30 shrink-0"
+                  style={{ backgroundColor: selectedColorObj.hex }}
+                />
+              </>
             )}
 
             {/* Counter */}
-            <span className="shrink-0 hidden md:inline-block font-sans text-[11px] uppercase tracking-wider text-muted-foreground ml-1">
+            <span className="shrink-0 hidden md:inline-block font-sans text-[11px] font-normal uppercase tracking-wider text-muted-foreground ml-1">
               ({filteredProducts.length} pieces)
             </span>
           </div>

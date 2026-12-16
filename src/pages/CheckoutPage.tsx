@@ -1,6 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ShoppingBag, CheckCircle2, ShieldCheck, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ShoppingBag,
+  CheckCircle2,
+  Clock,
+  ChevronDown,
+  Pencil,
+} from "lucide-react";
 import { z } from "zod";
 import { useCart } from "@/hooks/useCart";
 import { DeliveryForm, type DeliveryFormData } from "@/components/checkout/DeliveryForm";
@@ -8,6 +16,7 @@ import { CheckoutItemsList } from "@/components/checkout/CheckoutItemsList";
 import { CheckoutOrderSummary } from "@/components/checkout/CheckoutOrderSummary";
 import { Reveal } from "@/components/ui/Reveal";
 import { BRAND_NAME } from "@/lib/constants";
+import { formatGHS } from "@/lib/utils";
 import { isPreorderColor } from "@/lib/products";
 
 const phoneRegex = /^(?:\+?233|0)\d{9}$/;
@@ -22,6 +31,26 @@ const checkoutSchema = z.object({
   address: z.string().trim().min(4, "Enter a digital address code, street, or landmark").max(180),
   notes: z.string().max(200).optional(),
 });
+
+const contactSchema = checkoutSchema.pick({
+  fullName: true,
+  phone: true,
+  whatsapp: true,
+  email: true,
+});
+
+const deliverySchema = checkoutSchema.pick({
+  region: true,
+  city: true,
+  address: true,
+  notes: true,
+});
+
+const CHECKOUT_STEPS = [
+  { id: 1 as const, label: "Contact" },
+  { id: 2 as const, label: "Delivery" },
+  { id: 3 as const, label: "Review & Pay" },
+];
 
 const LEGACY_DELIVERY_STORAGE_KEY = "the_leather_dispatch_delivery_v1";
 const DELIVERY_SESSION_STORAGE_KEY = "the_leather_dispatch_delivery_session_v1";
@@ -71,6 +100,8 @@ export function CheckoutPage() {
     };
   });
 
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof DeliveryFormData, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -136,6 +167,36 @@ export function CheckoutPage() {
         delete next[field];
         return next;
       });
+    }
+  };
+
+  const scrollToFormTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleNextStep = () => {
+    const schema = step === 1 ? contactSchema : deliverySchema;
+    const result = schema.safeParse(formData);
+    if (!result.success) {
+      const fieldErrors: Partial<Record<keyof DeliveryFormData, string>> = {};
+      result.error.issues.forEach((issue) => {
+        const field = issue.path[0] as keyof DeliveryFormData;
+        if (!fieldErrors[field]) fieldErrors[field] = issue.message;
+      });
+      setErrors(fieldErrors);
+      return;
+    }
+    setErrors({});
+    setStep((prev) => (prev === 1 ? 2 : 3));
+    scrollToFormTop();
+  };
+
+  const goToStep = (targetStep: 1 | 2 | 3) => {
+    if (targetStep === step) return;
+    if (targetStep < step) {
+      setErrors({});
+      setStep(targetStep);
+      scrollToFormTop();
     }
   };
 
@@ -223,19 +284,13 @@ export function CheckoutPage() {
 
       {/* Page Header */}
       <Reveal>
-        <div className="border-b border-border pb-6 mb-8 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-          <div>
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
-              Single-Page Order Verification
-            </p>
-            <h1 className="mt-1 font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-foreground">
-              Express Checkout
-            </h1>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 text-accent" />
-            <span className="uppercase tracking-wider">All 16 Regions Dispatch</span>
-          </div>
+        <div className="border-b border-border pb-6 mb-8">
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
+            Step {step} of 3 &mdash; {CHECKOUT_STEPS[step - 1].label}
+          </p>
+          <h1 className="mt-1 font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-foreground">
+            Express Checkout
+          </h1>
         </div>
       </Reveal>
 
@@ -275,50 +330,209 @@ export function CheckoutPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left Column: Items Review + Delivery Form */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-10">
-            {/* 1. Ordered Items in Bag */}
-            <section className="bg-background">
-              <CheckoutItemsList
-                items={items}
-                onUpdateQuantity={updateQuantity}
-                onRemoveItem={removeItem}
-                onClearCart={clearCart}
-              />
-            </section>
+        <div className="space-y-8">
+          {/* 3-Step Progress Bar */}
+          <nav aria-label="Checkout steps" className="border border-border bg-secondary/10 p-3 sm:p-4">
+            <ol className="grid grid-cols-3 gap-2 sm:gap-4">
+              {CHECKOUT_STEPS.map((s) => {
+                const isCompleted = s.id < step;
+                const isCurrent = s.id === step;
+                return (
+                  <li key={s.id}>
+                    <button
+                      type="button"
+                      disabled={!isCompleted}
+                      onClick={() => goToStep(s.id)}
+                      className={`w-full flex items-center justify-center sm:justify-start gap-2 px-2.5 py-2 text-xs uppercase tracking-wider transition-colors ${
+                        isCurrent
+                          ? "bg-foreground text-background font-bold"
+                          : isCompleted
+                            ? "bg-background border border-border text-foreground hover:border-foreground cursor-pointer font-semibold"
+                            : "text-muted-foreground/60 cursor-default font-medium"
+                      }`}
+                    >
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-[10px] font-bold">
+                        {isCompleted ? <CheckCircle2 className="h-3.5 w-3.5" /> : s.id}
+                      </span>
+                      <span className="truncate text-[10px] sm:text-xs">{s.label}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
 
-            {/* 2. Delivery Information Form */}
-            <section
-              id="delivery-section"
-              className="border border-border p-6 sm:p-8 bg-background scroll-mt-24 shadow-xs"
-            >
-              <DeliveryForm
-                data={formData}
-                errors={errors}
-                onChange={handleChange}
-              />
-            </section>
-          </div>
+          {/* Mobile Collapsible Bag Summary during Steps 1 & 2 */}
+          {step < 3 && (
+            <div className="lg:hidden border border-border bg-secondary/15">
+              <button
+                type="button"
+                onClick={() => setMobileSummaryOpen((o) => !o)}
+                className="w-full flex items-center justify-between px-4 py-3 text-xs font-semibold uppercase tracking-wider text-foreground cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <ShoppingBag className="h-4 w-4 text-accent" />
+                  <span>
+                    Bag Summary ({totalItems} {totalItems === 1 ? "Pair" : "Pairs"})
+                  </span>
+                </span>
+                <span className="inline-flex items-center gap-2 font-bold">
+                  <span>{formatGHS(quote ? quote.totalPesewas / 100 : subtotalGHS)}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${mobileSummaryOpen ? "rotate-180" : ""}`}
+                  />
+                </span>
+              </button>
+              {mobileSummaryOpen && (
+                <div className="border-t border-border p-4 bg-background">
+                  <CheckoutItemsList
+                    items={items}
+                    onUpdateQuantity={updateQuantity}
+                    onRemoveItem={removeItem}
+                    onClearCart={clearCart}
+                  />
+                </div>
+              )}
+            </div>
+          )}
 
-          {/* Right Column: Sticky Order Summary */}
-          <div className="lg:col-span-5 xl:col-span-4">
-            {checkoutError && (
-              <p role="alert" className="mb-4 border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
-                {checkoutError}
-              </p>
-            )}
-            <CheckoutOrderSummary
-              subtotalGHS={subtotalGHS}
-              quotedSubtotalGHS={quote ? quote.subtotalPesewas / 100 : undefined}
-              deliveryFeeGHS={quote ? quote.deliveryFeePesewas / 100 : undefined}
-              totalGHS={quote ? quote.totalPesewas / 100 : undefined}
-              quoteStatus={quoteStatus}
-              totalItems={totalItems}
-              hasPreorder={items.some((item) => isPreorderColor(item.product.id, item.color))}
-              isSubmitting={isSubmitting}
-              onProceedToPayment={handleProceedToPayment}
-            />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Column: Active Step Content */}
+            <div className="lg:col-span-7 xl:col-span-8 space-y-8">
+              {step === 1 && (
+                <section className="border border-border p-6 sm:p-8 bg-background">
+                  <DeliveryForm
+                    data={formData}
+                    errors={errors}
+                    onChange={handleChange}
+                    section="contact"
+                  />
+                  <div className="mt-8 pt-6 border-t border-border flex justify-end">
+                    <button
+                      type="button"
+                      onClick={handleNextStep}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-colors hover:bg-accent hover:border-accent cursor-pointer"
+                    >
+                      <span>Continue to Delivery</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </section>
+              )}
+
+              {step === 2 && (
+                <section className="border border-border p-6 sm:p-8 bg-background">
+                  <DeliveryForm
+                    data={formData}
+                    errors={errors}
+                    onChange={handleChange}
+                    section="delivery"
+                  />
+                  <div className="mt-8 pt-6 border-t border-border flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => goToStep(1)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-border bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-foreground hover:border-foreground transition-colors cursor-pointer"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                      <span>Back to Contact</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextStep}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-8 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-colors hover:bg-accent hover:border-accent cursor-pointer"
+                    >
+                      <span>Review &amp; Pay</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </section>
+              )}
+
+              {step === 3 && (
+                <>
+                  {/* Contact & Delivery Summary Card */}
+                  <section className="border border-border bg-secondary/10 p-5 sm:p-6 space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="border border-border bg-background p-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                            Contact
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => goToStep(1)}
+                            className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-accent hover:underline cursor-pointer"
+                          >
+                            <Pencil className="h-3 w-3" />
+                            Edit
+                          </button>
+                        </div>
+                        <p className="text-sm font-bold text-foreground">{formData.fullName}</p>
+                        <p className="text-xs text-muted-foreground">
+                          Tel: {formData.phone} &middot; WA: {formData.whatsapp}
+                        </p>
+                        <p className="text-xs text-muted-foreground truncate">{formData.email}</p>
+                      </div>
+
+                      <div className="border border-border bg-background p-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                            Delivery To
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => goToStep(2)}
+                            className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-accent hover:underline cursor-pointer"
+                          >
+                            <Pencil className="h-3 w-3" />
+                            Edit
+                          </button>
+                        </div>
+                        <p className="text-sm font-bold text-foreground">
+                          {formData.city}, {formData.region} Region
+                        </p>
+                        <p className="text-xs text-muted-foreground">{formData.address}</p>
+                        {formData.notes && (
+                          <p className="text-[11px] italic text-muted-foreground">Note: {formData.notes}</p>
+                        )}
+                      </div>
+                    </div>
+                  </section>
+
+                  {/* Ordered Items in Bag */}
+                  <section className="bg-background">
+                    <CheckoutItemsList
+                      items={items}
+                      onUpdateQuantity={updateQuantity}
+                      onRemoveItem={removeItem}
+                      onClearCart={clearCart}
+                    />
+                  </section>
+                </>
+              )}
+            </div>
+
+            {/* Right Column: Sticky Order Summary (always visible on desktop, shown on Step 3 on mobile) */}
+            <div className={`lg:col-span-5 xl:col-span-4 ${step < 3 ? "hidden lg:block" : ""}`}>
+              {checkoutError && (
+                <p role="alert" className="mb-4 border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
+                  {checkoutError}
+                </p>
+              )}
+              <CheckoutOrderSummary
+                subtotalGHS={subtotalGHS}
+                quotedSubtotalGHS={quote ? quote.subtotalPesewas / 100 : undefined}
+                deliveryFeeGHS={quote ? quote.deliveryFeePesewas / 100 : undefined}
+                totalGHS={quote ? quote.totalPesewas / 100 : undefined}
+                quoteStatus={quoteStatus}
+                totalItems={totalItems}
+                hasPreorder={items.some((item) => isPreorderColor(item.product.id, item.color))}
+                isSubmitting={isSubmitting}
+                showPayButton={step === 3}
+                onProceedToPayment={handleProceedToPayment}
+              />
+            </div>
           </div>
         </div>
       )}

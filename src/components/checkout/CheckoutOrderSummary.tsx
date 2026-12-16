@@ -10,6 +10,7 @@ interface CheckoutOrderSummaryProps {
   totalItems: number;
   hasPreorder?: boolean;
   isSubmitting?: boolean;
+  showPayButton?: boolean;
   onProceedToPayment: () => void;
 }
 
@@ -22,6 +23,7 @@ export function CheckoutOrderSummary({
   totalItems,
   hasPreorder = false,
   isSubmitting,
+  showPayButton = true,
   onProceedToPayment,
 }: CheckoutOrderSummaryProps) {
   return (
@@ -49,11 +51,6 @@ export function CheckoutOrderSummary({
           <span className="font-sans font-bold text-foreground text-sm">
             {quoteStatus === "ready" && deliveryFeeGHS !== undefined ? formatGHS(deliveryFeeGHS) : "Calculated at checkout"}
           </span>
-        </div>
-
-        <div className="flex items-center justify-between text-muted-foreground">
-          <span>Payment</span>
-          <span className="text-[11px] font-semibold text-emerald-600">MoMo / Card</span>
         </div>
       </div>
 
@@ -83,29 +80,33 @@ export function CheckoutOrderSummary({
         </span>
       </div>
 
-      {/* Primary Action Button */}
-      <button
-        type="button"
-        disabled={isSubmitting || totalItems === 0}
-        onClick={onProceedToPayment}
-        className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
-      >
-        <Lock className="h-3.5 w-3.5" />
-        {isSubmitting ? "Processing..." : hasPreorder ? "Proceed with Pre-Order" : "Proceed to Payment"}
-        <ArrowRight className="h-4 w-4" />
-      </button>
+      {showPayButton && (
+        <>
+          {/* Primary Action Button */}
+          <button
+            type="button"
+            disabled={isSubmitting || totalItems === 0}
+            onClick={onProceedToPayment}
+            className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
+          >
+            <Lock className="h-3.5 w-3.5" />
+            {isSubmitting ? "Processing..." : hasPreorder ? "Proceed with Pre-Order" : "Proceed to Payment"}
+            <ArrowRight className="h-4 w-4" />
+          </button>
 
-      <p className="text-[11px] text-center text-muted-foreground">
-        By proceeding, you agree to our{" "}
-        <a href="/terms-of-service" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
-          Terms of Service
-        </a>{" "}
-        and{" "}
-        <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
-          Privacy Policy
-        </a>
-        .
-      </p>
+          <p className="text-[11px] text-center text-muted-foreground">
+            By proceeding, you agree to our{" "}
+            <a href="/terms-of-service" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+              Privacy Policy
+            </a>
+            .
+          </p>
+        </>
+      )}
 
       {/* Trust & Guarantee Notes */}
       <div className="border-t border-border pt-5 space-y-3 text-xs text-muted-foreground">

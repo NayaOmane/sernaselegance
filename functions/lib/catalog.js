@@ -319,12 +319,12 @@ export function isInStock(productId, colourName) {
   return false
 }
 
-export function getCatalogProduct(productId) {
-  return COMMERCE_PRODUCTS.find((product) => product.id === normalise(productId)) || null
+export function getCatalogProduct(productId, catalog = COMMERCE_PRODUCTS) {
+  return catalog.find((product) => product.id === normalise(productId)) || null
 }
 
-export function resolveVariant({ productId, size, colour, quantity }) {
-  const product = getCatalogProduct(productId)
+export function resolveVariant({ productId, size, colour, quantity }, catalog = COMMERCE_PRODUCTS) {
+  const product = getCatalogProduct(productId, catalog)
   if (!product) throw new Error('One of the selected products is no longer available.')
 
   const sizeEu = Number(size)
@@ -332,15 +332,18 @@ export function resolveVariant({ productId, size, colour, quantity }) {
     throw new Error('Please choose a valid EU shoe size.')
   }
 
-  const selectedColour = product.colors.find((option) => normalise(option) === normalise(colour))
-  if (!selectedColour) throw new Error('Please choose an available colour for every product.')
+  const selectedVariant = product.colors.find((option) => normalise(typeof option === 'string' ? option : option?.name) === normalise(colour))
+  if (!selectedVariant) throw new Error('Please choose an available colour for every product.')
+  const selectedColour = typeof selectedVariant === 'string' ? selectedVariant : selectedVariant.name
 
   const lineQuantity = Number(quantity)
   if (!Number.isInteger(lineQuantity) || lineQuantity < 1 || lineQuantity > MAX_QUANTITY_PER_LINE) {
     throw new Error('Please choose a valid quantity for every product.')
   }
 
-  const fulfilmentType = isInStock(product.id, selectedColour) ? 'in_stock' : 'preorder'
+  const fulfilmentType = typeof selectedVariant === 'string'
+    ? isInStock(product.id, selectedColour) ? 'in_stock' : 'preorder'
+    : selectedVariant.availability
   return {
     productId: product.id,
     productName: product.name,
@@ -354,11 +357,11 @@ export function resolveVariant({ productId, size, colour, quantity }) {
   }
 }
 
-export function resolveOrderItems(items) {
+export function resolveOrderItems(items, catalog = COMMERCE_PRODUCTS) {
   if (!Array.isArray(items) || items.length === 0) throw new Error('Your bag is empty.')
   if (items.length > MAX_LINE_ITEMS) throw new Error('Your bag has too many different items.')
 
-  const resolvedItems = items.map((item) => resolveVariant(item || {}))
+  const resolvedItems = items.map((item) => resolveVariant(item || {}, catalog))
   const hasPreorder = resolvedItems.some((item) => item.fulfilmentType === 'preorder')
   const hasInStock = resolvedItems.some((item) => item.fulfilmentType === 'in_stock')
 

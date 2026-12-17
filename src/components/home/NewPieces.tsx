@@ -1,11 +1,13 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { NEW_ARRIVALS, isColorInStock } from "@/lib/products";
+import { isColorInStock } from "@/lib/products";
+import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { formatGHS } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function NewPieces() {
+  const { newArrivals } = useProductCatalog();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -74,7 +76,7 @@ export function NewPieces() {
           ref={scrollContainerRef}
           className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-4 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {NEW_ARRIVALS.map((product) => (
+          {newArrivals.map((product) => (
             <div
               key={product.id}
               className="w-[280px] sm:w-[320px] lg:w-[340px] shrink-0 snap-start flex flex-col justify-between"
@@ -114,7 +116,7 @@ export function NewPieces() {
                     {product.colors.map((c) => (
                       <span
                         key={c.name}
-                        title={`${c.name} (${isColorInStock(product.id, c.name) ? "In Stock" : "Pre-Order"})`}
+                        title={`${c.name} (${isColorInStock(product.id, c.name, product.colors) ? "In Stock" : "Pre-Order"})`}
                         className="h-3 w-3 rounded-full border border-border cursor-help"
                         style={{ backgroundColor: c.hex }}
                       />

@@ -34,7 +34,7 @@ export function CheckoutItemsList({
 
       <div className="divide-y divide-border border border-border bg-background">
         {items.map((item) => {
-          const isPreorder = isPreorderColor(item.product.id, item.color);
+          const isPreorder = isPreorderColor(item.product.id, item.color, item.product.colors);
           return (
             <div
               key={item.id}

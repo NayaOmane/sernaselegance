@@ -1,0 +1,83 @@
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import {
+  NEW_PIECES_DATA as fallbackNewPieces,
+  PRODUCTS as fallbackProducts,
+  type Product,
+} from "@/lib/products";
+import { fetchSanityCatalog } from "@/lib/sanityCatalog";
+
+interface ProductCatalogValue {
+  products: Product[];
+  newPieces: Product[];
+  newArrivals: Product[];
+}
+
+const fallbackCatalog = [...fallbackProducts, ...fallbackNewPieces];
+
+const ProductCatalogContext = createContext<ProductCatalogValue>({
+  products: fallbackProducts,
+  newPieces: fallbackNewPieces,
+  newArrivals: fallbackProducts.filter((product) => product.isNewArrival),
+});
+
+export function ProductCatalogProvider({ children }: { children: ReactNode }) {
+  const [catalog, setCatalog] = useState<Product[]>(fallbackCatalog);
+
+  useEffect(() => {
+    let active = true;
+
+    fetchSanityCatalog()
+      .then((documents) => {
+        const updatedProducts = documents.map((document) => ({
+          id: document.productId,
+          name: document.name,
+          category: document.category,
+          priceGHS: document.unitPricePesewas / 100,
+          image: document.imageUrl,
+          colors: document.colours.map((colour) => ({
+            name: colour.name,
+            hex: colour.swatchHex,
+            availability: colour.availability,
+          })),
+          details: {
+            description: document.description,
+            bullets: document.featureBullets || [],
+          },
+          isNewArrival: Boolean(document.isNewArrival),
+          isTrending: Boolean(document.isTrending),
+        }));
+
+        if (active) setCatalog(updatedProducts);
+      })
+      .catch((error: unknown) => {
+        console.error("Could not load the published Sanity catalog; using the bundled catalog.", error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const value = useMemo(() => {
+    const products = catalog.filter((product) => product.category !== "New Piece");
+    const newPieces = catalog.filter((product) => product.category === "New Piece");
+    return {
+      products,
+      newPieces,
+      newArrivals: products.filter((product) => product.isNewArrival),
+    };
+  }, [catalog]);
+
+  return <ProductCatalogContext.Provider value={value}>{children}</ProductCatalogContext.Provider>;
+}
+
+export function useProductCatalog() {
+  return useContext(ProductCatalogContext);
+}

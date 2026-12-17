@@ -17,7 +17,7 @@ export function ColorSelector({
   error,
 }: ColorSelectorProps) {
   const isCurrentColorInStock = selectedColor
-    ? isColorInStock(productId, selectedColor)
+    ? isColorInStock(productId, selectedColor, colors)
     : true;
 
   return (
@@ -34,7 +34,7 @@ export function ColorSelector({
       <div className="flex flex-wrap gap-2.5">
         {colors.map((c) => {
           const isSelected = selectedColor === c.name;
-          const inStock = isColorInStock(productId, c.name);
+          const inStock = isColorInStock(productId, c.name, colors);
 
           return (
             <button

@@ -21,7 +21,8 @@ import {
   Clock,
   CheckCircle2,
 } from "lucide-react";
-import { PRODUCTS, NEW_PIECES_DATA, isPreorderColor, isColorInStock } from "@/lib/products";
+import { isPreorderColor, isColorInStock } from "@/lib/products";
+import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { formatGHS } from "@/lib/utils";
 import { BRAND_NAME } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
@@ -31,13 +32,14 @@ import { ProductReviews } from "@/components/product/ProductReviews";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function ProductDetailPage() {
+  const { products, newPieces } = useProductCatalog();
   const { productId } = useParams<{ productId: string }>();
   const navigate = useNavigate();
   const { addItem } = useCart();
   const carouselRef = useRef<HTMLDivElement>(null);
 
   // Find product from either main catalog or new pieces
-  const allProducts = useMemo(() => [...PRODUCTS, ...NEW_PIECES_DATA], []);
+  const allProducts = useMemo(() => [...products, ...newPieces], [products, newPieces]);
   const product = useMemo(() => {
     if (!productId) return undefined;
     const cleanId = productId.trim().toLowerCase();
@@ -102,10 +104,10 @@ export function ProductDetailPage() {
   // Related products recommendation list: same category first, followed by others
   const relatedProducts = useMemo(() => {
     if (!product) return [];
-    const sameCat = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category);
-    const otherCat = PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category);
+    const sameCat = products.filter((p) => p.id !== product.id && p.category === product.category);
+    const otherCat = products.filter((p) => p.id !== product.id && p.category !== product.category);
     return [...sameCat, ...otherCat].slice(0, 8);
-  }, [product]);
+  }, [product, products]);
 
   const scrollCarousel = (direction: "left" | "right") => {
     if (carouselRef.current) {
@@ -294,7 +296,7 @@ export function ProductDetailPage() {
 
             {/* Actions */}
             <div ref={ctaSectionRef} className="space-y-3 pt-2">
-              {isPreorderColor(product.id, activeColor) ? (
+              {isPreorderColor(product.id, activeColor, product.colors) ? (
                 <>
                   <button
                     type="button"
@@ -413,7 +415,7 @@ export function ProductDetailPage() {
                 </button>
                 {openSection === "delivery" && (
                   <div className="p-4 pt-0 text-xs leading-relaxed text-muted-foreground space-y-2.5">
-                    {isPreorderColor(product.id, activeColor) ? (
+                    {isPreorderColor(product.id, activeColor, product.colors) ? (
                       <div className="p-3 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
                         <strong>Pre-Order Piece ({activeColor}):</strong> Handcrafted to order. Dispatched in <strong>8–12 weeks</strong> after verified payment.
                       </div>
@@ -562,7 +564,7 @@ export function ProductDetailPage() {
                       {p.colors.map((c) => (
                         <span
                           key={c.name}
-                          title={`${c.name} (${isColorInStock(p.id, c.name) ? "In Stock" : "Pre-Order"})`}
+                          title={`${c.name} (${isColorInStock(p.id, c.name, p.colors) ? "In Stock" : "Pre-Order"})`}
                           className="h-3 w-3 rounded-full border border-border cursor-help"
                           style={{ backgroundColor: c.hex }}
                         />
@@ -724,7 +726,7 @@ export function ProductDetailPage() {
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               <span>
-                {isPreorderColor(product.id, activeColor) ? "Add Pre-Order" : "Add to Bag"}
+                {isPreorderColor(product.id, activeColor, product.colors) ? "Add Pre-Order" : "Add to Bag"}
               </span>
             </button>
 

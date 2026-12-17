@@ -12,7 +12,7 @@ export function CartDrawer() {
   const { dialogRef, initialFocusRef } = useDialogAccessibility(isOpen, closeCart, "cart-drawer-trigger");
 
   const hasPreorderItems = useMemo(
-    () => items.some((item) => isPreorderColor(item.product.id, item.color)),
+    () => items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors)),
     [items]
   );
 
@@ -95,7 +95,7 @@ export function CartDrawer() {
             </div>
           ) : (
             items.map((item) => {
-              const isPreorder = isPreorderColor(item.product.id, item.color);
+              const isPreorder = isPreorderColor(item.product.id, item.color, item.product.colors);
               return (
                 <div
                   key={item.id}

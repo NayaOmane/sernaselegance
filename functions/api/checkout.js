@@ -1,4 +1,5 @@
 import { resolveOrderItems } from '../lib/catalog.js'
+import { fetchSanityCommerceCatalog, SanityCatalogUnavailableError } from '../lib/sanity-catalog.js'
 import { validateDelivery } from '../lib/delivery.js'
 import { consumeRateLimit } from '../lib/rate-limit.js'
 import { hashReceiptToken, receiptTokenMatches } from '../lib/receipt-access.js'
@@ -25,7 +26,8 @@ export async function onRequestPost({ request, env, data }) {
 
     const body = await parseBody(request)
     const delivery = validateDelivery(body.delivery)
-    const order = resolveOrderItems(body.items)
+    const catalog = await fetchSanityCommerceCatalog()
+    const order = resolveOrderItems(body.items, catalog)
     const deliveryFeePesewas = configuredDeliveryFee(env)
     const totalPesewas = order.subtotalPesewas + deliveryFeePesewas
     if (body.intent === 'quote') {
@@ -90,6 +92,10 @@ export async function onRequestPost({ request, env, data }) {
       fulfilmentType: order.fulfilmentType, dispatchWindow: order.dispatchWindow,
     }, 201, { 'X-Request-ID': requestId })
   } catch (error) {
+    if (error instanceof SanityCatalogUnavailableError) {
+      logEvent('error', 'checkout_catalog_unavailable', { requestId })
+      return json({ error: error.message }, 503, { 'X-Request-ID': requestId })
+    }
     logEvent('error', 'checkout_failed', { requestId, errorType: errorType(error) })
     const message = error instanceof Error ? error.message : 'Checkout could not be prepared.'
     return json({ error: message }, isClientError(message) ? 400 : 500, { 'X-Request-ID': requestId })

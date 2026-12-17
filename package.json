@@ -2,6 +2,7 @@
   "name": "the-leather-dispatch",
   "private": true,
   "type": "module",
+  "workspaces": ["studio"],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -9,13 +10,18 @@
     "lint": "eslint .",
     "test": "node --test tests/unit",
     "check": "npm run lint && npm run test && npm run build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "studio": "cd studio && sanity dev",
+    "studio:deploy": "cd studio && sanity deploy",
+    "sanity:migration:plan": "node scripts/migrate-catalog-to-sanity.mjs"
   },
   "dependencies": {
+    "@sanity/client": "^7.14.0",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.18.4",
+    "styled-components": "^6.7.0",
     "zod": "^3.24.2"
   },
   "devDependencies": {
@@ -32,10 +38,15 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
     "prettier": "^3.7.3",
+    "sanity": "^5.0.0",
     "tailwindcss": "^4.2.1",
     "tw-animate-css": "^1.3.4",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
     "vite": "^7.3.1"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "esbuild@0.28.2": true
   }
 }

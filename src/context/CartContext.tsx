@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Product } from "@/lib/products";
+import { useProductCatalog } from "@/context/ProductCatalogContext";
 
 export interface CartItem {
   id: string; // Composite key: `${product.id}-${size}-${color}`
@@ -28,7 +29,8 @@ type CartAction =
   | { type: "OPEN_CART" }
   | { type: "CLOSE_CART" }
   | { type: "TOGGLE_CART" }
-  | { type: "HYDRATE"; payload: CartItem[] };
+  | { type: "HYDRATE"; payload: CartItem[] }
+  | { type: "SYNC_CATALOG"; payload: Product[] };
 
 const CART_STORAGE_KEY = "the_leather_dispatch_cart_v1";
 
@@ -38,6 +40,15 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       return {
         ...state,
         items: action.payload,
+      };
+
+    case "SYNC_CATALOG":
+      return {
+        ...state,
+        items: state.items.map((item) => {
+          const product = action.payload.find((entry) => entry.id === item.product.id);
+          return product ? { ...item, product } : item;
+        }),
       };
 
     case "ADD_ITEM": {
@@ -141,6 +152,7 @@ export interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { products, newPieces } = useProductCatalog();
   const [state, dispatch] = useReducer(cartReducer, {
     items: [],
     isOpen: false,
@@ -160,6 +172,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       // Ignore parse errors
     }
   }, []);
+
+  useEffect(() => {
+    dispatch({ type: "SYNC_CATALOG", payload: [...products, ...newPieces] });
+  }, [products, newPieces]);
 
   // Sync to localStorage
   useEffect(() => {

@@ -295,7 +295,7 @@ export function CheckoutPage() {
       </Reveal>
 
       {/* Pre-Order Disclosure Banner (shown if any items are pre-order) */}
-      {items.some((item) => isPreorderColor(item.product.id, item.color)) && (
+      {items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors)) && (
         <div className="mb-8 flex items-start gap-3.5 bg-amber-500/10 border border-amber-500/40 p-4 sm:p-5 text-xs text-amber-950 dark:text-amber-200">
           <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
@@ -527,7 +527,7 @@ export function CheckoutPage() {
                 totalGHS={quote ? quote.totalPesewas / 100 : undefined}
                 quoteStatus={quoteStatus}
                 totalItems={totalItems}
-                hasPreorder={items.some((item) => isPreorderColor(item.product.id, item.color))}
+                hasPreorder={items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors))}
                 isSubmitting={isSubmitting}
                 showPayButton={step === 3}
                 onProceedToPayment={handleProceedToPayment}

@@ -36,6 +36,7 @@ import { COMMERCE_PRODUCTS, isInStock } from "../../functions/lib/catalog.js";
 export interface ProductColor {
   name: string;
   hex: string;
+  availability?: "in_stock" | "preorder";
 }
 
 export interface ProductDetails {
@@ -758,11 +759,13 @@ export const TRENDING_PRODUCTS = PRODUCTS.filter((p) => p.isTrending);
  * - Every other color aside from Black is PRE-ORDER ONLY (8–12 weeks delivery).
  * - Exception: For 'artemisia' (The Artemisia), Black (Obsidian), Burgundy, and Brown are ALSO available in-stock.
  */
-export function isColorInStock(productId: string, colorName: string): boolean {
+export function isColorInStock(productId: string, colorName: string, colors?: ProductColor[]): boolean {
+  const catalogAvailability = colors?.find((color) => color.name.toLowerCase() === colorName.toLowerCase())?.availability;
+  if (catalogAvailability) return catalogAvailability === "in_stock";
   return !colorName || isInStock(productId, colorName);
 }
 
-export function isPreorderColor(productId: string, colorName: string): boolean {
-  return !isColorInStock(productId, colorName);
+export function isPreorderColor(productId: string, colorName: string, colors?: ProductColor[]): boolean {
+  return !isColorInStock(productId, colorName, colors);
 }
 

@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { PRODUCTS } from "@/lib/products";
+import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { BRAND_NAME } from "@/lib/constants";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/ui/Reveal";
@@ -54,6 +54,7 @@ const COLOR_OPTIONS = [
 ];
 
 export function CollectionPage() {
+  const { products } = useProductCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryParam = searchParams.get("category") || "all";
 
@@ -160,7 +161,7 @@ export function CollectionPage() {
 
   // Filter products by all 3 dimensions
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       // 1. Category Filter
       if (activeCategory !== "all") {
         if (activeCategory === "new-arrivals" || activeCategory === "New Arrivals") {
@@ -201,7 +202,7 @@ export function CollectionPage() {
 
       return true;
     });
-  }, [activeCategory, activeSize, activeColor]);
+  }, [products, activeCategory, activeSize, activeColor]);
 
   // Pagination
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));

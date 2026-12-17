@@ -1,0 +1,9 @@
+{
+  "name": "sernas-elegance-studio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "sanity": "^5.0.0",
+    "styled-components": "^6.7.0"
+  }
+}

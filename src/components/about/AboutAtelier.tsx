@@ -10,7 +10,7 @@ const STATS = [
 
 const CREDENTIALS = [
   "Secure Paystack checkout for Mobile Money and card payments",
-  "Nationwide delivery across Ghana (delivery fee borne by customer)",
+  "Nationwide delivery across Ghana; courier fee is paid directly on delivery",
   "Verified payment confirmation and downloadable order receipts",
   "Preorder transparent timeline: 8 – 12 weeks after confirmation",
   "Curated premium genuine leather loafers in signature beige & brown tones",

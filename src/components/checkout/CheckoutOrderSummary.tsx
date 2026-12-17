@@ -4,7 +4,6 @@ import { formatGHS } from "@/lib/utils";
 interface CheckoutOrderSummaryProps {
   subtotalGHS: number;
   quotedSubtotalGHS?: number;
-  deliveryFeeGHS?: number;
   totalGHS?: number;
   quoteStatus?: "loading" | "ready" | "unavailable";
   totalItems: number;
@@ -17,7 +16,6 @@ interface CheckoutOrderSummaryProps {
 export function CheckoutOrderSummary({
   subtotalGHS,
   quotedSubtotalGHS,
-  deliveryFeeGHS,
   totalGHS,
   quoteStatus = "unavailable",
   totalItems,
@@ -47,10 +45,8 @@ export function CheckoutOrderSummary({
         </div>
 
         <div className="flex items-center justify-between text-muted-foreground">
-          <span>Delivery</span>
-          <span className="font-sans font-bold text-foreground text-sm">
-            {quoteStatus === "ready" && deliveryFeeGHS !== undefined ? formatGHS(deliveryFeeGHS) : "Calculated at checkout"}
-          </span>
+          <span>Courier delivery fee</span>
+          <span className="font-sans font-bold text-foreground text-sm">Paid on delivery</span>
         </div>
       </div>
 
@@ -69,10 +65,10 @@ export function CheckoutOrderSummary({
       <div className="flex items-baseline justify-between">
         <div>
           <span className="font-sans font-bold text-sm uppercase tracking-wider text-foreground block">
-            Total Payable
+            Total paid online
           </span>
           <span className="text-[10px] text-muted-foreground lowercase">
-            {quoteStatus === "ready" ? "Verified server-side before Paystack" : "Complete delivery details to calculate"}
+            {quoteStatus === "ready" ? "Product total verified before Paystack" : "Complete delivery details to calculate"}
           </span>
         </div>
         <span className="font-sans font-extrabold text-2xl sm:text-3xl text-foreground">

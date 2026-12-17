@@ -426,7 +426,7 @@ export function ProductDetailPage() {
                     )}
                     <p><strong>Accra &amp; Kumasi:</strong> Express dispatch within 48 hours for in-stock pairs.</p>
                     <p><strong>Other 14 Regions:</strong> Reliable courier delivery nationwide.</p>
-                    <p className="text-[11px] opacity-80">* Delivery fees are borne by the customer upon receipt.</p>
+                    <p className="text-[11px] opacity-80">* The courier collects its delivery fee directly from the customer upon delivery; it is not included in online payment.</p>
                   </div>
                 )}
               </div>

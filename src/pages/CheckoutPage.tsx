@@ -523,7 +523,6 @@ export function CheckoutPage() {
               <CheckoutOrderSummary
                 subtotalGHS={subtotalGHS}
                 quotedSubtotalGHS={quote ? quote.subtotalPesewas / 100 : undefined}
-                deliveryFeeGHS={quote ? quote.deliveryFeePesewas / 100 : undefined}
                 totalGHS={quote ? quote.totalPesewas / 100 : undefined}
                 quoteStatus={quoteStatus}
                 totalItems={totalItems}

@@ -28,7 +28,10 @@ export async function onRequestPost({ request, env, data }) {
     const delivery = validateDelivery(body.delivery)
     const catalog = await fetchSanityCommerceCatalog()
     const order = resolveOrderItems(body.items, catalog)
-    const deliveryFeePesewas = configuredDeliveryFee(env)
+    // Couriers collect their delivery fee from the customer upon delivery.
+    // Keep the database/API field for historical and response compatibility,
+    // but never include a courier charge in this online checkout.
+    const deliveryFeePesewas = 0
     const totalPesewas = order.subtotalPesewas + deliveryFeePesewas
     if (body.intent === 'quote') {
       return json({
@@ -140,12 +143,6 @@ async function initializePaystackPayment({ secret, request, orderId, email, amou
     throw new Error(data?.message || 'Payment checkout could not be prepared. Please try again.')
   }
   return { authorizationUrl, reference }
-}
-
-function configuredDeliveryFee(env) {
-  const fee = Number(env.DELIVERY_FEE_PESEWAS)
-  if (!Number.isInteger(fee) || fee < 0) throw new Error('Checkout delivery pricing is not configured.')
-  return fee
 }
 
 function validateIdempotencyKey(value) {

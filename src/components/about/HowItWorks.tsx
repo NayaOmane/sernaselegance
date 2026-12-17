@@ -120,7 +120,7 @@ export function HowItWorks() {
                   <span className="font-semibold text-foreground">Standard In-Stock:</span> 48 hrs (Accra & Kumasi) / 72 hrs (Rest of Ghana). <br />
                   <span className="font-semibold text-foreground">Preorders:</span> Take <span className="font-semibold text-foreground">8 – 12 weeks</span> to arrive after verified payment. <br />
                   <span className="text-[12px] text-foreground/80 mt-1.5 inline-block">
-                    * Delivery costs are borne by the customer upon handover.
+                    * The courier collects its delivery fee directly from the customer upon delivery. It is not included in online payment.
                   </span>
                 </p>
               </div>

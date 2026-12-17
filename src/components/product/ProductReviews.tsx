@@ -295,7 +295,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
             id="review-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as "recent" | "helpful" | "rating")}
-            className="border border-border bg-background px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-foreground focus:outline-none focus:border-foreground cursor-pointer"
+            className="border border-border bg-background px-3 py-1.5 text-base sm:text-xs font-semibold uppercase tracking-wider text-foreground focus:outline-none focus:border-foreground cursor-pointer"
           >
             <option value="recent">Most Recent</option>
             <option value="helpful">Most Helpful</option>
@@ -487,7 +487,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                         placeholder="e.g. Kwame Mensah"
                         value={author}
                         onChange={(e) => setAuthor(e.target.value)}
-                        className="w-full border border-border bg-background px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-foreground"
+                        className="w-full border border-border bg-background px-3.5 py-2.5 text-base sm:text-xs text-foreground focus:outline-none focus:border-foreground"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -500,7 +500,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                         placeholder="e.g. Accra (East Legon)"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full border border-border bg-background px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-foreground"
+                        className="w-full border border-border bg-background px-3.5 py-2.5 text-base sm:text-xs text-foreground focus:outline-none focus:border-foreground"
                       />
                     </div>
                   </div>
@@ -514,7 +514,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                       <select
                         value={sizePurchased}
                         onChange={(e) => setSizePurchased(Number(e.target.value))}
-                        className="w-full border border-border bg-background px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-foreground cursor-pointer"
+                        className="w-full border border-border bg-background px-3.5 py-2.5 text-base sm:text-xs text-foreground focus:outline-none focus:border-foreground cursor-pointer"
                       >
                         {[36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46].map((sz) => (
                           <option key={sz} value={sz}>
@@ -530,7 +530,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                       <select
                         value={fit}
                         onChange={(e) => setFit(e.target.value as any)}
-                        className="w-full border border-border bg-background px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-foreground cursor-pointer"
+                        className="w-full border border-border bg-background px-3.5 py-2.5 text-base sm:text-xs text-foreground focus:outline-none focus:border-foreground cursor-pointer"
                       >
                         <option value="True to Size">True to Size (Recommended)</option>
                         <option value="Runs Slightly Small">Runs Slightly Small</option>
@@ -550,7 +550,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                       placeholder="e.g. Exceptional leather quality and instant comfort"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      className="w-full border border-border bg-background px-3.5 py-2.5 text-xs text-foreground focus:outline-none focus:border-foreground"
+                      className="w-full border border-border bg-background px-3.5 py-2.5 text-base sm:text-xs text-foreground focus:outline-none focus:border-foreground"
                     />
                   </div>
 
@@ -565,7 +565,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                       placeholder="Tell other buyers about the leather finish, sole durability, courier delivery, and styling..."
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
-                      className="w-full border border-border bg-background p-3.5 text-xs text-foreground focus:outline-none focus:border-foreground resize-none"
+                      className="w-full border border-border bg-background p-3.5 text-base sm:text-xs text-foreground focus:outline-none focus:border-foreground resize-none"
                     />
                   </div>
 

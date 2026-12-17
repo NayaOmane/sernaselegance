@@ -20,7 +20,7 @@ interface DeliveryFormProps {
 }
 
 const inputCls =
-  "w-full border border-border bg-background px-3.5 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-1 focus:ring-accent";
+  "w-full border border-border bg-background px-3.5 py-3 text-base sm:text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-1 focus:ring-accent";
 
 export function DeliveryForm({ data, errors, onChange, section = "all" }: DeliveryFormProps) {
   const [sameAsPhone, setSameAsPhone] = useState(

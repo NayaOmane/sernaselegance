@@ -7,7 +7,6 @@ import {
   type ReactNode,
 } from "react";
 import {
-  NEW_PIECES_DATA as fallbackNewPieces,
   PRODUCTS as fallbackProducts,
   type Product,
 } from "@/lib/products";
@@ -19,11 +18,12 @@ interface ProductCatalogValue {
   newArrivals: Product[];
 }
 
-const fallbackCatalog = [...fallbackProducts, ...fallbackNewPieces];
+// Placeholder New Pieces must never reappear while Sanity is loading or unavailable.
+const fallbackCatalog = [...fallbackProducts];
 
 const ProductCatalogContext = createContext<ProductCatalogValue>({
   products: fallbackProducts,
-  newPieces: fallbackNewPieces,
+  newPieces: [],
   newArrivals: fallbackProducts.filter((product) => product.isNewArrival),
 });
 

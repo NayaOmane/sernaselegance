@@ -44,9 +44,11 @@ export function CheckoutOrderSummary({
           </span>
         </div>
 
-        <div className="flex items-center justify-between text-muted-foreground">
+        <div className="space-y-1 text-muted-foreground">
           <span>Courier delivery fee</span>
-          <span className="font-sans font-bold text-foreground text-sm">Paid on delivery</span>
+          <span className="block normal-case tracking-normal text-xs leading-relaxed">
+            Delivery fees vary by location and are payable directly to the courier upon delivery.
+          </span>
         </div>
       </div>
 

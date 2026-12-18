@@ -267,13 +267,12 @@ export function ProductDetailPage() {
                   <p className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${selectedPreorder ? "bg-amber-500" : "bg-emerald-600"}`} />
                     <span>
-                      <span className="font-semibold text-foreground">{activeColor} · EU {selectedSize}</span>
-                      <span className="block">
+                      <span className="text-foreground">
                         {selectedPreorder
-                          ? "Available for pre-order · Made to order"
+                          ? `${activeColor} in EU ${selectedSize} is available to pre-order.`
                           : selectedAvailable === undefined
-                            ? "In stock"
-                            : `${selectedAvailable} ${selectedAvailable === 1 ? "pair" : "pairs"} available`}
+                            ? `${activeColor} in EU ${selectedSize} is in stock.`
+                            : `${activeColor} in EU ${selectedSize} has ${selectedAvailable} ${selectedAvailable === 1 ? "pair" : "pairs"} available.`}
                       </span>
                     </span>
                   </p>

@@ -26,6 +26,7 @@ import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { formatGHS } from "@/lib/utils";
 import { BRAND_NAME } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
+import { useInventoryAvailability } from "@/hooks/useInventoryAvailability";
 import { SizeSelector } from "@/components/product/SizeSelector";
 import { ColorSelector } from "@/components/product/ColorSelector";
 import { ProductReviews } from "@/components/product/ProductReviews";
@@ -100,6 +101,12 @@ export function ProductDetailPage() {
   }, [product]);
 
   const activeColor = selectedColor || product?.colors[0]?.name || "Obsidian";
+  const inventory = useInventoryAvailability(product?.id);
+  const catalogPreorder = product ? isPreorderColor(product.id, activeColor, product.colors) : false;
+  const selectedAvailable = selectedSize ? inventory.availableFor(activeColor, selectedSize) : undefined;
+  const selectedPreorder = catalogPreorder || (selectedAvailable !== undefined && quantity > selectedAvailable);
+  const hasTrackedSizes = Array.from({ length: 9 }, (_, i) => i + 37)
+    .some((size) => inventory.availableFor(activeColor, size) !== undefined);
 
   // Related products recommendation list: same category first, followed by others
   const relatedProducts = useMemo(() => {
@@ -140,6 +147,7 @@ export function ProductDetailPage() {
   }
 
   const handleAddToCart = () => {
+    if (inventory.loading || inventory.failed) return;
     if (!selectedSize) {
       setError("Please select your shoe size before adding to bag.");
       sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -150,6 +158,7 @@ export function ProductDetailPage() {
   };
 
   const handleBuyNow = () => {
+    if (inventory.loading || inventory.failed) return;
     if (!selectedSize) {
       setError("Please select your shoe size before checkout.");
       sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -248,12 +257,20 @@ export function ProductDetailPage() {
             <div ref={sizeSelectorRef}>
               <SizeSelector
                 selectedSize={selectedSize}
+                availableForSize={catalogPreorder ? undefined : (size) => inventory.availableFor(activeColor, size)}
                 onSelectSize={(s) => {
                   setSelectedSize(s);
                   setError("");
                 }}
                 error={error}
               />
+              {inventory.loading && <p role="status" className="mt-2 text-xs text-muted-foreground">Checking availability…</p>}
+              {inventory.failed && (
+                <p role="alert" className="mt-2 text-xs text-destructive">
+                  Availability could not be checked.{" "}
+                  <button type="button" onClick={inventory.retry} className="underline">Retry</button>
+                </p>
+              )}
             </div>
 
             {/* Size Guide Trigger */}
@@ -285,7 +302,7 @@ export function ProductDetailPage() {
                 </span>
                 <button
                   type="button"
-                  onClick={() => setQuantity(quantity + 1)}
+                  onClick={() => setQuantity(Math.min(20, quantity + 1))}
                   aria-label="Increase quantity"
                   className="px-3.5 py-2.5 text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors cursor-pointer"
                 >
@@ -296,7 +313,7 @@ export function ProductDetailPage() {
 
             {/* Actions */}
             <div ref={ctaSectionRef} className="space-y-3 pt-2">
-              {isPreorderColor(product.id, activeColor, product.colors) ? (
+              {selectedPreorder ? (
                 <>
                   <button
                     type="button"
@@ -341,7 +358,9 @@ export function ProductDetailPage() {
                   </button>
 
                   <p className="text-center text-[11px] text-muted-foreground">
-                    <span className="font-semibold text-foreground">In Stock:</span> Delivered nationwide across all 16 regions with express 24–48h courier dispatch.
+                    {!selectedSize && hasTrackedSizes
+                      ? "Select a size to see availability."
+                      : <><span className="font-semibold text-foreground">In Stock:</span> Delivered nationwide across all 16 regions with express 24–48h courier dispatch.</>}
                   </p>
                 </>
               )}
@@ -415,7 +434,7 @@ export function ProductDetailPage() {
                 </button>
                 {openSection === "delivery" && (
                   <div className="p-4 pt-0 text-xs leading-relaxed text-muted-foreground space-y-2.5">
-                    {isPreorderColor(product.id, activeColor, product.colors) ? (
+                    {selectedPreorder ? (
                       <div className="p-3 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
                         <strong>Pre-Order Piece ({activeColor}):</strong> Handcrafted to order. Dispatched in <strong>8–12 weeks</strong> after verified payment.
                       </div>
@@ -726,7 +745,7 @@ export function ProductDetailPage() {
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               <span>
-                {isPreorderColor(product.id, activeColor, product.colors) ? "Add Pre-Order" : "Add to Bag"}
+                {selectedPreorder ? "Add Pre-Order" : "Add to Bag"}
               </span>
             </button>
 
@@ -736,7 +755,7 @@ export function ProductDetailPage() {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border border-border bg-background px-4 sm:px-5 py-2.5 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-foreground hover:border-foreground transition-colors cursor-pointer"
             >
               <Zap className="h-3 w-3 text-accent" />
-              <span>Buy Now</span>
+              <span>{selectedPreorder ? "Pre-Order" : "Buy Now"}</span>
             </button>
           </div>
 

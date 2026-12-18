@@ -50,5 +50,10 @@
   "allowScripts": {
     "esbuild@0.27.7": true,
     "esbuild@0.28.2": true
+  },
+  "overrides": {
+    "@vercel/frameworks": {
+      "js-yaml": "3.15.3"
+    }
   }
 }

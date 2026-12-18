@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { REGIONS } from "@/lib/constants";
+import { getRegionalDeliveryEstimate } from "@/lib/delivery-estimate";
 
 export interface DeliveryFormData {
   fullName: string;
@@ -43,6 +44,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
 
   const showContact = section === "all" || section === "contact";
   const showDelivery = section === "all" || section === "delivery";
+  const deliveryEstimate = getRegionalDeliveryEstimate(data.region);
 
   return (
     <div className="space-y-6">
@@ -182,6 +184,11 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
               </select>
               {errors.region && (
                 <p className="text-[11px] text-destructive font-medium">{errors.region}</p>
+              )}
+              {deliveryEstimate && (
+                <p role="status" className="text-xs text-muted-foreground">
+                  Estimated courier delivery once ready · <strong className="text-foreground">{deliveryEstimate}</strong>
+                </p>
               )}
             </div>
 

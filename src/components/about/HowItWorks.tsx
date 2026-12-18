@@ -26,7 +26,7 @@ const STEPS = [
     icon: Truck,
     title: "Nationwide Delivery",
     description:
-      "Delivered within 48 hours in Accra & Kumasi, and 72 hours outside Accra & Kumasi across all 16 regions. (Delivery costs borne by customer).",
+      "We deliver across all 16 regions. Select your region at checkout for an estimate. The courier collects its fee upon delivery.",
   },
 ];
 
@@ -117,8 +117,8 @@ export function HowItWorks() {
                   Preorder & Delivery Disclosures
                 </h4>
                 <p className="mt-2 font-sans text-[13px] leading-relaxed text-muted-foreground">
-                  <span className="font-semibold text-foreground">Standard In-Stock:</span> 48 hrs (Accra & Kumasi) / 72 hrs (Rest of Ghana). <br />
-                  <span className="font-semibold text-foreground">Preorders:</span> Take <span className="font-semibold text-foreground">8 – 12 weeks</span> to arrive after verified payment. <br />
+                  <span className="font-semibold text-foreground">Delivery:</span> Select your region at checkout for the estimate. <br />
+                  <span className="font-semibold text-foreground">Preorders:</span> Production takes 8–12 weeks after verified payment. <br />
                   <span className="text-[12px] text-foreground/80 mt-1.5 inline-block">
                     * The courier collects its delivery fee directly from the customer upon delivery. It is not included in online payment.
                   </span>

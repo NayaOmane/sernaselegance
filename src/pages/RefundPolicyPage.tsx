@@ -143,26 +143,7 @@ export function RefundPolicyPage() {
               <p>
                 We provide secure door-to-door courier delivery across Ghana.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="border border-border p-4 bg-card">
-                  <span className="font-sans text-xs font-bold uppercase tracking-wider text-foreground block mb-1">
-                    Greater Accra Region
-                  </span>
-                  <p className="text-lg font-serif font-bold text-foreground">Within 24 Hours</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Delivery by city couriers following payment confirmation.
-                  </p>
-                </div>
-                <div className="border border-border p-4 bg-card">
-                  <span className="font-sans text-xs font-bold uppercase tracking-wider text-foreground block mb-1">
-                    Outside Accra / Other Regions
-                  </span>
-                  <p className="text-lg font-serif font-bold text-foreground">Within 48 Hours</p>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Delivered via regional express courier networks (Kumasi, Takoradi, Tamale, etc.).
-                  </p>
-                </div>
-              </div>
+              <p>Select your region at checkout to see the delivery estimate.</p>
             </div>
 
             {/* Section 4 */}

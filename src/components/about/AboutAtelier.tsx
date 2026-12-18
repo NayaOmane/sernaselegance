@@ -48,7 +48,7 @@ export function AboutAtelier() {
                   <strong className="text-[#FAF8F5]">Finesse Loafers by Serwaa Naya</strong> was established to bring curated, high-caliber leather footwear to lovers of timeless style across Ghana. Rooted in an aesthetic of sophisticated beige, brown, and rich earthy tones, our mission is to deliver uncompromising quality directly to your doorstep.
                 </p>
                 <p>
-                  We believe in 100% transparency: every pair is vetted for genuine leather construction, comfort, and distinction. Deliveries are fulfilled across all 16 regions with dedicated 48-hour delivery in Accra & Kumasi, and 72-hour delivery across all other regions.
+                  Every pair is vetted for genuine leather construction, comfort, and distinction. We deliver across all 16 regions. Select your region at checkout to see the delivery estimate.
                 </p>
                 <p>
                   Whether ordering our in-stock Mary Jane Platform, Flat Sole, Chunky, and Extra Chunky loafers or booking exclusive preorders, we ensure every transaction is securely processed through Paystack, with WhatsApp available for concierge support.

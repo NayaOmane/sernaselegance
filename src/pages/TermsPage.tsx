@@ -175,8 +175,7 @@ export function TermsPage() {
                     <span>In-Stock Deliveries</span>
                   </div>
                   <ul className="text-xs text-muted-foreground space-y-1.5">
-                    <li>• <strong>Greater Accra:</strong> Within 24 hours.</li>
-                    <li>• <strong>Outside Accra / Other Regions:</strong> Within 48 hours.</li>
+                    <li>• Select your region at checkout to see the delivery estimate.</li>
                     <li>• Delivery across all 16 Ghana administrative regions.</li>
                     <li>• Courier arrangements follow payment confirmation.</li>
                   </ul>
@@ -188,7 +187,7 @@ export function TermsPage() {
                   </div>
                   <ul className="text-xs text-muted-foreground space-y-1.5">
                     <li>• Non-black custom leather colorways are bespoke preorders.</li>
-                    <li>• <strong>Production &amp; Logistics Window:</strong> 8 to 12 weeks.</li>
+                    <li>• <strong>Production Window:</strong> 8 to 12 weeks after verified payment.</li>
                     <li>• Order updates are shared through our concierge support channel when needed.</li>
                   </ul>
                 </div>

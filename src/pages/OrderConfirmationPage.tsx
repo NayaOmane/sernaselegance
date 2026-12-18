@@ -110,7 +110,6 @@ export function OrderConfirmationPage() {
             <dl className="my-7 space-y-3 text-sm">
               <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Order reference</dt><dd className="font-mono text-xs text-foreground">{order.id}</dd></div>
               <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Fulfilment</dt><dd className="font-semibold capitalize">{order.fulfilmentType.replaceAll("_", " ")}</dd></div>
-              <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Estimated delivery</dt><dd className="font-semibold">{order.dispatchWindow}</dd></div>
               <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Courier delivery fee</dt><dd className="font-semibold">{order.deliveryFeePesewas > 0 ? `${formatGHS(order.deliveryFeePesewas / 100)} included` : "Payable on delivery"}</dd></div>
               <div className="flex justify-between gap-6 border-t border-border pt-3"><dt className="font-semibold">Total paid online</dt><dd className="font-serif text-lg font-bold">{formatGHS(order.totalPesewas / 100)}</dd></div>
             </dl>

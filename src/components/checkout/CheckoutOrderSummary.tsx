@@ -54,7 +54,7 @@ export function CheckoutOrderSummary({
         <div className="flex items-start gap-2 bg-amber-500/10 border border-amber-500/30 p-3 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
           <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <span>
-            <strong className="uppercase tracking-wider">Pre-Order Notice:</strong> Your bag contains pieces made on pre-order (estimated delivery in 8–12 weeks).
+            <strong className="uppercase tracking-wider">Pre-Order Notice:</strong> Your bag contains pieces made to order. Production takes 8–12 weeks after payment.
           </span>
         </div>
       )}
@@ -108,7 +108,7 @@ export function CheckoutOrderSummary({
       <div className="border-t border-border pt-5 space-y-3 text-xs text-muted-foreground">
         <div className="flex items-start gap-2.5">
           <Truck className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-          <span>48-Hour delivery for in-stock pairs across all 16 Ghana regions.</span>
+          <span>Nationwide delivery. Select your region to see the estimate for in-stock pairs.</span>
         </div>
         <div className="flex items-start gap-2.5">
           <ShieldCheck className="h-4 w-4 text-accent shrink-0 mt-0.5" />

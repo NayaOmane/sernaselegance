@@ -193,13 +193,13 @@ export function CartDrawer() {
               <div className="flex items-start gap-2 text-[11px] text-amber-900 dark:text-amber-200 bg-amber-500/10 p-2.5 border border-amber-500/30 leading-snug">
                 <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 <span>
-                  Contains <span className="font-bold">Pre-Order pieces</span> (estimated delivery in 8–12 weeks). In-stock delivery is estimated at 24–48 hours.
+                  Contains <span className="font-bold">Pre-Order pieces</span> made to order. Delivery estimates appear at checkout.
                 </span>
               </div>
             ) : (
               <div className="flex items-center gap-2 text-[11px] text-muted-foreground bg-secondary/30 p-2.5 border border-border/60">
                 <Truck className="h-3.5 w-3.5 text-accent shrink-0" />
-                <span>Nationwide express courier delivery across all 16 regions (estimated 24–48 hours).</span>
+                <span>Nationwide courier delivery. Select your region at checkout for an estimate.</span>
               </div>
             )}
 

@@ -236,7 +236,7 @@ export function CartPage() {
             <div className="border-t border-border pt-6 space-y-3.5 text-xs text-muted-foreground">
               <div className="flex items-start gap-2.5">
                 <Truck className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                <span>48-Hour delivery to Accra & Kumasi / 72 hours across all 16 regions.</span>
+                <span>Select your region at checkout for a delivery estimate.</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="h-4 w-4 text-accent shrink-0 mt-0.5" />

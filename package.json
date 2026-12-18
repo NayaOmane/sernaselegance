@@ -2,7 +2,9 @@
   "name": "the-leather-dispatch",
   "private": true,
   "type": "module",
-  "workspaces": ["studio"],
+  "workspaces": [
+    "studio"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -20,7 +22,7 @@
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.18.4",
+    "react-router-dom": "^7.18.8",
     "styled-components": "^6.7.0",
     "zod": "^3.24.2"
   },

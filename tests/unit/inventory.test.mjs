@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { inventoryCheckoutEnabled, planInventoryCheckout } from '../../functions/lib/inventory-checkout.js'
+import { inventoryCheckoutEnabled, inventoryScope, planInventoryCheckout } from '../../functions/lib/inventory-checkout.js'
 
 test('inventory planning aggregates duplicate variants and preserves explicit preorders', async () => {
   const db = {
@@ -14,6 +14,18 @@ test('inventory planning aggregates duplicate variants and preserves explicit pr
   assert.equal(result.reservations.length, 0)
   assert.equal(inventoryCheckoutEnabled({}), false)
   assert.equal(inventoryCheckoutEnabled({ INVENTORY_CHECKOUT_ENABLED: 'true' }), true)
+})
+
+test('scoped inventory only reserves the selected variant', async () => {
+  const scope = inventoryScope('aurelius:obsidian:39')
+  assert.throws(() => inventoryScope(''), /scope/)
+  assert.equal(inventoryScope('all'), null)
+  const db = { prepare: () => ({ bind: () => ({}) }), batch: async () => [{ results: [{ on_hand: 5, reserved: 0 }] }] }
+  const item = { productId: 'aurelius', colourName: 'Obsidian', sizeEu: 39, quantity: 1, fulfilmentType: 'in_stock' }
+  const result = await planInventoryCheckout(db, { items: [item, { ...item, sizeEu: 40 }] }, scope)
+  assert.equal(result.reservations.length, 1)
+  assert.equal(result.reservations[0].size, 39)
+  assert.equal(result.order.items[1].fulfilmentType, 'in_stock')
 })
 
 let DatabaseSync

@@ -4,7 +4,7 @@ import { validateDelivery } from '../lib/delivery.js'
 import { consumeRateLimit } from '../lib/rate-limit.js'
 import { hashReceiptToken, receiptTokenMatches } from '../lib/receipt-access.js'
 import { errorType, getRequestId, logEvent } from '../lib/observability.js'
-import { inventoryCheckoutEnabled, planInventoryCheckout, reservationStatements } from '../lib/inventory-checkout.js'
+import { inventoryCheckoutEnabled, inventoryScope, planInventoryCheckout, reservationStatements } from '../lib/inventory-checkout.js'
 
 const MAX_CHECKOUT_BODY_BYTES = 32 * 1024
 const CHECKOUT_LIMIT_PER_MINUTE = 5
@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env, data }) {
     const catalog = await fetchSanityCommerceCatalog()
     let order = resolveOrderItems(body.items, catalog)
     const inventoryEnabled = inventoryCheckoutEnabled(env)
-    const inventoryPlan = inventoryEnabled ? await planInventoryCheckout(env.DB, order) : null
+    const inventoryPlan = inventoryEnabled ? await planInventoryCheckout(env.DB, order, inventoryScope(env.INVENTORY_TRACKED_VARIANTS)) : null
     if (inventoryPlan) order = inventoryPlan.order
     // Couriers collect their delivery fee from the customer upon delivery.
     // Keep the database/API field for historical and response compatibility,

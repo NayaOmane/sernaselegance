@@ -21,7 +21,7 @@ The API records each adjustment and its staff email in `inventory_movements`.
 
 ## Checkout integration
 
-Apply migration `0007_inventory_reservation_lifecycle.sql` before deploying this version. Checkout inventory is opt-in through the Pages production variable `INVENTORY_CHECKOUT_ENABLED=true`. Leave it unset until real quantities have been entered and the release process is operational.
+Apply migration `0007_inventory_reservation_lifecycle.sql` before deploying this version. Checkout inventory is opt-in through the Pages production variable `INVENTORY_CHECKOUT_ENABLED=true`. Also set `INVENTORY_TRACKED_VARIANTS` to a comma-separated list such as `aurelius:obsidian:39` for a controlled test. Use `all` only after all stock is populated. An enabled checkout without a valid scope fails closed. Leave the enable flag unset until the release process is operational.
 
 When enabled, checkout reserves each eligible in-stock variant atomically. Insufficient or unconfigured quantities become preorders for the entire requested variant. Colours marked preorder in Sanity remain preorders. The checkout review shows the affected pairs before payment. Verified payment converts reservations to sales, decreasing both on-hand and reserved quantities. Repeated payment notifications cannot deduct twice.
 

@@ -9,7 +9,8 @@ export async function reconcileInventory(env, fetcher = fetch) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ dryRun: false, inventoryOnly: true, limit: 10 }),
-    redirect: 'error',
+    // Workers supports manual redirects. Reject non-2xx responses below.
+    redirect: 'manual',
   })
   if (!response.ok) throw new Error('Reconciliation endpoint returned HTTP ' + response.status)
   const body = await response.json()

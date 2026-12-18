@@ -7,7 +7,7 @@ test('scheduled reconciliation only requests expired inventory reservations', as
     assert.equal(url, 'https://shopsernas.com/api/internal/reconcile-inventory')
     assert.equal(options.headers.Authorization, 'Bearer test-token')
     assert.deepEqual(JSON.parse(options.body), { dryRun: false, inventoryOnly: true, limit: 10 })
-    assert.equal(options.redirect, 'error')
+    assert.equal(options.redirect, 'manual')
     return Response.json({ dryRun: false, results: [{ action: 'released' }] })
   })
   assert.deepEqual(result, { checked: 1, actions: { released: 1 } })

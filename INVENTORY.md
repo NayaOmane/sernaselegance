@@ -30,3 +30,11 @@ Reservations become eligible for review after 30 minutes. Run the existing authe
 Before enabling, populate all physical stock, apply the migration, deploy, configure a regular authenticated reconciliation job and verify it runs. Keep the reconciliation token private. Test a paid order, repeated webhook delivery, an abandoned checkout and a zero-stock preorder. Disabling the flag stops new reservations; existing reservations still require reconciliation.
 
 The product detail and collection pages still use Sanity availability. A separate storefront availability integration is needed to display live per-size stock before checkout.
+
+## Scheduled reconciliation
+
+The separate Worker in `workers/inventory-reconciliation` calls the Pages reconciliation endpoint every five minutes. It only checks expired inventory reservations, up to ten per invocation. It uses the same `RECONCILIATION_TOKEN` as Pages. It never exposes a public HTTP handler.
+
+Deploy the Pages changes first, then deploy the Worker with `npx wrangler deploy --config workers/inventory-reconciliation/wrangler.toml`. Set its secret with `npx wrangler secret put RECONCILIATION_TOKEN --config workers/inventory-reconciliation/wrangler.toml` using the existing Pages token. Keep the token out of source control and chat. If the original token is unavailable, rotate it in both Pages and the Worker using the same newly generated value.
+
+Check the Worker's scheduled invocation logs for `inventory_reconciliation_completed`. Investigate repeated verification errors or unreleased reservations. Cron changes can take time to propagate. Keep checkout inventory disabled until stock is populated and the scheduled job is verified.

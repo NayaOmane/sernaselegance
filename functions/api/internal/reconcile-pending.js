@@ -21,8 +21,8 @@ export async function onRequestPost({ request, env, data }) {
   try {
     const options = await parseOptions(request)
     const candidates = await env.DB.prepare(
-      "SELECT id, paystack_reference, total_pesewas, currency, EXISTS (SELECT 1 FROM inventory_reservations r WHERE r.order_id = orders.id AND r.status = 'reserved' AND r.expires_at <= datetime('now')) AS expired_reservation FROM orders WHERE payment_status = 'pending' AND paystack_reference IS NOT NULL AND (created_at <= datetime('now', ?) OR EXISTS (SELECT 1 FROM inventory_reservations r WHERE r.order_id = orders.id AND r.status = 'reserved' AND r.expires_at <= datetime('now'))) ORDER BY created_at ASC LIMIT ?"
-    ).bind(`-${options.minAgeHours} hours`, options.limit).all()
+      "SELECT id, paystack_reference, total_pesewas, currency, EXISTS (SELECT 1 FROM inventory_reservations r WHERE r.order_id = orders.id AND r.status = 'reserved' AND r.expires_at <= datetime('now')) AS expired_reservation FROM orders WHERE payment_status = 'pending' AND paystack_reference IS NOT NULL AND ((? = 0 AND created_at <= datetime('now', ?)) OR EXISTS (SELECT 1 FROM inventory_reservations r WHERE r.order_id = orders.id AND r.status = 'reserved' AND r.expires_at <= datetime('now'))) ORDER BY created_at ASC LIMIT ?"
+    ).bind(options.inventoryOnly ? 1 : 0, `-${options.minAgeHours} hours`, options.limit).all()
 
     const results = []
     for (const order of candidates.results || []) {
@@ -85,7 +85,7 @@ async function parseOptions(request) {
   const limit = Number(value.limit ?? DEFAULT_LIMIT)
   if (!Number.isInteger(minAgeHours) || minAgeHours < 1 || minAgeHours > MAX_MIN_AGE_HOURS) throw new Error('Invalid minimum age.')
   if (!Number.isInteger(limit) || limit < 1 || limit > MAX_LIMIT) throw new Error('Invalid limit.')
-  return { dryRun: value.dryRun !== false, minAgeHours, limit }
+  return { dryRun: value.dryRun !== false, inventoryOnly: value.inventoryOnly === true, minAgeHours, limit }
 }
 
 function tokenMatches(header, expectedToken) {

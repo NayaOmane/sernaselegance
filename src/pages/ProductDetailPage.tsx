@@ -247,7 +247,6 @@ export function ProductDetailPage() {
 
             {/* Color Selector */}
             <ColorSelector
-              productId={product.id}
               colors={product.colors}
               selectedColor={activeColor}
               onSelectColor={setSelectedColor}
@@ -264,14 +263,19 @@ export function ProductDetailPage() {
                 error={error}
               />
               <div role="status" aria-live="polite" className="mt-2">
-                {selectedSize && !inventory.loading && !inventory.failed && (selectedAvailable !== undefined || catalogPreorder) && (
+                  {selectedSize && !inventory.loading && !inventory.failed && (
                   <p className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${selectedPreorder ? "bg-amber-500" : "bg-emerald-600"}`} />
-                    {selectedPreorder ? (
-                      <><span className="font-semibold text-foreground">Pre-order</span><span>· Dispatch in 8–12 weeks</span></>
-                    ) : (
-                      <><span className="font-semibold text-foreground">{selectedAvailable} {selectedAvailable === 1 ? "pair" : "pairs"} available</span><span>· Dispatch in 24–48 hours</span></>
-                    )}
+                    <span>
+                      <span className="font-semibold text-foreground">{activeColor} · EU {selectedSize}</span>
+                      <span className="block">
+                        {selectedPreorder
+                          ? "Available for pre-order · Estimated delivery in 8–12 weeks"
+                          : selectedAvailable === undefined
+                            ? "In stock · Estimated delivery in 24–48 hours"
+                            : `${selectedAvailable} ${selectedAvailable === 1 ? "pair" : "pairs"} available · Estimated delivery in 24–48 hours`}
+                      </span>
+                    </span>
                   </p>
                 )}
               </div>

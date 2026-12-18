@@ -37,7 +37,8 @@ export async function onRequestPost({ request, env, data }) {
   }
   if (!inserted) {
     logEvent('info', 'webhook_duplicate', { requestId, eventType: classified.eventType, orderId: classified.orderId, reference: classified.reference })
-    return text('OK', 200, requestId)
+    // Retry the guarded payment update if a previous delivery failed after logging.
+    if (classified.outcome !== 'accepted') return text('OK', 200, requestId)
   }
 
   if (classified.outcome !== 'accepted') {
@@ -47,7 +48,7 @@ export async function onRequestPost({ request, env, data }) {
 
   try {
     await env.DB.prepare(
-      "UPDATE orders SET payment_status = 'paid', fulfilment_status = 'processing', payment_paid_at = datetime('now'), updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending' AND paystack_reference = ? AND total_pesewas = ? AND currency = ?"
+      "UPDATE orders SET payment_status = 'paid', fulfilment_status = 'processing', payment_paid_at = datetime('now'), updated_at = datetime('now') WHERE id = ? AND payment_status IN ('pending', 'failed') AND paystack_reference = ? AND total_pesewas = ? AND currency = ?"
     ).bind(order.id, classified.payment.reference, classified.payment.amount, classified.payment.currency).run()
   } catch (error) {
     logEvent('error', 'webhook_payment_update_failed', { requestId, orderId: classified.orderId, reference: classified.reference, errorType: errorType(error) })

@@ -21,7 +21,7 @@ export async function onRequestPost({ request, env, data }) {
   try {
     const options = await parseOptions(request)
     const candidates = await env.DB.prepare(
-      "SELECT id, paystack_reference, total_pesewas, currency FROM orders WHERE payment_status = 'pending' AND paystack_reference IS NOT NULL AND created_at <= datetime('now', ?) ORDER BY created_at ASC LIMIT ?"
+      "SELECT id, paystack_reference, total_pesewas, currency, EXISTS (SELECT 1 FROM inventory_reservations r WHERE r.order_id = orders.id AND r.status = 'reserved' AND r.expires_at <= datetime('now')) AS expired_reservation FROM orders WHERE payment_status = 'pending' AND paystack_reference IS NOT NULL AND (created_at <= datetime('now', ?) OR EXISTS (SELECT 1 FROM inventory_reservations r WHERE r.order_id = orders.id AND r.status = 'reserved' AND r.expires_at <= datetime('now'))) ORDER BY created_at ASC LIMIT ?"
     ).bind(`-${options.minAgeHours} hours`, options.limit).all()
 
     const results = []
@@ -34,6 +34,20 @@ export async function onRequestPost({ request, env, data }) {
           "UPDATE orders SET payment_status = 'paid', fulfilment_status = 'processing', payment_paid_at = datetime('now'), updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending' AND paystack_reference = ? AND total_pesewas = ? AND currency = ?"
         ).bind(order.id, order.paystack_reference, order.total_pesewas, order.currency).run()
         action = update.meta?.changes === 1 ? 'marked_paid' : 'already_reconciled'
+      }
+      if (order.expired_reservation && verification.available &&
+          ['failed', 'abandoned'].includes(verification.payment?.status) &&
+          verification.payment?.reference === order.paystack_reference &&
+          verification.payment?.metadata?.order_ref === order.id &&
+          verification.payment?.amount === order.total_pesewas &&
+          verification.payment?.currency === order.currency) {
+        action = 'release_eligible'
+        if (!options.dryRun) {
+          const update = await env.DB.prepare(
+            "UPDATE orders SET payment_status = 'failed', fulfilment_status = 'cancelled', updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending' AND paystack_reference = ? AND EXISTS (SELECT 1 FROM inventory_reservations WHERE order_id = orders.id AND status = 'reserved' AND expires_at <= datetime('now'))"
+          ).bind(order.id, order.paystack_reference).run()
+          action = update.meta?.changes === 1 ? 'released' : 'already_reconciled'
+        }
       }
       if (outcome === 'review_required_mismatch') {
         logEvent('error', 'reconciliation_payment_mismatch', { requestId, orderId: order.id, reference: order.paystack_reference })

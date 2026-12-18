@@ -4,6 +4,7 @@ import { validateDelivery } from '../lib/delivery.js'
 import { consumeRateLimit } from '../lib/rate-limit.js'
 import { hashReceiptToken, receiptTokenMatches } from '../lib/receipt-access.js'
 import { errorType, getRequestId, logEvent } from '../lib/observability.js'
+import { inventoryCheckoutEnabled, planInventoryCheckout, reservationStatements } from '../lib/inventory-checkout.js'
 
 const MAX_CHECKOUT_BODY_BYTES = 32 * 1024
 const CHECKOUT_LIMIT_PER_MINUTE = 5
@@ -27,7 +28,10 @@ export async function onRequestPost({ request, env, data }) {
     const body = await parseBody(request)
     const delivery = validateDelivery(body.delivery)
     const catalog = await fetchSanityCommerceCatalog()
-    const order = resolveOrderItems(body.items, catalog)
+    let order = resolveOrderItems(body.items, catalog)
+    const inventoryEnabled = inventoryCheckoutEnabled(env)
+    const inventoryPlan = inventoryEnabled ? await planInventoryCheckout(env.DB, order) : null
+    if (inventoryPlan) order = inventoryPlan.order
     // Couriers collect their delivery fee from the customer upon delivery.
     // Keep the database/API field for historical and response compatibility,
     // but never include a courier charge in this online checkout.
@@ -37,12 +41,20 @@ export async function onRequestPost({ request, env, data }) {
       return json({
         currency: 'GHS', subtotalPesewas: order.subtotalPesewas, deliveryFeePesewas, totalPesewas,
         fulfilmentType: order.fulfilmentType, dispatchWindow: order.dispatchWindow,
+        ...(inventoryPlan ? {
+          fulfilmentKey: inventoryPlan.fulfilmentKey,
+          fulfilmentItems: order.items.map(({ productName, colourName, sizeEu, quantity, fulfilmentType }) =>
+            ({ productName, colourName, sizeEu, quantity, fulfilmentType })),
+        } : {}),
       })
     }
     const idempotencyKey = validateIdempotencyKey(body.idempotencyKey)
     const receiptToken = validateReceiptToken(body.receiptToken)
     const existingCheckout = await findExistingCheckout(env.DB, idempotencyKey, receiptToken)
     if (existingCheckout) return existingCheckout
+    if (inventoryPlan && body.fulfilmentKey !== inventoryPlan.fulfilmentKey) {
+      return json({ error: 'Stock availability changed. Refresh your checkout review before paying.' }, 409, { 'X-Request-ID': requestId })
+    }
 
     const orderId = crypto.randomUUID()
     const receiptAccessHash = await hashReceiptToken(receiptToken)
@@ -61,6 +73,8 @@ export async function onRequestPost({ request, env, data }) {
         crypto.randomUUID(), orderId, item.productId, item.productName, item.productCategory,
         item.sizeEu, item.colourName, item.quantity, item.unitPricePesewas, item.fulfilmentType, item.dispatchWindow,
       )),
+      ...(inventoryPlan ? reservationStatements(env.DB, orderId, inventoryPlan.reservations) : []),
+      ...(inventoryEnabled ? [env.DB.prepare('UPDATE orders SET paystack_reference = ? WHERE id = ?').bind(orderId, orderId)] : []),
     ]
 
     try {
@@ -68,6 +82,9 @@ export async function onRequestPost({ request, env, data }) {
     } catch (error) {
       const existing = await findExistingCheckout(env.DB, idempotencyKey, receiptToken)
       if (existing) return existing
+      if (String(error).includes('inventory_unavailable')) {
+        return json({ error: 'Stock availability changed. Refresh your checkout review before paying.' }, 409, { 'X-Request-ID': requestId })
+      }
       throw error
     }
 
@@ -76,11 +93,16 @@ export async function onRequestPost({ request, env, data }) {
       payment = await initializePaystackPayment({
         secret: env.PAYSTACK_SECRET_KEY, request, orderId, email: delivery.email,
         amountPesewas: totalPesewas, fulfilmentType: order.fulfilmentType, dispatchWindow: order.dispatchWindow, receiptToken,
+        ...(inventoryEnabled ? { reference: orderId } : {}),
       })
     } catch (error) {
-      await env.DB.prepare(
-        "UPDATE orders SET payment_status = 'failed', updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending'"
-      ).bind(orderId).run()
+      // A network failure may occur after Paystack accepted initialization.
+      // Keep tracked stock reserved until reconciliation verifies the outcome.
+      if (!inventoryEnabled) {
+        await env.DB.prepare(
+          "UPDATE orders SET payment_status = 'failed', updated_at = datetime('now') WHERE id = ? AND payment_status = 'pending'"
+        ).bind(orderId).run()
+      }
       throw error
     }
 
@@ -126,13 +148,14 @@ async function findExistingCheckout(db, idempotencyKey, receiptToken) {
   throw new Error('This checkout is still being prepared. Please wait a moment and try again.')
 }
 
-async function initializePaystackPayment({ secret, request, orderId, email, amountPesewas, fulfilmentType, dispatchWindow, receiptToken }) {
+async function initializePaystackPayment({ secret, request, orderId, email, amountPesewas, fulfilmentType, dispatchWindow, receiptToken, reference }) {
   const callbackUrl = new URL('/order-confirmation?order=' + encodeURIComponent(orderId) + '&receipt=' + encodeURIComponent(receiptToken), request.url).toString()
   const response = await fetch('https://api.paystack.co/transaction/initialize', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + secret, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       email, amount: amountPesewas, currency: 'GHS', callback_url: callbackUrl,
+      ...(reference ? { reference } : {}),
       metadata: { order_ref: orderId, fulfilment_type: fulfilmentType, dispatch_window: dispatchWindow },
     }),
   })

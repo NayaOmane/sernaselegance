@@ -67,6 +67,9 @@ type CheckoutQuote = {
   subtotalPesewas: number;
   deliveryFeePesewas: number;
   totalPesewas: number;
+  fulfilmentType?: "in_stock" | "preorder" | "mixed";
+  fulfilmentKey?: string;
+  fulfilmentItems?: Array<{ productName: string; colourName: string; sizeEu: number; quantity: number; fulfilmentType: "in_stock" | "preorder" }>;
 };
 
 type DeliveryDraft = {
@@ -107,6 +110,7 @@ export function CheckoutPage() {
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const checkoutAttemptRef = useRef<CheckoutAttempt | null>(null);
   const [quote, setQuote] = useState<CheckoutQuote | null>(null);
+  const [quoteRefresh, setQuoteRefresh] = useState(0);
   const [quoteStatus, setQuoteStatus] = useState<"loading" | "ready" | "unavailable">("unavailable");
 
   useEffect(() => {
@@ -157,7 +161,7 @@ export function CheckoutPage() {
       }
     }, 350);
     return () => { controller.abort(); window.clearTimeout(timer); };
-  }, [quoteSignature]);
+  }, [quoteSignature, quoteRefresh]);
 
   const handleChange = <K extends keyof DeliveryFormData>(field: K, value: DeliveryFormData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -201,6 +205,10 @@ export function CheckoutPage() {
   };
 
   const handleProceedToPayment = async () => {
+    if (quoteStatus !== "ready" || !quote) {
+      setCheckoutError("Wait for the checkout review to finish before paying.");
+      return;
+    }
     const result = checkoutSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Partial<Record<keyof DeliveryFormData, string>> = {};
@@ -238,9 +246,15 @@ export function CheckoutPage() {
           delivery: formData,
           idempotencyKey: checkoutAttempt.idempotencyKey,
           receiptToken: checkoutAttempt.receiptToken,
+            fulfilmentKey: quote?.fulfilmentKey,
         }),
       });
       const data = await response.json().catch(() => null);
+        if (response.status === 409) {
+          setQuote(null);
+          setQuoteStatus("loading");
+          setQuoteRefresh((value) => value + 1);
+        }
       if (!response.ok || !data?.authorizationUrl) {
         throw new Error(data?.error || "Payment checkout could not be prepared. Please try again.");
       }
@@ -295,7 +309,7 @@ export function CheckoutPage() {
       </Reveal>
 
       {/* Pre-Order Disclosure Banner (shown if any items are pre-order) */}
-      {items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors)) && (
+        {(quote?.fulfilmentType ? quote.fulfilmentType !== "in_stock" : items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors))) && (
         <div className="mb-8 flex items-start gap-3.5 bg-amber-500/10 border border-amber-500/40 p-4 sm:p-5 text-xs text-amber-950 dark:text-amber-200">
           <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
@@ -303,8 +317,11 @@ export function CheckoutPage() {
               Pre-Order Items in Your Bag &mdash; 8 to 12 Weeks Production Timeline
             </p>
             <p className="text-foreground/80 leading-relaxed text-[11px] sm:text-xs">
-              You have selected handcrafted pre-order colorways. These bespoke pieces take <strong>8 – 12 weeks</strong> to arrive to dispatch after verified payment. In-stock pairs (Black / Obsidian) dispatch within 24–48 hours after verified payment.
+                Pre-order pairs take <strong>8 – 12 weeks</strong> to dispatch after verified payment. Available pairs dispatch within 24–48 hours.
             </p>
+              {quote?.fulfilmentItems?.filter((item) => item.fulfilmentType === "preorder").map((item, index) => (
+                <p key={index}>{item.productName} · {item.colourName} · EU {item.sizeEu} · Qty {item.quantity}</p>
+              ))}
           </div>
         </div>
       )}
@@ -526,8 +543,8 @@ export function CheckoutPage() {
                 totalGHS={quote ? quote.totalPesewas / 100 : undefined}
                 quoteStatus={quoteStatus}
                 totalItems={totalItems}
-                hasPreorder={items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors))}
-                isSubmitting={isSubmitting}
+                  hasPreorder={quote?.fulfilmentType ? quote.fulfilmentType !== "in_stock" : items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors))}
+                  isSubmitting={isSubmitting}
                 showPayButton={step === 3}
                 onProceedToPayment={handleProceedToPayment}
               />

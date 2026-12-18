@@ -17,4 +17,16 @@ Cloudflare verifies the Access session at the edge. The API also verifies the si
 
 `POST /api/internal/inventory` accepts JSON with `productId`, `colour`, `size`, `onHand`, `expectedOnHand`, `revision` and `reason`. Reasons are `restock`, `correction` and `return`. The request must come from the same origin as the API and carry a valid Access session. A stale revision or a quantity below reserved stock returns HTTP 409. Refresh the row before retrying.
 
-The API records each adjustment and its staff email in `inventory_movements`. It does not yet change checkout availability or reserve stock. The Studio panel and checkout integration are separate implementation chunks.
+The API records each adjustment and its staff email in `inventory_movements`.
+
+## Checkout integration
+
+Apply migration `0007_inventory_reservation_lifecycle.sql` before deploying this version. Checkout inventory is opt-in through the Pages production variable `INVENTORY_CHECKOUT_ENABLED=true`. Leave it unset until real quantities have been entered and the release process is operational.
+
+When enabled, checkout reserves each eligible in-stock variant atomically. Insufficient or unconfigured quantities become preorders for the entire requested variant. Colours marked preorder in Sanity remain preorders. The checkout review shows the affected pairs before payment. Verified payment converts reservations to sales, decreasing both on-hand and reserved quantities. Repeated payment notifications cannot deduct twice.
+
+Reservations become eligible for review after 30 minutes. Run the existing authenticated reconciliation endpoint regularly with `{"dryRun":false}` to verify payments and release expired reservations only when Paystack reports a matching failed or abandoned transaction. An unavailable or ambiguous verification keeps the reservation for investigation. A payment received after release is marked for staff review in the fulfilment status. Monitor pending reservations and review these cases before dispatch.
+
+Before enabling, populate all physical stock, apply the migration, deploy, configure a regular authenticated reconciliation job and verify it runs. Keep the reconciliation token private. Test a paid order, repeated webhook delivery, an abandoned checkout and a zero-stock preorder. Disabling the flag stops new reservations; existing reservations still require reconciliation.
+
+The product detail and collection pages still use Sanity availability. A separate storefront availability integration is needed to display live per-size stock before checkout.

@@ -133,7 +133,7 @@ export function ProductDetailPage() {
           Piece Not Found
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The requested silhouette could not be located in our dispatch catalogue.
+          The requested silhouette could not be found in our catalogue.
         </p>
         <Link
           to="/collection"
@@ -349,7 +349,7 @@ export function ProductDetailPage() {
                   </button>
 
                   <p className="text-center text-[11px] text-muted-foreground">
-                    <span className="font-semibold text-foreground">Pre-Order Piece:</span> Handcrafted to order. Dispatched nationwide within 8–12 weeks.
+                    <span className="font-semibold text-foreground">Pre-Order Piece:</span> Handcrafted to order. Estimated delivery in 8–12 weeks.
                   </p>
                 </>
               ) : (
@@ -375,7 +375,7 @@ export function ProductDetailPage() {
                   <p className="text-center text-[11px] text-muted-foreground">
                     {!selectedSize && hasTrackedSizes
                       ? "Select a size to see availability."
-                      : <><span className="font-semibold text-foreground">In Stock:</span> Delivered nationwide across all 16 regions with express 24–48h courier dispatch.</>}
+                      : <><span className="font-semibold text-foreground">In Stock:</span> Estimated delivery across Ghana in 24–48 hours.</>}
                   </p>
                 </>
               )}
@@ -439,7 +439,7 @@ export function ProductDetailPage() {
                 >
                   <span className="flex items-center gap-2">
                     <Truck className="h-4 w-4 text-accent" />
-                    Nationwide Dispatch &amp; Timeline
+                    Nationwide Delivery &amp; Timeline
                   </span>
                   {openSection === "delivery" ? (
                     <ChevronUp className="h-4 w-4" />
@@ -451,14 +451,14 @@ export function ProductDetailPage() {
                   <div className="p-4 pt-0 text-xs leading-relaxed text-muted-foreground space-y-2.5">
                     {selectedPreorder ? (
                       <div className="p-3 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-900 dark:text-amber-200 font-medium leading-relaxed">
-                        <strong>Pre-Order Piece ({activeColor}):</strong> Handcrafted to order. Dispatched in <strong>8–12 weeks</strong> after verified payment.
+                          <strong>Pre-Order Piece ({activeColor}):</strong> Handcrafted to order. Estimated delivery in <strong>8–12 weeks</strong> after verified payment.
                       </div>
                     ) : (
                       <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 text-[11px] text-emerald-900 dark:text-emerald-200 font-medium leading-relaxed">
-                        <strong>In-Stock Piece ({activeColor}):</strong> Ready for immediate courier dispatch across all 16 regions within <strong>24–48 hours</strong>.
+                          <strong>In-Stock Piece ({activeColor}):</strong> Estimated delivery across all 16 regions in <strong>24–48 hours</strong>.
                       </div>
                     )}
-                    <p><strong>Accra &amp; Kumasi:</strong> Express dispatch within 48 hours for in-stock pairs.</p>
+                    <p><strong>Accra &amp; Kumasi:</strong> Express delivery for in-stock pairs.</p>
                     <p><strong>Other 14 Regions:</strong> Reliable courier delivery nationwide.</p>
                     <p className="text-[11px] opacity-80">* The courier collects its delivery fee directly from the customer upon delivery; it is not included in online payment.</p>
                   </div>

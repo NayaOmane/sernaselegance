@@ -13,15 +13,15 @@ import look8 from "@/assets/clients-look/client_look8.jpg";
 import look9 from "@/assets/clients-look/client_look9.webp";
 
 const CLIENT_LOOKS = [
-  { id: 1, src: look1, alt: "Client styling The Leather Dispatch loafers – Look 1" },
-  { id: 2, src: look2, alt: "Client styling The Leather Dispatch loafers – Look 2" },
-  { id: 3, src: look3, alt: "Client styling The Leather Dispatch loafers – Look 3" },
-  { id: 4, src: look4, alt: "Client styling The Leather Dispatch loafers – Look 4" },
-  { id: 5, src: look5, alt: "Client styling The Leather Dispatch loafers – Look 5" },
-  { id: 6, src: look6, alt: "Client styling The Leather Dispatch loafers – Look 6" },
-  { id: 7, src: look7, alt: "Client styling The Leather Dispatch loafers – Look 7" },
-  { id: 8, src: look8, alt: "Client styling The Leather Dispatch loafers – Look 8" },
-  { id: 9, src: look9, alt: "Client styling The Leather Dispatch loafers – Look 9" },
+  { id: 1, src: look1, alt: "Client styling Finesse Loafers – Look 1" },
+  { id: 2, src: look2, alt: "Client styling Finesse Loafers – Look 2" },
+  { id: 3, src: look3, alt: "Client styling Finesse Loafers – Look 3" },
+  { id: 4, src: look4, alt: "Client styling Finesse Loafers – Look 4" },
+  { id: 5, src: look5, alt: "Client styling Finesse Loafers – Look 5" },
+  { id: 6, src: look6, alt: "Client styling Finesse Loafers – Look 6" },
+  { id: 7, src: look7, alt: "Client styling Finesse Loafers – Look 7" },
+  { id: 8, src: look8, alt: "Client styling Finesse Loafers – Look 8" },
+  { id: 9, src: look9, alt: "Client styling Finesse Loafers – Look 9" },
 ];
 
 export function ShopTrending() {

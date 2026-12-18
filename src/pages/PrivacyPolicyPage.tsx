@@ -75,7 +75,7 @@ export function PrivacyPolicyPage() {
 
               <div className="mt-8 border-t border-border pt-6">
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Questions regarding your data or active order dispatches? Contact our concierge directly.
+                  Questions regarding your data or active deliveries? Contact our concierge directly.
                 </p>
                 <a
                   href={`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent("Hello Finesse Loafers, I have a question regarding my privacy and order data.")}`}
@@ -101,7 +101,7 @@ export function PrivacyPolicyPage() {
                 {BRAND_NAME} (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;the Atelier&rdquo;) operates the online catalog and commerce platform serving customers across Ghana. We are strictly committed to safeguarding the personal identification and transactional data of every customer in compliance with the <strong>Data Protection Act, 2012 (Act 843) of the Republic of Ghana</strong>.
               </p>
               <p>
-                We do not sell, rent, monetize, or disclose your personal details to advertising networks or unauthorized third parties. All information collected is utilized strictly to fulfill your footwear orders, verify sizing accuracy, coordinate nationwide dispatch, and facilitate seamless customer support.
+                We do not sell, rent, monetize, or disclose your personal details to advertising networks or unauthorized third parties. All information collected is utilized strictly to fulfill your footwear orders, verify sizing accuracy, coordinate nationwide delivery, and facilitate customer support.
               </p>
             </section>
 
@@ -117,7 +117,7 @@ export function PrivacyPolicyPage() {
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-accent shrink-0 mt-0.5" />
                   <span>
-                    <strong>Customer Identity &amp; Contact:</strong> Full legal name, active telephone voice number, and WhatsApp phone number used for dispatch coordination and order status updates.
+                    <strong>Customer Identity &amp; Contact:</strong> Full legal name, active telephone voice number, and WhatsApp phone number used for delivery coordination and order status updates.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
@@ -155,7 +155,7 @@ export function PrivacyPolicyPage() {
                     Order Fulfillment
                   </h4>
                   <p className="text-xs text-muted-foreground">
-                    Verifying inventory stock, allocating reserved pieces, preparing footwear packaging, and booking regional courier dispatches.
+                    Verifying inventory stock, allocating reserved pieces, preparing footwear packaging, and booking regional couriers.
                   </p>
                 </div>
                 <div className="border border-border p-4 bg-secondary/15">
@@ -163,7 +163,7 @@ export function PrivacyPolicyPage() {
                     Direct Sizing Verification
                   </h4>
                   <p className="text-xs text-muted-foreground">
-                    Our concierge verifies fit and measurements via WhatsApp prior to dispatch to ensure zero fitting friction upon arrival.
+                    Our concierge verifies fit and measurements via WhatsApp before delivery to help ensure the correct fit.
                   </p>
                 </div>
                 <div className="border border-border p-4 bg-secondary/15">
@@ -209,7 +209,7 @@ export function PrivacyPolicyPage() {
                 5. Delivery &amp; Courier Sharing
               </h2>
               <p>
-                To deliver your loafers to your designated doorstep or regional parcel station, we share minimal, necessary logistics data (recipient name, contact telephone, and delivery location address) strictly with our vetted regional dispatch partners and inter-city courier services.
+                To deliver your loafers to your designated doorstep or regional parcel station, we share minimal, necessary logistics data (recipient name, contact telephone, and delivery location address) strictly with our vetted regional delivery partners and inter-city courier services.
               </p>
               <p>
                 Our courier partners are authorized to use this contact data solely for the purpose of communicating arrival times, confirming landmark directions, and handing over your parcel.

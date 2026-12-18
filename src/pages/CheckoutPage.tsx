@@ -317,7 +317,7 @@ export function CheckoutPage() {
               Pre-Order Items in Your Bag &mdash; 8 to 12 Weeks Production Timeline
             </p>
             <p className="text-foreground/80 leading-relaxed text-[11px] sm:text-xs">
-                Pre-order pairs take <strong>8 – 12 weeks</strong> to dispatch after verified payment. Available pairs dispatch within 24–48 hours.
+                Estimated delivery after verified payment is <strong>8–12 weeks</strong> for pre-orders and 24–48 hours for in-stock pairs.
             </p>
               {quote?.fulfilmentItems?.filter((item) => item.fulfilmentType === "preorder").map((item, index) => (
                 <p key={index}>{item.productName} · {item.colourName} · EU {item.sizeEu} · Qty {item.quantity}</p>

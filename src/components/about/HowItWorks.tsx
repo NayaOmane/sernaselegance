@@ -24,7 +24,7 @@ const STEPS = [
   {
     number: "04",
     icon: Truck,
-    title: "Nationwide Dispatch",
+    title: "Nationwide Delivery",
     description:
       "Delivered within 48 hours in Accra & Kumasi, and 72 hours outside Accra & Kumasi across all 16 regions. (Delivery costs borne by customer).",
   },
@@ -50,7 +50,7 @@ export function HowItWorks() {
               How Ordering Works.
             </h2>
             <p className="font-sans text-sm leading-relaxed text-muted-foreground mt-1">
-              Transparent parameters, fast dispatch, and verified Paystack payments. Deliveries are processed after payment is securely confirmed.
+              Clear delivery timelines and verified Paystack payments. Deliveries are processed after payment is securely confirmed.
             </p>
           </div>
         </Reveal>

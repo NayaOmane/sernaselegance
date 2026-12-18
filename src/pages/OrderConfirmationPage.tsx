@@ -4,6 +4,7 @@ import { CheckCircle2, Clock3, LoaderCircle, RefreshCw, ShieldCheck } from "luci
 import { useCart } from "@/hooks/useCart";
 import { formatGHS } from "@/lib/utils";
 import { createReceiptBlob, type ReceiptOrder } from "@/lib/receipt";
+import { BRAND_NAME } from "@/lib/constants";
 
 const DELIVERY_SESSION_STORAGE_KEY = "the_leather_dispatch_delivery_session_v1";
 const CHECKOUT_ATTEMPT_STORAGE_KEY = "the_leather_dispatch_checkout_attempt_v1";
@@ -101,7 +102,7 @@ export function OrderConfirmationPage() {
             <div className="flex items-start gap-4 border-b border-border pb-6">
               {paid ? <CheckCircle2 className="h-9 w-9 shrink-0 text-emerald-600" /> : <Clock3 className="h-9 w-9 shrink-0 text-amber-600" />}
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-accent">The Leather Dispatch</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-accent">{BRAND_NAME}</p>
                 <h1 className="mt-1 font-serif text-2xl font-bold sm:text-3xl">{paid ? "Payment confirmed" : "Payment is being confirmed"}</h1>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{paid ? "Your order is now in " + order.fulfilmentStatus.replaceAll("_", " ") + "." : "Your payment is not yet confirmed. This page will check Paystack safely when you refresh."}</p>
               </div>
@@ -109,7 +110,7 @@ export function OrderConfirmationPage() {
             <dl className="my-7 space-y-3 text-sm">
               <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Order reference</dt><dd className="font-mono text-xs text-foreground">{order.id}</dd></div>
               <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Fulfilment</dt><dd className="font-semibold capitalize">{order.fulfilmentType.replaceAll("_", " ")}</dd></div>
-              <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Expected dispatch</dt><dd className="font-semibold">{order.dispatchWindow}</dd></div>
+              <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Estimated delivery</dt><dd className="font-semibold">{order.dispatchWindow}</dd></div>
               <div className="flex justify-between gap-6"><dt className="text-muted-foreground">Courier delivery fee</dt><dd className="font-semibold">{order.deliveryFeePesewas > 0 ? `${formatGHS(order.deliveryFeePesewas / 100)} included` : "Payable on delivery"}</dd></div>
               <div className="flex justify-between gap-6 border-t border-border pt-3"><dt className="font-semibold">Total paid online</dt><dd className="font-serif text-lg font-bold">{formatGHS(order.totalPesewas / 100)}</dd></div>
             </dl>

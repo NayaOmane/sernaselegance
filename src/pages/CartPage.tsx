@@ -204,7 +204,7 @@ export function CartPage() {
                 </span>
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
-                <span>Nationwide Dispatch</span>
+                <span>Nationwide Delivery</span>
                 <span className="text-[11px] font-medium text-foreground">Calculated at delivery</span>
               </div>
               <div className="flex items-center justify-between text-muted-foreground">
@@ -240,7 +240,7 @@ export function CartPage() {
               </div>
               <div className="flex items-start gap-2.5">
                 <ShieldCheck className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-                <span>100% Genuine leather verified before courier dispatch.</span>
+                <span>100% genuine leather verified before delivery.</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <RefreshCw className="h-4 w-4 text-accent shrink-0 mt-0.5" />

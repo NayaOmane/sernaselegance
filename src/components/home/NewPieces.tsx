@@ -28,7 +28,7 @@ export function NewPieces() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10 sm:mb-12">
             <div className="flex flex-col items-start gap-2.5 max-w-2xl">
               <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
-                Fresh Dispatch
+                New Arrivals
               </p>
               <h2
                 className="font-sans font-extrabold uppercase tracking-tight text-foreground"

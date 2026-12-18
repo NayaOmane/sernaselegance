@@ -76,7 +76,7 @@ const PRODUCT_PRESENTATION: Product[] = [
         "Reinforced welt stitching for durability",
         "Full leather lining for breathability and comfort",
         "Available in EU sizes 37–45",
-        "Dispatched nationwide across all 16 Ghana regions",
+        "Delivered nationwide across all 16 Ghana regions",
       ],
     },
   },

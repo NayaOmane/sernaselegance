@@ -263,7 +263,7 @@ export function CollectionPage() {
             The Full Collection.
           </h1>
           <p className="font-sans text-sm leading-relaxed text-muted-foreground mt-1">
-            Handcrafted from 100% genuine leather with robust construction, refined silhouettes, and nationwide express dispatch.
+            Handcrafted from 100% genuine leather with robust construction, refined silhouettes, and nationwide express delivery.
           </p>
         </div>
       </Reveal>

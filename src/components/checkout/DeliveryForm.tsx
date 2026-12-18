@@ -57,7 +57,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
         <p className="text-xs text-muted-foreground mt-0.5">
           {section === "contact"
             ? "We'll use these details for order updates, receipts, and courier coordination."
-            : "Enter recipient destination for courier dispatch across all 16 Ghana regions."}
+            : "Enter the recipient's delivery address in Ghana."}
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
               {errors.phone ? (
                 <p className="text-[11px] text-destructive font-medium">{errors.phone}</p>
               ) : (
-                <p className="text-[10px] text-muted-foreground">For delivery driver dispatch & calls</p>
+                <p className="text-[10px] text-muted-foreground">For delivery driver calls</p>
               )}
             </div>
 
@@ -132,7 +132,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
               {errors.whatsapp ? (
                 <p className="text-[11px] text-destructive font-medium">{errors.whatsapp}</p>
               ) : (
-                <p className="text-[10px] text-muted-foreground">For direct dispatch updates & receipts</p>
+                <p className="text-[10px] text-muted-foreground">For delivery updates & receipts</p>
               )}
             </div>
           </div>
@@ -222,7 +222,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
               <p className="text-[11px] text-destructive font-medium">{errors.address}</p>
             ) : (
               <p className="text-[10px] text-muted-foreground">
-                Include a notable nearby landmark or digital address code for precision dispatch
+                Include a nearby landmark or digital address code for accurate delivery
               </p>
             )}
           </div>

@@ -14,7 +14,7 @@ export function NotFoundPage() {
         This Silhouette Does Not Exist.
       </h1>
       <p className="mt-3 max-w-md font-sans text-sm text-muted-foreground leading-relaxed">
-        The page you are looking for might have been moved or is currently unavailable in our dispatch archives.
+        The page you are looking for might have been moved or is currently unavailable.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <Link

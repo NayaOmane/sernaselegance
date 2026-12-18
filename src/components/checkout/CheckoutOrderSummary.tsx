@@ -54,7 +54,7 @@ export function CheckoutOrderSummary({
         <div className="flex items-start gap-2 bg-amber-500/10 border border-amber-500/30 p-3 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
           <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <span>
-            <strong className="uppercase tracking-wider">Pre-Order Notice:</strong> Your bag contains pieces made on pre-order (dispatches in 8–12 weeks).
+            <strong className="uppercase tracking-wider">Pre-Order Notice:</strong> Your bag contains pieces made on pre-order (estimated delivery in 8–12 weeks).
           </span>
         </div>
       )}

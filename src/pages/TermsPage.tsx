@@ -115,7 +115,7 @@ export function TermsPage() {
                   <strong>Natural Variations:</strong> Because genuine leather is an organic material, slight variations in grain texture, subtle shading, or surface markings are hallmarks of authenticity rather than manufacturing defects.
                 </li>
                 <li>
-                  <strong>Sizing Range:</strong> All pieces are manufactured in European standard sizing (<strong>EU 37 to EU 45</strong>). Sizing conversion recommendations provided on product pages are accurate guidelines. If you are between sizes or have wide feet, our concierge is available to advise before dispatch.
+                  <strong>Sizing Range:</strong> All pieces are manufactured in European standard sizing (<strong>EU 37 to EU 45</strong>). Sizing conversion recommendations provided on product pages are accurate guidelines. If you are between sizes or have wide feet, our concierge is available to advise before delivery.
                 </li>
               </ul>
             </section>
@@ -166,7 +166,7 @@ export function TermsPage() {
             {/* Section 5 */}
             <section id="fulfillment" className="scroll-mt-28 space-y-4">
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
-                5. Delivery &amp; Dispatch Timelines
+                5. Delivery Timelines
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="border border-border p-5 bg-card">
@@ -177,8 +177,8 @@ export function TermsPage() {
                   <ul className="text-xs text-muted-foreground space-y-1.5">
                     <li>• <strong>Greater Accra:</strong> Within 24 hours.</li>
                     <li>• <strong>Outside Accra / Other Regions:</strong> Within 48 hours.</li>
-                    <li>• Dispatched across all 16 Ghana administrative regions.</li>
-                    <li>• Verified courier handoff upon payment confirmation.</li>
+                    <li>• Delivery across all 16 Ghana administrative regions.</li>
+                    <li>• Courier arrangements follow payment confirmation.</li>
                   </ul>
                 </div>
                 <div className="border border-border p-5 bg-card">
@@ -238,7 +238,7 @@ export function TermsPage() {
                 7. Cancellations
               </h2>
               <p>
-                <strong>In-Stock Orders:</strong> Can be modified or cancelled prior to parcel handoff to the regional dispatch driver. Once the parcel is in transit, the order is subject to our standard 24-hour fulfillment guarantee.
+                <strong>In-Stock Orders:</strong> Can be modified or cancelled prior to parcel handoff to the delivery driver. Once the parcel is in transit, the order is subject to our standard 24-hour fulfillment guarantee.
               </p>
               <p>
                 <strong>Pre-Order Reservations:</strong> Once a pre-order has been initiated and moved into processing, it cannot be cancelled. Because bespoke colorways are committed to factory material allocation and artisan crafting, payments for processed pre-orders are non-refundable, except where a store-side fulfillment error is covered by our Refund &amp; Return Policy.

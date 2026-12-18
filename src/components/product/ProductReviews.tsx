@@ -434,7 +434,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
                     Thank You For Your Review!
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    Your feedback has been verified and added to the dispatch reviews.
+                    Your feedback has been verified and added to the product reviews.
                   </p>
                 </div>
               ) : (

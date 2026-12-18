@@ -106,7 +106,7 @@ export function AboutAtelier() {
                 <div className="mt-8 space-y-4 text-xs text-[#FAF8F5]/75">
                   <div className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 text-[#FAF8F5]/60 shrink-0" />
-                    <span>Accra, Ghana &middot; Dispatching nationwide to all 16 regions</span>
+                    <span>Accra, Ghana &middot; Delivering nationwide to all 16 regions</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Instagram className="h-4 w-4 text-[#FAF8F5]/60 shrink-0" />

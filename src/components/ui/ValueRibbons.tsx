@@ -12,7 +12,7 @@ const PILLARS = [
   },
   {
     icon: Truck,
-    title: "Nationwide Express Dispatch",
+    title: "Nationwide Express Delivery",
     sub: "Direct courier delivery across all 16 regions in Ghana with order tracking and WhatsApp updates.",
   },
   {

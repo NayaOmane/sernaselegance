@@ -24,7 +24,7 @@ export function Hero() {
       <div className="relative z-10 flex h-full min-h-[90vh] md:min-h-screen flex-col items-center justify-center gap-8 px-6 text-center">
         <div className="flex flex-col items-center gap-4">
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.32em] text-white/70">
-            Premium Leather Loafers · Nationwide Dispatch
+            Premium Leather Loafers · Nationwide Delivery
           </p>
           <h1
             className="font-sans font-extrabold uppercase tracking-tight text-white"

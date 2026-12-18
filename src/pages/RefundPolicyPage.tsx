@@ -25,7 +25,7 @@ export function RefundPolicyPage() {
                 Refund &amp; Return Policy
               </h1>
               <p className="mt-4 font-sans text-sm sm:text-base text-muted-foreground leading-relaxed">
-                At {BRAND_NAME}, each pair of loafers undergoes rigorous quality inspection prior to dispatch. We stand firmly behind the accuracy of our fulfillment and guarantee resolution for any store-side discrepancies.
+                At {BRAND_NAME}, each pair of loafers undergoes rigorous quality inspection before delivery. We stand firmly behind the accuracy of our fulfillment and guarantee resolution for any store-side discrepancies.
               </p>
               <div className="mt-6 flex items-center gap-4 text-xs text-muted-foreground">
                 <span>Effective Date: <strong>{lastUpdated}</strong></span>
@@ -54,7 +54,7 @@ export function RefundPolicyPage() {
                   2. 24-Hour Notice Window
                 </a>
                 <a href="#delivery-timelines" className="block py-1 hover:text-foreground transition-colors">
-                  3. Delivery &amp; Dispatch Timelines
+                  3. Delivery Timelines
                 </a>
                 <a href="#resolution" className="block py-1 hover:text-foreground transition-colors">
                   4. Exchange &amp; Refund Process
@@ -138,10 +138,10 @@ export function RefundPolicyPage() {
             <div id="delivery-timelines" className="scroll-mt-28 space-y-4 border-b border-border pb-10">
               <div className="flex items-center gap-2 text-foreground font-serif text-xl sm:text-2xl font-semibold">
                 <Truck className="h-5 w-5 text-accent" />
-                <h2>3. Delivery &amp; Dispatch Timelines</h2>
+                <h2>3. Delivery Timelines</h2>
               </div>
               <p>
-                We provide prompt, secure door-to-door courier dispatch across Ghana:
+                We provide secure door-to-door courier delivery across Ghana.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="border border-border p-4 bg-card">
@@ -150,7 +150,7 @@ export function RefundPolicyPage() {
                   </span>
                   <p className="text-lg font-serif font-bold text-foreground">Within 24 Hours</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Direct handoff by our dedicated city dispatch riders upon payment confirmation.
+                    Delivery by city couriers following payment confirmation.
                   </p>
                 </div>
                 <div className="border border-border p-4 bg-card">
@@ -159,7 +159,7 @@ export function RefundPolicyPage() {
                   </span>
                   <p className="text-lg font-serif font-bold text-foreground">Within 48 Hours</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Dispatched via regional express courier networks (Kumasi, Takoradi, Tamale, etc.).
+                    Delivered via regional express courier networks (Kumasi, Takoradi, Tamale, etc.).
                   </p>
                 </div>
               </div>
@@ -176,7 +176,7 @@ export function RefundPolicyPage() {
               </p>
               <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
                 <li>
-                  <strong className="text-foreground">Immediate Exchange:</strong> We will expedite the courier pickup of the incorrect pair and dispatch your correct size/color at zero additional delivery charge.
+                  <strong className="text-foreground">Immediate Exchange:</strong> We will expedite the courier pickup of the incorrect pair and deliver your correct size/color at zero additional delivery charge.
                 </li>
                 <li>
                   <strong className="text-foreground">Full Refund:</strong> If your ordered size or color variant is no longer in stock, a 100% full refund will be processed back to your original payment channel (Paystack card, Mobile Money, or direct bank transfer) within 24–48 business hours of item retrieval.

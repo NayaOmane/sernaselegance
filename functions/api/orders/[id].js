@@ -36,7 +36,7 @@ export async function onRequestGet({ params, request, env, data }) {
     }
 
     const items = order.payment_status === 'paid'
-      ? await env.DB.prepare('SELECT product_name, product_category, size_eu, colour_name, quantity, unit_price_pesewas FROM order_items WHERE order_id = ? ORDER BY rowid').bind(order.id).all()
+      ? await env.DB.prepare('SELECT product_id, product_name, product_category, size_eu, colour_name, quantity, unit_price_pesewas FROM order_items WHERE order_id = ? ORDER BY rowid').bind(order.id).all()
       : { results: [] }
     return json({ order: publicOrder(order, items.results || []) }, 200, { 'X-Request-ID': requestId })
   } catch (error) {
@@ -76,13 +76,23 @@ function publicOrder(order, items) {
     dispatchWindow: order.fulfilment_type === 'in_stock' ? '24-48 hours' : '8-12 weeks',
     ...(order.payment_status === 'paid' ? {
       purchaserName: order.purchaser_name,
+      deliveryAddress: receiptAddress(order.delivery_json),
       paidAt: order.payment_paid_at,
       whatsappReceiptUrl: buildWhatsAppReceipt(order, items),
       items: items.map((item) => ({
-        productName: item.product_name, productCategory: item.product_category, sizeEu: item.size_eu, colourName: item.colour_name,
+        productId: item.product_id, productName: item.product_name, productCategory: item.product_category, sizeEu: item.size_eu, colourName: item.colour_name,
         quantity: item.quantity, unitPricePesewas: item.unit_price_pesewas,
       })),
     } : {}),
+  }
+}
+
+function receiptAddress(raw) {
+  try {
+    const delivery = JSON.parse(raw)
+    return [delivery.address, delivery.city, delivery.region].filter(value => typeof value === 'string' && value.trim()).join(', ')
+  } catch {
+    return null
   }
 }
 

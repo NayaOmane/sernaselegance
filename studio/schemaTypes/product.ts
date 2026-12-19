@@ -1,6 +1,8 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 
-const categories = ["Mary Jane Platform Loafers", "Flat Sole Loafers", "Chunky Loafers", "Extra Chunky Loafers", "New Piece"];
+const existingCategories = ["Mary Jane Platform Loafers", "Flat Sole Loafers", "Chunky Loafers", "Extra Chunky Loafers", "New Piece"];
+const upcomingCategories = ["Heels", "Bags", "Apparel"];
+const categories = [...existingCategories, ...upcomingCategories];
 
 export const product = defineType({
   name: "product",
@@ -19,7 +21,16 @@ export const product = defineType({
     defineField({ name: "productId", title: "Permanent product ID", type: "string", group: "details", description: "Stable ID used by the storefront and checkout. Set once; do not change after publishing.", validation: (rule) => rule.required().regex(/^[a-z0-9-]+$/) }),
     defineField({ name: "name", title: "Product name", type: "string", group: "details", validation: (rule) => rule.required().min(2).max(100) }),
     defineField({ name: "slug", title: "Product URL", type: "slug", group: "details", options: { source: "productId", maxLength: 96 }, validation: (rule) => rule.required() }),
-    defineField({ name: "category", title: "Category", type: "string", group: "details", options: { list: categories.map((title) => ({ title, value: title })), layout: "dropdown" }, validation: (rule) => rule.required() }),
+    defineField({
+      name: "category", title: "Category", type: "string", group: "details",
+      description: "Heels, Bags and Apparel can be prepared as drafts while storefront support is being added.",
+      options: { list: categories.map((title) => ({ title, value: title })), layout: "dropdown" },
+      validation: (rule) => rule.required().custom((value) =>
+        value && upcomingCategories.includes(value)
+          ? "Publishing is paused until storefront and checkout support for this category is ready."
+          : true
+      ),
+    }),
     defineField({ name: "unitPricePesewas", title: "Price (pesewas)", type: "number", group: "details", description: "Enter GHS × 100. Example: GHS 400.00 = 40000 pesewas.", validation: (rule) => rule.required().integer().min(1).max(100000000) }),
     defineField({ name: "description", title: "Description", type: "text", rows: 5, group: "details", validation: (rule) => rule.required().min(20).max(2000) }),
     defineField({ name: "featureBullets", title: "Product highlights", type: "array", group: "details", of: [defineArrayMember({ type: "string" })], validation: (rule) => rule.max(8) }),

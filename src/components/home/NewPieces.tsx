@@ -5,6 +5,19 @@ import { isColorInStock } from "@/lib/products";
 import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { formatGHS } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
+import { productSizes, sizeSystem } from "../../../functions/lib/product-sizing.js";
+import type { Product } from "@/lib/products";
+
+function sizeBadge(product: Product) {
+  const system = sizeSystem(product.category);
+  if (system === "one") return "One Size";
+  const sizes = productSizes(product);
+  if (!sizes.length) return "";
+  if (system === "eu" && sizes.every((size: number, index: number) => index === 0 || size === sizes[index - 1] + 1)) {
+    return sizes.length === 1 ? `EU ${sizes[0]}` : `EU ${sizes[0]}–${sizes[sizes.length - 1]}`;
+  }
+  return system === "eu" ? `EU ${sizes.join(", ")}` : `Sizes ${sizes.join(", ")}`;
+}
 
 export function NewPieces() {
   const { newArrivals } = useProductCatalog();
@@ -40,7 +53,7 @@ export function NewPieces() {
                 New Arrivals.
               </h2>
               <p className="font-sans text-sm leading-relaxed text-muted-foreground mt-1">
-                Explore our latest seasonal additions crafted in taupe, beige, and warm leather tones.
+                Discover the latest shoes, bags and apparel from Sernas.
               </p>
             </div>
 
@@ -109,7 +122,7 @@ export function NewPieces() {
                 </span>
               </div>
 
-              <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground">
                 <div className="flex items-center gap-2">
                   <span className="uppercase tracking-[0.16em]">Colours</span>
                   <span className="flex items-center gap-1.5">
@@ -123,16 +136,18 @@ export function NewPieces() {
                     ))}
                   </span>
                 </div>
-                <span className="border border-border px-2 py-0.5 uppercase tracking-[0.16em]">
-                  EU 37–45
-                </span>
+                {sizeBadge(product) && (
+                  <span className="border border-border px-2 py-0.5 uppercase tracking-[0.16em]">
+                    {sizeBadge(product)}
+                  </span>
+                )}
               </div>
 
               <Link
                 to={`/collection/${product.id}`}
                 className="mt-5 inline-flex items-center justify-center border border-foreground bg-foreground px-5 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-background transition-colors hover:bg-accent hover:border-accent"
               >
-                Select Size &amp; Buy
+                View Product
               </Link>
             </div>
           ))}

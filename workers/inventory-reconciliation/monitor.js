@@ -1,12 +1,12 @@
 const HEALTH_URL = 'https://shopsernas.com/api/health'
 const COOLDOWN_SECONDS = 3600
 const CHECKS = ['storefront_health', 'inventory_reconciliation']
-const SIGNALS = ['webhook_processing_failed', 'webhook_payment_update_failed', 'webhook_payment_rejected']
+const SIGNALS = ['webhook_processing_failed', 'webhook_payment_update_failed', 'webhook_payment_rejected', 'delivery_test']
 
 export async function checkStorefrontHealth(fetcher = fetch) {
   try {
     const response = await fetcher(HEALTH_URL, {
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(10000),
       cache: 'no-store',
     })
@@ -34,7 +34,7 @@ async function sendAlert(env, key, count) {
     from: env.ALERT_FROM,
     to: env.ALERT_TO,
     subject: '[Sernas production] ' + key,
-    text: 'Production monitor detected ' + key + '. Count: ' + count +
+    text: (key === 'delivery_test' ? 'This is a requested email delivery test. No production failure was triggered.' : 'Production monitor detected ' + key + '. Count: ' + count) +
       '. Review Cloudflare Worker and Pages logs. No customer data is included in this alert.',
   })
 }

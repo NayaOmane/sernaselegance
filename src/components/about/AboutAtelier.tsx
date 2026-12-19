@@ -1,4 +1,5 @@
-import { Check, MapPin, Instagram, ExternalLink } from "lucide-react";
+import { Check, MapPin, ExternalLink } from "lucide-react";
+import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { SOCIAL_LINKS, VENDOR_WHATSAPP } from "@/lib/constants";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -109,7 +110,7 @@ export function AboutAtelier() {
                     <span>Accra, Ghana &middot; Delivering nationwide to all 16 regions</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Instagram className="h-4 w-4 text-[#FAF8F5]/60 shrink-0" />
+                    <InstagramIcon className="h-4 w-4 text-[#FAF8F5]/60 shrink-0" />
                     <a
                       href={SOCIAL_LINKS.instagram}
                       target="_blank"

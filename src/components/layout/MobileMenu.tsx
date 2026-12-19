@@ -4,6 +4,7 @@ import { X, ArrowRight, MessageCircle, ShoppingBag } from "lucide-react";
 import { BRAND_NAME, VENDOR_WHATSAPP, SOCIAL_LINKS } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
 import { useDialogAccessibility } from "@/hooks/useDialogAccessibility";
+import { InstagramIcon, TikTokIcon } from "@/components/ui/SocialIcons";
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -179,8 +180,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
             >
+              <InstagramIcon className="h-4 w-4" />
               Instagram
             </a>
             <span>&middot;</span>
@@ -188,8 +190,9 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               href={SOCIAL_LINKS.tiktok}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
             >
+              <TikTokIcon className="h-4 w-4" />
               TikTok
             </a>
           </div>

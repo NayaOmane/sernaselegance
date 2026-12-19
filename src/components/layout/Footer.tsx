@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { BRAND_NAME, SOCIAL_LINKS } from "@/lib/constants";
 
+import { InstagramIcon, TikTokIcon } from "@/components/ui/SocialIcons";
+
 export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
@@ -34,16 +36,18 @@ export function Footer() {
             href={SOCIAL_LINKS.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
           >
+            <InstagramIcon className="h-4 w-4" />
             Instagram
           </a>
           <a
             href={SOCIAL_LINKS.tiktok}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-2 hover:text-foreground transition-colors"
           >
+            <TikTokIcon className="h-4 w-4" />
             TikTok
           </a>
           <span className="text-[11px] text-muted-foreground/80">

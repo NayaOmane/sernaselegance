@@ -21,7 +21,7 @@ interface DeliveryFormProps {
 }
 
 const inputCls =
-  "w-full border border-border bg-background px-3.5 py-3 text-base sm:text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-1 focus:ring-accent";
+  "w-full min-w-0 border border-border/70 bg-background px-3.5 py-3 text-base sm:text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-1 focus:ring-accent";
 
 export function DeliveryForm({ data, errors, onChange, section = "all" }: DeliveryFormProps) {
   const [sameAsPhone, setSameAsPhone] = useState(
@@ -48,7 +48,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-border pb-3">
+      <div className="space-y-1">
         <h2 className="font-sans font-bold text-lg uppercase tracking-tight text-foreground">
           {section === "contact"
             ? "Contact Details"
@@ -56,7 +56,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
               ? "Delivery Address"
               : "Delivery & Contact Details"}
         </h2>
-        <p className="text-xs text-muted-foreground mt-0.5">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           {section === "contact"
             ? "We'll use these details for order updates, receipts, and courier coordination."
             : "Enter the recipient's delivery address in Ghana."}
@@ -67,7 +67,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
         <>
           {/* Full Name */}
           <div className="space-y-1.5">
-            <label htmlFor="fullName" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+            <label htmlFor="fullName" className="block text-sm font-medium text-foreground">
               Recipient Full Name <span className="text-accent">*</span>
             </label>
             <input
@@ -87,7 +87,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
           {/* Phone Numbers */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <label htmlFor="phone" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+              <label htmlFor="phone" className="block text-sm font-medium text-foreground">
                 Mobile Number (MoMo / Calls) <span className="text-accent">*</span>
               </label>
               <input
@@ -107,8 +107,8 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
             </div>
 
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <label htmlFor="whatsapp" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label htmlFor="whatsapp" className="block text-sm font-medium text-foreground">
                   WhatsApp Number <span className="text-accent">*</span>
                 </label>
                 <label className="inline-flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground cursor-pointer select-none">
@@ -141,7 +141,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
 
           {/* Email Address */}
           <div className="space-y-1.5">
-            <label htmlFor="email" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+            <label htmlFor="email" className="block text-sm font-medium text-foreground">
               Email Address <span className="text-accent">*</span>
             </label>
             <input
@@ -166,7 +166,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
           {/* Region and City */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="space-y-1.5">
-              <label htmlFor="region" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+              <label htmlFor="region" className="block text-sm font-medium text-foreground">
                 Region <span className="text-accent">*</span>
               </label>
               <select
@@ -193,7 +193,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="city" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+              <label htmlFor="city" className="block text-sm font-medium text-foreground">
                 City / Town <span className="text-accent">*</span>
               </label>
               <input
@@ -213,7 +213,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
 
           {/* Digital Address / Landmark */}
           <div className="space-y-1.5">
-            <label htmlFor="address" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+            <label htmlFor="address" className="block text-sm font-medium text-foreground">
               GhanaPost GPS / Landmark / Street Address <span className="text-accent">*</span>
             </label>
             <textarea
@@ -236,7 +236,7 @@ export function DeliveryForm({ data, errors, onChange, section = "all" }: Delive
 
           {/* Optional Delivery Instructions */}
           <div className="space-y-1.5">
-            <label htmlFor="notes" className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground">
+            <label htmlFor="notes" className="block text-sm font-medium text-foreground">
               Delivery Notes <span className="text-muted-foreground font-normal lowercase">(optional)</span>
             </label>
             <textarea

@@ -554,7 +554,7 @@ export function CollectionPage() {
         <>
           <div className="mt-8 sm:mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:gap-x-8 lg:gap-y-14">
             {paginatedProducts.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 4) * 50} className="grid grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
+              <Reveal key={p.id} delay={(i % 4) * 50} className="grid grid-cols-1 grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
                 <ProductCard product={p} />
               </Reveal>
             ))}
@@ -563,14 +563,14 @@ export function CollectionPage() {
           {totalPages > 1 && (
             <nav
               aria-label="Collection pagination"
-              className="mt-12 sm:mt-16 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4"
+              className="mt-12 sm:mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4"
             >
               <p className="font-sans text-xs uppercase tracking-wider text-muted-foreground">
                 Showing <strong className="text-foreground font-bold">{rangeLabel}</strong> of{" "}
                 {filteredProducts.length} Pieces
               </p>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex max-w-full flex-wrap justify-center items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => handlePageChange(currentPage - 1)}

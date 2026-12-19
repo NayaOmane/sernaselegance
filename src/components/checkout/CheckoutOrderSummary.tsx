@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck, Truck, RefreshCw, Lock, Clock } from "lucide-react";
+import { ArrowRight, ShieldCheck, Lock, Clock } from "lucide-react";
 import { formatGHS } from "@/lib/utils";
 
 interface CheckoutOrderSummaryProps {
@@ -25,20 +25,20 @@ export function CheckoutOrderSummary({
   onProceedToPayment,
 }: CheckoutOrderSummaryProps) {
   return (
-    <div className="border border-border bg-secondary/15 p-6 sm:p-7 space-y-6 sticky top-24">
-      <div className="flex items-center justify-between border-b border-border pb-4">
+    <div className="bg-secondary/40 p-5 sm:p-7 space-y-5 lg:sticky lg:top-24">
+      <div className="flex items-center justify-between flex-wrap gap-2">
         <h2 className="font-sans font-bold text-base uppercase tracking-[0.16em] text-foreground">
           Order Summary
         </h2>
-        <span className="text-xs uppercase tracking-wider text-muted-foreground">
-          {totalItems} {totalItems === 1 ? "Pair" : "Pairs"}
+        <span className="text-sm text-muted-foreground">
+          {totalItems} {totalItems === 1 ? "Item" : "Items"}
         </span>
       </div>
 
       {/* Pricing Breakdown */}
-      <div className="space-y-3.5 text-xs uppercase tracking-wider">
+      <div className="space-y-3.5 text-sm">
         <div className="flex items-center justify-between text-muted-foreground">
-          <span>Items Subtotal</span>
+          <span>Subtotal</span>
           <span className="font-sans font-bold text-foreground text-sm">
             {formatGHS(quotedSubtotalGHS ?? subtotalGHS)}
           </span>
@@ -53,7 +53,7 @@ export function CheckoutOrderSummary({
       </div>
 
       {hasPreorder && (
-        <div className="flex items-start gap-2 bg-amber-500/10 border border-amber-500/30 p-3 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
+        <div className="flex items-start gap-2 bg-amber-500/10 p-3 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
           <Clock className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <span>
             <strong className="uppercase tracking-wider">Pre-Order Notice:</strong> Your bag contains pieces made to order. Production takes 8–12 weeks after payment.
@@ -64,12 +64,12 @@ export function CheckoutOrderSummary({
       <hr className="border-border" />
 
       {/* Total */}
-      <div className="flex items-baseline justify-between">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <span className="font-sans font-bold text-sm uppercase tracking-wider text-foreground block">
-            Total paid online
+            Total to pay
           </span>
-          <span className="text-[10px] text-muted-foreground lowercase">
+          <span className="text-xs text-muted-foreground">
             {quoteStatus === "ready" ? "Product total verified before Paystack" : "Complete delivery details to calculate"}
           </span>
         </div>
@@ -85,7 +85,7 @@ export function CheckoutOrderSummary({
             type="button"
             disabled={isSubmitting || totalItems === 0}
             onClick={onProceedToPayment}
-            className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
+            className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-3 py-4 text-sm font-semibold text-background transition-all duration-200 hover:bg-accent hover:border-accent disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shadow-sm"
           >
             <Lock className="h-3.5 w-3.5" />
             {isSubmitting ? "Processing..." : hasPreorder ? "Proceed with Pre-Order" : "Proceed to Payment"}
@@ -106,21 +106,9 @@ export function CheckoutOrderSummary({
         </>
       )}
 
-      {/* Trust & Guarantee Notes */}
-      <div className="border-t border-border pt-5 space-y-3 text-xs text-muted-foreground">
-        <div className="flex items-start gap-2.5">
-          <Truck className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-          <span>Nationwide delivery. Select your region to see the estimate for in-stock pairs.</span>
-        </div>
-        <div className="flex items-start gap-2.5">
-          <ShieldCheck className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-          <span>100% Genuine leather certified and vetted before packaging.</span>
-        </div>
-        <div className="flex items-start gap-2.5">
-          <RefreshCw className="h-4 w-4 text-accent shrink-0 mt-0.5" />
-          <span>48-Hour size exchange guarantee on all unworn pairs.</span>
-        </div>
-      </div>
+      <p className="flex items-center gap-2 text-xs text-muted-foreground">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-accent" /> Secure payment with Paystack
+      </p>
     </div>
   );
 }

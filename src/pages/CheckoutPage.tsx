@@ -271,10 +271,10 @@ export function CheckoutPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-10 sm:py-14 lg:py-16">
+    <div className="mx-auto max-w-[1440px] px-4 sm:px-10 lg:px-14 py-6 sm:py-10 lg:py-12">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6">
-        <ol className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
           <li>
             <Link to="/" className="hover:text-foreground transition-colors">
               Home
@@ -299,26 +299,26 @@ export function CheckoutPage() {
 
       {/* Page Header */}
       <Reveal>
-        <div className="border-b border-border pb-6 mb-8">
+        <div className="mb-6">
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
             Step {step} of 3 &mdash; {CHECKOUT_STEPS[step - 1].label}
           </p>
           <h1 className="mt-1 font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl uppercase tracking-tight text-foreground">
-            Express Checkout
+            Checkout
           </h1>
         </div>
       </Reveal>
 
       {/* Pre-Order Disclosure Banner (shown if any items are pre-order) */}
         {(quote?.fulfilmentType ? quote.fulfilmentType !== "in_stock" : items.some((item) => isPreorderColor(item.product.id, item.color, item.product.colors))) && (
-        <div className="mb-8 flex items-start gap-3.5 bg-amber-500/10 border border-amber-500/40 p-4 sm:p-5 text-xs text-amber-950 dark:text-amber-200">
+        <div className="mb-8 flex items-start gap-3.5 bg-amber-500/10 p-4 sm:p-5 text-xs text-amber-950 dark:text-amber-200">
           <Clock className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold uppercase tracking-wider text-amber-900 dark:text-amber-200">
-              Pre-Order Items in Your Bag &mdash; 8 to 12 Weeks Production Timeline
+              Pre-order items
             </p>
             <p className="text-foreground/80 leading-relaxed text-[11px] sm:text-xs">
-                Pre-order pairs are handcrafted to order. Production takes <strong>8–12 weeks</strong> after verified payment.
+                Production takes <strong>8–12 weeks</strong> after verified payment.
             </p>
               {quote?.fulfilmentItems?.filter((item) => item.fulfilmentType === "preorder").map((item, index) => (
                 <p key={index}>{item.productName} · {item.colourName} · {sizeLabel(item.productCategory, item.sizeEu)} · Qty {item.quantity}</p>
@@ -350,7 +350,7 @@ export function CheckoutPage() {
       ) : (
         <div className="space-y-8">
           {/* 3-Step Progress Bar */}
-          <nav aria-label="Checkout steps" className="border border-border bg-secondary/10 p-3 sm:p-4">
+          <nav aria-label="Checkout steps" className="mb-8">
             <ol className="grid grid-cols-3 gap-2 sm:gap-4">
               {CHECKOUT_STEPS.map((s) => {
                 const isCompleted = s.id < step;
@@ -359,20 +359,21 @@ export function CheckoutPage() {
                   <li key={s.id}>
                     <button
                       type="button"
+                      aria-current={isCurrent ? "step" : undefined}
                       disabled={!isCompleted}
                       onClick={() => goToStep(s.id)}
-                      className={`w-full flex items-center justify-center sm:justify-start gap-2 px-2.5 py-2 text-xs uppercase tracking-wider transition-colors ${
+                      className={`w-full flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 py-3 border-b-2 text-xs transition-colors ${
                         isCurrent
-                          ? "bg-foreground text-background font-bold"
+                          ? "border-foreground text-foreground font-bold"
                           : isCompleted
-                            ? "bg-background border border-border text-foreground hover:border-foreground cursor-pointer font-semibold"
-                            : "text-muted-foreground/60 cursor-default font-medium"
+                            ? "border-accent text-accent hover:text-foreground cursor-pointer font-semibold"
+                            : "border-border text-muted-foreground cursor-default font-medium"
                       }`}
                     >
                       <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-[10px] font-bold">
                         {isCompleted ? <CheckCircle2 className="h-3.5 w-3.5" /> : s.id}
                       </span>
-                      <span className="truncate text-[10px] sm:text-xs">{s.label}</span>
+                      <span className="text-xs sm:text-sm">{s.label}</span>
                     </button>
                   </li>
                 );
@@ -382,16 +383,17 @@ export function CheckoutPage() {
 
           {/* Mobile Collapsible Bag Summary during Steps 1 & 2 */}
           {step < 3 && (
-            <div className="lg:hidden border border-border bg-secondary/15">
+            <div className="lg:hidden bg-secondary/40">
               <button
                 type="button"
+                aria-expanded={mobileSummaryOpen}
                 onClick={() => setMobileSummaryOpen((o) => !o)}
                 className="w-full flex items-center justify-between px-4 py-3 text-xs font-semibold uppercase tracking-wider text-foreground cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
                   <ShoppingBag className="h-4 w-4 text-accent" />
                   <span>
-                    Bag Summary ({totalItems} {totalItems === 1 ? "Pair" : "Pairs"})
+                    Bag ({totalItems})
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-2 font-bold">
@@ -402,7 +404,7 @@ export function CheckoutPage() {
                 </span>
               </button>
               {mobileSummaryOpen && (
-                <div className="border-t border-border p-4 bg-background">
+                <div className="pt-5 bg-background">
                   <CheckoutItemsList
                     items={items}
                     onUpdateQuantity={updateQuantity}
@@ -416,16 +418,16 @@ export function CheckoutPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Column: Active Step Content */}
-            <div className="lg:col-span-7 xl:col-span-8 space-y-8">
+            <div className="min-w-0 lg:col-span-7 xl:col-span-8 space-y-8">
               {step === 1 && (
-                <section className="border border-border p-6 sm:p-8 bg-background">
+                <section className="min-w-0">
                   <DeliveryForm
                     data={formData}
                     errors={errors}
                     onChange={handleChange}
                     section="contact"
                   />
-                  <div className="mt-8 pt-6 border-t border-border flex justify-end">
+                  <div className="mt-8 flex justify-end">
                     <button
                       type="button"
                       onClick={handleNextStep}
@@ -439,18 +441,18 @@ export function CheckoutPage() {
               )}
 
               {step === 2 && (
-                <section className="border border-border p-6 sm:p-8 bg-background">
+                <section className="min-w-0">
                   <DeliveryForm
                     data={formData}
                     errors={errors}
                     onChange={handleChange}
                     section="delivery"
                   />
-                  <div className="mt-8 pt-6 border-t border-border flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
+                  <div className="mt-8 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => goToStep(1)}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-border bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-foreground hover:border-foreground transition-colors cursor-pointer"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 underline underline-offset-4 px-2 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-foreground hover:border-foreground transition-colors cursor-pointer"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       <span>Back to Contact</span>
@@ -470,9 +472,9 @@ export function CheckoutPage() {
               {step === 3 && (
                 <>
                   {/* Contact & Delivery Summary Card */}
-                  <section className="border border-border bg-secondary/10 p-5 sm:p-6 space-y-4">
+                  <section className="pb-6 border-b border-border space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="border border-border bg-background p-4 space-y-1.5">
+                      <div className="min-w-0 [overflow-wrap:anywhere] space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                             Contact
@@ -490,10 +492,10 @@ export function CheckoutPage() {
                         <p className="text-xs text-muted-foreground">
                           Tel: {formData.phone} &middot; WA: {formData.whatsapp}
                         </p>
-                        <p className="text-xs text-muted-foreground truncate">{formData.email}</p>
+                        <p className="text-xs text-muted-foreground">{formData.email}</p>
                       </div>
 
-                      <div className="border border-border bg-background p-4 space-y-1.5">
+                      <div className="min-w-0 [overflow-wrap:anywhere] space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
                             Delivery To
@@ -532,7 +534,7 @@ export function CheckoutPage() {
             </div>
 
             {/* Right Column: Sticky Order Summary (always visible on desktop, shown on Step 3 on mobile) */}
-            <div className={`lg:col-span-5 xl:col-span-4 ${step < 3 ? "hidden lg:block" : ""}`}>
+            <div className={`min-w-0 lg:col-span-5 xl:col-span-4 ${step < 3 ? "hidden lg:block" : ""}`}>
               {checkoutError && (
                 <p role="alert" className="mb-4 border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive">
                   {checkoutError}

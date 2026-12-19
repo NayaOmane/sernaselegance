@@ -33,7 +33,7 @@ export function ColorSelector({
               key={c.name}
               type="button"
               onClick={() => onSelectColor(c.name)}
-              className={`inline-flex items-center gap-2 border px-3.5 py-2.5 text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+              className={`inline-flex max-w-full items-center gap-2 border px-3.5 py-2.5 text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
                 isSelected
                   ? "border-foreground bg-secondary/80 font-bold text-foreground ring-1 ring-foreground shadow-xs"
                   : "border-border/80 bg-background text-foreground/80 hover:border-foreground/50 hover:bg-secondary/40"
@@ -43,7 +43,7 @@ export function ColorSelector({
                 className="h-3.5 w-3.5 rounded-full border border-black/20 shadow-xs shrink-0"
                 style={{ backgroundColor: c.hex }}
               />
-              <span>{c.name}</span>
+              <span className="min-w-0 [overflow-wrap:anywhere]">{c.name}</span>
             </button>
           );
         })}

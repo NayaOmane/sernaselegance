@@ -189,7 +189,7 @@ export function ProductDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-8 sm:py-12 lg:py-16">
+    <div className="mx-auto max-w-[1440px] [overflow-wrap:anywhere] px-4 sm:px-10 lg:px-14 py-8 sm:py-12 lg:py-16">
       <span role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {addedFeedback ? "Added to Bag" : ""}
       </span>
@@ -217,7 +217,7 @@ export function ProductDetailPage() {
       {/* Main Product Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         {/* Left Column: Product Imagery */}
-        <div className="lg:col-span-7 flex flex-col gap-4">
+        <div className="lg:col-span-7 min-w-0 flex flex-col gap-4">
           <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3] border border-border/60">
             <img
               src={product.image}
@@ -229,7 +229,7 @@ export function ProductDetailPage() {
         </div>
 
         {/* Right Column: Details & Ordering */}
-        <div className="lg:col-span-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 min-w-0 flex flex-col justify-between">
           <div className="space-y-6">
             {/* Header */}
             <div>
@@ -578,12 +578,12 @@ export function ProductDetailPage() {
           {/* Horizontal Carousel */}
           <div
             ref={carouselRef}
-            className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-4 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="relative flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-4 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {relatedProducts.map((p) => (
               <div
                 key={p.id}
-                className="w-[280px] sm:w-[320px] lg:w-[340px] shrink-0 snap-start flex flex-col justify-between"
+                className="w-[280px] max-w-full sm:w-[320px] lg:w-[340px] shrink-0 snap-start flex flex-col justify-between"
               >
                 <Link
                   to={`/collection/${p.id}`}
@@ -597,7 +597,7 @@ export function ProductDetailPage() {
                   />
                 </Link>
 
-                <div className="mt-4 flex items-start justify-between gap-4">
+                <div className="mt-4 flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className="font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
                       {p.category}
@@ -613,10 +613,10 @@ export function ProductDetailPage() {
                   </span>
                 </div>
 
-                <div className="mt-3 flex items-center justify-between text-[11px] text-muted-foreground">
+                <div className="mt-3 flex flex-wrap gap-2 items-center justify-between text-[11px] text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <span className="uppercase tracking-[0.16em]">Colours</span>
-                    <span className="flex items-center gap-1.5">
+                    <span className="flex flex-wrap items-center gap-1.5">
                       {p.colors.map((c) => (
                         <span
                           key={c.name}
@@ -742,7 +742,7 @@ export function ProductDetailPage() {
           showStickyBar ? "translate-y-0" : "translate-y-full pointer-events-none"
         }`}
       >
-        <div className="mx-auto max-w-[1440px] flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div className="mx-auto max-w-[1440px] flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
           
           {/* Top on mobile / Left on desktop: Thumbnail & Info */}
           <div className="flex items-center justify-between sm:justify-start gap-3 min-w-0">
@@ -756,7 +756,7 @@ export function ProductDetailPage() {
                 <h3 className="font-sans font-bold text-xs sm:text-sm uppercase tracking-tight text-foreground truncate">
                   {product.name}
                 </h3>
-                <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground mt-0.5">
                   <span className="font-bold text-foreground">{formatGHS(product.priceGHS)}</span>
                   <span>&bull;</span>
                   <span className="truncate">{activeColor}</span>
@@ -778,7 +778,7 @@ export function ProductDetailPage() {
             <button
               type="button"
               onClick={handleAddToCart}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border border-foreground bg-foreground px-4 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-background transition-colors hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
+              className="min-w-0 min-h-11 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border border-foreground bg-foreground px-2 sm:px-6 py-2.5 sm:py-3 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-background transition-colors hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               <span>
@@ -789,7 +789,7 @@ export function ProductDetailPage() {
             <button
               type="button"
               onClick={handleBuyNow}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border border-border bg-background px-4 sm:px-5 py-2.5 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-foreground hover:border-foreground transition-colors cursor-pointer"
+              className="min-w-0 min-h-11 w-full sm:w-auto inline-flex items-center justify-center gap-1.5 border border-border bg-background px-2 sm:px-5 py-2.5 sm:py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-foreground hover:border-foreground transition-colors cursor-pointer"
             >
               <Zap className="h-3 w-3 text-accent" />
               <span>{selectedPreorder ? "Pre-Order" : "Buy Now"}</span>

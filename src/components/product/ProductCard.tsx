@@ -9,7 +9,7 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group grid grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
+    <article className="group grid grid-cols-1 grid-rows-[subgrid] row-span-4 gap-y-0 min-w-0">
       {/* Product Image Link */}
       <Link
         to={`/collection/${product.id}`}
@@ -26,8 +26,8 @@ export function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Header Info */}
-      <div className="mt-2.5 sm:mt-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-4">
-        <div className="min-w-0">
+      <div className="mt-2.5 sm:mt-4 flex flex-col sm:flex-wrap sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-x-3">
+        <div className="min-w-0 max-w-full">
           <p className="font-sans text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.2em] text-muted-foreground truncate">
             {product.category}
           </p>
@@ -37,16 +37,16 @@ export function ProductCard({ product }: ProductCardProps) {
             </h3>
           </Link>
         </div>
-        <span className="shrink-0 font-sans text-xs sm:text-sm font-semibold tracking-tight text-foreground">
+        <span className="max-w-full font-sans text-xs sm:text-sm font-semibold tracking-tight text-foreground">
           <ProductPrice product={product} />
         </span>
       </div>
 
       {/* Colours & Sizing */}
-      <div className="mt-2 sm:mt-3 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-muted-foreground">
-        <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="mt-2 sm:mt-3 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span className="hidden sm:inline uppercase tracking-[0.16em]">Colours</span>
-          <span className="flex items-center gap-1.5">
+          <span className="flex flex-wrap items-center gap-1.5">
             {product.colors.map((c) => (
               <span
                 key={c.name}
@@ -57,7 +57,7 @@ export function ProductCard({ product }: ProductCardProps) {
             ))}
           </span>
         </div>
-        <span className="border border-border px-1.5 sm:px-2 py-0.5 uppercase tracking-[0.12em] sm:tracking-[0.16em] shrink-0">
+        <span className="border border-border px-1.5 sm:px-2 py-0.5 uppercase tracking-[0.12em] sm:tracking-[0.16em] max-w-full">
           {sizeSystem(product.category) === "one" ? "One Size" : sizeSystem(product.category) === "eu" && !product.sizes?.length ? "EU 37–45" : productSizes(product).join(", ")}
         </span>
       </div>

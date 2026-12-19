@@ -287,7 +287,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
         </div>
 
         {/* Sort selector */}
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 max-w-full items-center gap-2">
           <label htmlFor="review-sort" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
             Sort:
           </label>
@@ -295,7 +295,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
             id="review-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as "recent" | "helpful" | "rating")}
-            className="border border-border bg-background px-3 py-1.5 text-base sm:text-xs font-semibold uppercase tracking-wider text-foreground focus:outline-none focus:border-foreground cursor-pointer"
+            className="min-w-0 border border-border bg-background px-3 py-1.5 text-base sm:text-xs font-semibold uppercase tracking-wider text-foreground focus:outline-none focus:border-foreground cursor-pointer"
           >
             <option value="recent">Most Recent</option>
             <option value="helpful">Most Helpful</option>
@@ -325,7 +325,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 {/* Stars & Verified Badge */}
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <div className="flex items-center gap-0.5">
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star

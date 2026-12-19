@@ -7,8 +7,9 @@ const COMMERCE_QUERY = `*[_type == "product" && defined(productId)] {
   productId,
   name,
   category,
+  sizes,
   unitPricePesewas,
-  colours[]{name, availability}
+  colours[]{name, availability, sizes}
 }`
 
 export class SanityCatalogUnavailableError extends Error {
@@ -66,13 +67,14 @@ export async function fetchSanityCommerceCatalog() {
           throw new SanityCatalogUnavailableError()
         }
         colourNames.add(name.toLowerCase())
-        return { name, availability: colour.availability }
+        return { name, availability: colour.availability, sizes: colour.sizes }
       })
 
       return {
         id: product.productId,
         name: product.name.trim(),
         category: product.category.trim(),
+        sizes: product.sizes,
         unitPricePesewas: product.unitPricePesewas,
         colors: colours,
       }

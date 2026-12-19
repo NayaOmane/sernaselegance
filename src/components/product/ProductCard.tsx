@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { formatGHS } from "@/lib/utils";
+import { ProductPrice } from "./ProductPrice";
+import { productSizes, sizeSystem } from "../../../functions/lib/product-sizing.js";
 import { type Product, isColorInStock } from "@/lib/products";
 
 interface ProductCardProps {
@@ -37,7 +38,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </Link>
         </div>
         <span className="shrink-0 font-sans text-xs sm:text-sm font-semibold tracking-tight text-foreground">
-          {formatGHS(product.priceGHS)}
+          <ProductPrice product={product} />
         </span>
       </div>
 
@@ -57,7 +58,7 @@ export function ProductCard({ product }: ProductCardProps) {
           </span>
         </div>
         <span className="border border-border px-1.5 sm:px-2 py-0.5 uppercase tracking-[0.12em] sm:tracking-[0.16em] shrink-0">
-          EU 37–45
+          {sizeSystem(product.category) === "one" ? "One Size" : sizeSystem(product.category) === "eu" && !product.sizes?.length ? "EU 37–45" : productSizes(product).join(", ")}
         </span>
       </div>
 

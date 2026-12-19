@@ -39,12 +39,17 @@ export function ProductCatalogProvider({ children }: { children: ReactNode }) {
           id: document.productId,
           name: document.name,
           category: document.category,
+          sizes: document.sizes,
           priceGHS: document.unitPricePesewas / 100,
+          originalPriceGHS: Number.isSafeInteger(document.originalPricePesewas) &&
+            document.originalPricePesewas! > document.unitPricePesewas && document.originalPricePesewas! <= 100000000
+            ? document.originalPricePesewas! / 100 : undefined,
           image: document.imageUrl,
           colors: document.colours.map((colour) => ({
             name: colour.name,
             hex: colour.swatchHex,
             availability: colour.availability,
+            sizes: colour.sizes,
           })),
           details: {
             description: document.description,

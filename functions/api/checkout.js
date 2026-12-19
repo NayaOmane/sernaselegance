@@ -43,8 +43,8 @@ export async function onRequestPost({ request, env, data }) {
         fulfilmentType: order.fulfilmentType, dispatchWindow: order.dispatchWindow,
         ...(inventoryPlan ? {
           fulfilmentKey: inventoryPlan.fulfilmentKey,
-          fulfilmentItems: order.items.map(({ productName, colourName, sizeEu, quantity, fulfilmentType }) =>
-            ({ productName, colourName, sizeEu, quantity, fulfilmentType })),
+          fulfilmentItems: order.items.map(({ productName, productCategory, colourName, sizeEu, quantity, fulfilmentType }) =>
+            ({ productName, productCategory, colourName, sizeEu, quantity, fulfilmentType })),
         } : {}),
       })
     }

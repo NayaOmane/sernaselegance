@@ -2,6 +2,7 @@ import { accessConfigured, getAccessIdentity } from '../../lib/access-identity.j
 import { fetchSanityCommerceCatalog } from '../../lib/sanity-catalog.js'
 import { errorType, getRequestId, logEvent } from '../../lib/observability.js'
 import { bodyTextIsTooLarge, declaredBodyIsTooLarge } from '../../lib/request-size.js'
+import { variantSizes, sizeLabel } from '../../lib/product-sizing.js'
 
 const MAX_BODY_BYTES = 4096
 const MAX_STOCK = 10000
@@ -51,18 +52,17 @@ export async function onRequest({ request, env, data }) {
         'SELECT colour_key, size_eu, on_hand, reserved, revision FROM inventory_variants WHERE product_id = ?'
       ).bind(product.id).all()
       const byVariant = new Map((rows.results || []).map((row) => [`${row.colour_key}:${row.size_eu}`, row]))
-      const variants = product.colors.flatMap((colour) => Array.from({ length: 9 }, (_, index) => {
-        const size = index + 37
+      const variants = product.colors.flatMap((colour) => variantSizes(product, colour.name).map((size) => {
         const key = colourKey(colour.name)
         const row = byVariant.get(`${key}:${size}`)
-        return { colour: colour.name, size, onHand: row?.on_hand ?? 0, reserved: row?.reserved ?? 0,
+        return { colour: colour.name, size, sizeLabel: sizeLabel(product.category, size), onHand: row?.on_hand ?? 0, reserved: row?.reserved ?? 0,
           available: row ? row.on_hand - row.reserved : 0, revision: row?.revision ?? null }
       }))
       return json({ productId: product.id, variants }, 200, requestId)
     }
 
     const colour = product.colors.find((option) => colourKey(option.name) === colourKey(input.colour))
-    if (!colour || !Number.isInteger(input.size) || input.size < 37 || input.size > 45 ||
+    if (!colour || !Number.isInteger(input.size) || !variantSizes(product, colour.name).includes(input.size) ||
       !Number.isInteger(input.onHand) || input.onHand < 0 || input.onHand > MAX_STOCK ||
       !Number.isInteger(input.expectedOnHand) || input.expectedOnHand < 0 || input.expectedOnHand > MAX_STOCK ||
       !(input.revision === null || (Number.isSafeInteger(input.revision) && input.revision >= 0)) ||
@@ -111,7 +111,7 @@ h1{margin-bottom:8px}p{line-height:1.5}table{width:100%;border-collapse:collapse
 input,select,button{font:inherit;padding:8px;border:1px solid #aaa;border-radius:4px}input{width:70px}button{background:#28231f;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:default}
 #message{min-height:1.5em} .scroll{overflow-x:auto}
 </style><script src="/inventory-admin.js" defer></script></head>
-<body><main><h1>Inventory</h1><p id="product"></p><p>On hand is the physical quantity. Available excludes reserved pairs. Save each size separately.</p>
+<body><main><h1>Inventory</h1><p id="product"></p><p>On hand is the physical quantity. Available excludes reserved items. Save each size separately.</p>
 <p id="message" role="status" aria-live="polite">Loading inventory…</p><button id="refresh" type="button">Refresh</button>
-<div class="scroll"><table><thead><tr><th>Colour</th><th>EU size</th><th>On hand</th><th>Reserved</th><th>Available</th><th>Reason</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Colour</th><th>Size</th><th>On hand</th><th>Reserved</th><th>Available</th><th>Reason</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div>
 </main></body></html>`

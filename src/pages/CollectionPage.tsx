@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { BRAND_NAME } from "@/lib/constants";
+import { productSizes } from "../../functions/lib/product-sizing.js";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/ui/Reveal";
 import {
@@ -25,10 +26,17 @@ const CATEGORY_OPTIONS = [
   { id: "Flat Sole Loafers", label: "Flat Sole", badge: "6" },
   { id: "Chunky Loafers", label: "Chunky", badge: "7" },
   { id: "Extra Chunky Loafers", label: "Extra Chunky", badge: "6" },
+  { id: "Heels", label: "Heels" },
+  { id: "Shoes", label: "Shoes" },
+  { id: "Sandals", label: "Sandals" },
+  { id: "Bags", label: "Bags" },
+  { id: "Apparel", label: "Apparel" },
 ];
 
 const SIZE_OPTIONS = [
   { id: "all", label: "All Sizes" },
+  { id: "0", label: "One Size" },
+  ...[8, 10, 12, 14, 16, 18].map((size) => ({ id: String(size), label: `Size ${size}` })),
   { id: "37", label: "EU 37" },
   { id: "38", label: "EU 38" },
   { id: "39", label: "EU 39" },
@@ -176,7 +184,7 @@ export function CollectionPage() {
       // 2. Size Filter
       if (activeSize !== "all") {
         const sizeNum = parseInt(activeSize, 10);
-        if (sizeNum < 37 || sizeNum > 45) return false;
+        if (!productSizes(product).includes(sizeNum)) return false;
       }
 
       // 3. Color Filter
@@ -615,7 +623,7 @@ export function CollectionPage() {
               No matching pieces found
             </h3>
             <p className="font-sans text-xs text-muted-foreground mt-1.5 leading-relaxed">
-              No loafers currently match your combined filter selection. Try adjusting your category, size, or color choices.
+              No products currently match your combined filter selection. Try adjusting your category, size, or color choices.
             </p>
             <button
               onClick={resetAllFilters}

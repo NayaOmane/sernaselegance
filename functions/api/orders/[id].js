@@ -35,7 +35,7 @@ export async function onRequestGet({ params, request, env, data }) {
     }
 
     const items = order.payment_status === 'paid'
-      ? await env.DB.prepare('SELECT product_name, size_eu, colour_name, quantity, unit_price_pesewas FROM order_items WHERE order_id = ? ORDER BY rowid').bind(order.id).all()
+      ? await env.DB.prepare('SELECT product_name, product_category, size_eu, colour_name, quantity, unit_price_pesewas FROM order_items WHERE order_id = ? ORDER BY rowid').bind(order.id).all()
       : { results: [] }
     return json({ order: publicOrder(order, items.results || []) }, 200, { 'X-Request-ID': requestId })
   } catch (error) {
@@ -77,7 +77,7 @@ function publicOrder(order, items) {
       purchaserName: order.purchaser_name,
       paidAt: order.payment_paid_at,
       items: items.map((item) => ({
-        productName: item.product_name, sizeEu: item.size_eu, colourName: item.colour_name,
+        productName: item.product_name, productCategory: item.product_category, sizeEu: item.size_eu, colourName: item.colour_name,
         quantity: item.quantity, unitPricePesewas: item.unit_price_pesewas,
       })),
     } : {}),

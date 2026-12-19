@@ -1,4 +1,5 @@
 import { BRAND_NAME } from "./constants";
+import { sizeLabel } from "../../functions/lib/product-sizing.js";
 
 export type ReceiptOrder = {
   id: string;
@@ -9,7 +10,7 @@ export type ReceiptOrder = {
   subtotalPesewas: number;
   deliveryFeePesewas: number;
   totalPesewas: number;
-  items: Array<{ productName: string; sizeEu: number; colourName: string; quantity: number; unitPricePesewas: number }>;
+  items: Array<{ productName: string; productCategory?: string; sizeEu: number; colourName: string; quantity: number; unitPricePesewas: number }>;
 };
 
 function escapeHtml(value: string) {
@@ -22,7 +23,7 @@ function money(pesewas: number) {
 
 export function createReceiptBlob(order: ReceiptOrder) {
   const rows = order.items.map((item) => {
-    const description = escapeHtml(item.productName + " · EU " + item.sizeEu + " · " + item.colourName);
+    const description = escapeHtml(item.productName + " · " + sizeLabel(item.productCategory, item.sizeEu) + " · " + item.colourName);
     return "<tr><td>" + description + "</td><td>" + item.quantity + "</td><td>" + money(item.unitPricePesewas * item.quantity) + "</td></tr>";
   }).join("");
   const paidAt = order.paidAt ? new Date(order.paidAt + "Z").toLocaleString("en-GH", { dateStyle: "medium", timeStyle: "short" }) : "Confirmed";

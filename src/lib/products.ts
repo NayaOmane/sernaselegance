@@ -36,6 +36,7 @@ import { COMMERCE_PRODUCTS, isInStock } from "../../functions/lib/catalog.js";
 export interface ProductColor {
   name: string;
   hex: string;
+  sizes?: number[];
   availability?: "in_stock" | "preorder";
 }
 
@@ -48,7 +49,9 @@ export interface Product {
   id: string;
   name: string;
   category: "Mary Jane Platform Loafers" | "Flat Sole Loafers" | "Chunky Loafers" | "Extra Chunky Loafers" | string;
+  sizes?: number[];
   priceGHS: number;
+  originalPriceGHS?: number;
   image: string;
   colors: ProductColor[];
   details?: ProductDetails;

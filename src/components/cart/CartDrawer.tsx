@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, Truck, Clock } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { formatGHS } from "@/lib/utils";
+import { sizeLabel } from "../../../functions/lib/product-sizing.js";
 import { isPreorderColor } from "@/lib/products";
 import { useDialogAccessibility } from "@/hooks/useDialogAccessibility";
 
@@ -136,7 +137,7 @@ export function CartDrawer() {
 
                       <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
                         <p className="text-[11px] text-muted-foreground uppercase tracking-wider">
-                          Size EU {item.size} &middot; {item.color}
+                          {sizeLabel(item.product.category, item.size)} &middot; {item.color}
                         </p>
                         {isPreorder && (
                           <span className="text-[9px] font-bold uppercase text-amber-700 bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300 px-1.5 py-0.2 border border-amber-300 dark:border-amber-800">

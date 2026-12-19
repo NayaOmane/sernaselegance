@@ -15,6 +15,7 @@ import { useCart } from "@/hooks/useCart";
 import { formatGHS } from "@/lib/utils";
 import { Reveal } from "@/components/ui/Reveal";
 import { BRAND_NAME } from "@/lib/constants";
+import { sizeLabel } from "../../functions/lib/product-sizing.js";
 
 export function CartPage() {
   const { items, updateQuantity, removeItem, clearCart, totalItems, subtotalGHS } = useCart();
@@ -119,7 +120,7 @@ export function CartPage() {
                         {item.product.name}
                       </Link>
                       <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">
-                        Size: <span className="font-semibold text-foreground">EU {item.size}</span> &middot; Colour:{" "}
+                        Size: <span className="font-semibold text-foreground">{sizeLabel(item.product.category, item.size)}</span> &middot; Colour:{" "}
                         <span className="font-semibold text-foreground">{item.color}</span>
                       </p>
                       <p className="text-xs font-semibold text-foreground mt-1.5 sm:hidden">

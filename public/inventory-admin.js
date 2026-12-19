@@ -27,9 +27,10 @@ function renderVariant(variant) {
   count.max = '10000'
   count.step = '1'
   count.value = String(variant.onHand)
-  count.setAttribute('aria-label', `${variant.colour} EU ${variant.size} on hand`)
+  const sizeLabel = variant.sizeLabel || `EU ${variant.size}`
+  count.setAttribute('aria-label', `${variant.colour} ${sizeLabel} on hand`)
   const reason = document.createElement('select')
-  reason.setAttribute('aria-label', `Adjustment reason for ${variant.colour} EU ${variant.size}`)
+  reason.setAttribute('aria-label', `Adjustment reason for ${variant.colour} ${sizeLabel}`)
   for (const [value, label] of [['restock', 'Restock'], ['correction', 'Correction'], ['return', 'Return']]) {
     const option = document.createElement('option')
     option.value = value
@@ -59,7 +60,7 @@ function renderVariant(variant) {
       variant.onHand = result.onHand
       variant.revision = result.revision
       available.textContent = String(variant.onHand - variant.reserved)
-      message.textContent = `Saved ${variant.colour} EU ${variant.size}.`
+      message.textContent = `Saved ${variant.colour} ${sizeLabel}.`
     } catch (error) {
       message.textContent = `${error.message} Refresh before retrying if the result is uncertain.`
     } finally {
@@ -67,7 +68,7 @@ function renderVariant(variant) {
     }
   })
   cell(row, variant.colour)
-  cell(row, variant.size)
+  cell(row, sizeLabel)
   cell(row, count)
   cell(row, variant.reserved)
   const available = cell(row, variant.available)

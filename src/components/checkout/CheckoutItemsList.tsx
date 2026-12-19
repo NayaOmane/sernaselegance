@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Plus, Minus, Trash2 } from "lucide-react";
 import type { CartItem } from "@/context/CartContext";
 import { formatGHS } from "@/lib/utils";
+import { sizeLabel } from "../../../functions/lib/product-sizing.js";
 import { isPreorderColor } from "@/lib/products";
 
 interface CheckoutItemsListProps {
@@ -65,7 +66,7 @@ export function CheckoutItemsList({
                   </Link>
                   <div className="flex flex-wrap items-center gap-1.5 mt-1 text-xs text-muted-foreground uppercase tracking-wider">
                     <span>
-                      Size: <span className="font-semibold text-foreground">EU {item.size}</span> &middot; Colour:{" "}
+                      Size: <span className="font-semibold text-foreground">{sizeLabel(item.product.category, item.size)}</span> &middot; Colour:{" "}
                       <span className="font-semibold text-foreground">{item.color}</span>
                     </span>
                     {isPreorder && (

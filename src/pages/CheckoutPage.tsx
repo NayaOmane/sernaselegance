@@ -17,6 +17,7 @@ import { CheckoutOrderSummary } from "@/components/checkout/CheckoutOrderSummary
 import { Reveal } from "@/components/ui/Reveal";
 import { BRAND_NAME } from "@/lib/constants";
 import { formatGHS } from "@/lib/utils";
+import { sizeLabel } from "../../functions/lib/product-sizing.js";
 import { isPreorderColor } from "@/lib/products";
 
 const phoneRegex = /^(?:\+?233|0)\d{9}$/;
@@ -69,7 +70,7 @@ type CheckoutQuote = {
   totalPesewas: number;
   fulfilmentType?: "in_stock" | "preorder" | "mixed";
   fulfilmentKey?: string;
-  fulfilmentItems?: Array<{ productName: string; colourName: string; sizeEu: number; quantity: number; fulfilmentType: "in_stock" | "preorder" }>;
+  fulfilmentItems?: Array<{ productName: string; productCategory?: string; colourName: string; sizeEu: number; quantity: number; fulfilmentType: "in_stock" | "preorder" }>;
 };
 
 type DeliveryDraft = {
@@ -320,7 +321,7 @@ export function CheckoutPage() {
                 Pre-order pairs are handcrafted to order. Production takes <strong>8–12 weeks</strong> after verified payment.
             </p>
               {quote?.fulfilmentItems?.filter((item) => item.fulfilmentType === "preorder").map((item, index) => (
-                <p key={index}>{item.productName} · {item.colourName} · EU {item.sizeEu} · Qty {item.quantity}</p>
+                <p key={index}>{item.productName} · {item.colourName} · {sizeLabel(item.productCategory, item.sizeEu)} · Qty {item.quantity}</p>
               ))}
           </div>
         </div>

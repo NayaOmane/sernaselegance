@@ -1,12 +1,16 @@
-import { SIZES } from "@/lib/constants";
+import { sizeSystem } from "../../../functions/lib/product-sizing.js";
 
 interface SizeSelectorProps {
+  category: string;
+  sizes: number[];
   selectedSize: number | null;
   onSelectSize: (size: number) => void;
   error?: string;
 }
 
 export function SizeSelector({
+  category,
+  sizes,
   selectedSize,
   onSelectSize,
   error,
@@ -15,15 +19,15 @@ export function SizeSelector({
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <label className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground">
-          Size (EU)
+          {sizeSystem(category) === "one" ? "Size" : sizeSystem(category) === "eu" ? "Size (EU)" : "Size"}
         </label>
         <span className="text-[11px] text-muted-foreground uppercase tracking-wider">
-          Standard Fit
+          {sizeSystem(category) === "eu" ? "Standard Fit" : ""}
         </span>
       </div>
 
       <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
-        {SIZES.map((size) => {
+        {sizes.map((size) => {
           const isSelected = selectedSize === size;
           return (
             <button
@@ -37,7 +41,7 @@ export function SizeSelector({
                   : "border-border/80 bg-background text-foreground hover:border-foreground/60 hover:bg-secondary/40"
               }`}
             >
-              <span className="block">{size}</span>
+              <span className="block">{size === 0 ? "One Size" : size}</span>
             </button>
           );
         })}

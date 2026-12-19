@@ -12,10 +12,12 @@ export interface SanityCatalogProduct {
   productId: string;
   name: string;
   category: string;
+  sizes?: number[];
   unitPricePesewas: number;
+  originalPricePesewas?: number;
   description: string;
   featureBullets: string[];
-  colours: { name: string; swatchHex: string; availability: "in_stock" | "preorder" }[];
+  colours: { name: string; swatchHex: string; availability: "in_stock" | "preorder"; sizes?: number[] }[];
   imageUrl: string;
   isNewArrival: boolean;
   isTrending: boolean;
@@ -26,10 +28,12 @@ const PRODUCT_QUERY = `*[_type == "product" && defined(productId)] | order(sortO
   productId,
   name,
   category,
+  sizes,
   unitPricePesewas,
+  originalPricePesewas,
   description,
   featureBullets,
-  colours[]{name, swatchHex, availability},
+  colours[]{name, swatchHex, availability, sizes},
   "imageUrl": images[0].asset->url,
   isNewArrival,
   isTrending,

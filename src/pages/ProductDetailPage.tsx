@@ -24,6 +24,8 @@ import {
 import { isPreorderColor, isColorInStock } from "@/lib/products";
 import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { formatGHS } from "@/lib/utils";
+import { ProductPrice } from "@/components/product/ProductPrice";
+import { variantSizes, sizeLabel, sizeSystem } from "../../functions/lib/product-sizing.js";
 import { BRAND_NAME } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
 import { useInventoryAvailability } from "@/hooks/useInventoryAvailability";
@@ -92,7 +94,7 @@ export function ProductDetailPage() {
     if (product) {
       document.title = `${product.name} — ${BRAND_NAME}`;
       setSelectedColor(product.colors[0]?.name ?? "");
-      setSelectedSize(null);
+      setSelectedSize(sizeSystem(product.category) === "one" ? 0 : null);
       setQuantity(1);
       setError("");
     } else {
@@ -103,9 +105,9 @@ export function ProductDetailPage() {
   const activeColor = selectedColor || product?.colors[0]?.name || "Obsidian";
   const inventory = useInventoryAvailability(product?.id);
   const catalogPreorder = product ? isPreorderColor(product.id, activeColor, product.colors) : false;
-  const selectedAvailable = selectedSize ? inventory.availableFor(activeColor, selectedSize) : undefined;
+  const selectedAvailable = selectedSize !== null ? inventory.availableFor(activeColor, selectedSize) : undefined;
   const selectedPreorder = catalogPreorder || (selectedAvailable !== undefined && quantity > selectedAvailable);
-  const hasTrackedSizes = Array.from({ length: 9 }, (_, i) => i + 37)
+  const hasTrackedSizes = (product ? variantSizes(product, activeColor) : [])
     .some((size) => inventory.availableFor(activeColor, size) !== undefined);
 
   // Related products recommendation list: same category first, followed by others
@@ -148,8 +150,8 @@ export function ProductDetailPage() {
 
   const handleAddToCart = () => {
     if (inventory.loading || inventory.failed) return;
-    if (!selectedSize) {
-      setError("Please select your shoe size before adding to bag.");
+    if (selectedSize === null) {
+      setError("Please select your size before adding to bag.");
       sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -159,8 +161,8 @@ export function ProductDetailPage() {
 
   const handleBuyNow = () => {
     if (inventory.loading || inventory.failed) return;
-    if (!selectedSize) {
-      setError("Please select your shoe size before checkout.");
+    if (selectedSize === null) {
+      setError("Please select your size before checkout.");
       sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
@@ -225,7 +227,7 @@ export function ProductDetailPage() {
               </h1>
               <div className="mt-3 flex flex-wrap items-center gap-4">
                 <span className="font-sans text-2xl font-bold tracking-tight text-foreground">
-                  {formatGHS(product.priceGHS)}
+                  <ProductPrice product={product} />
                 </span>
                 <a
                   href="#reviews"
@@ -249,12 +251,18 @@ export function ProductDetailPage() {
             <ColorSelector
               colors={product.colors}
               selectedColor={activeColor}
-              onSelectColor={setSelectedColor}
+              onSelectColor={(colour) => {
+                setSelectedColor(colour);
+                if (selectedSize !== null && !variantSizes(product, colour).includes(selectedSize)) setSelectedSize(null);
+                setError("");
+              }}
             />
 
             {/* Size Selector */}
             <div ref={sizeSelectorRef}>
               <SizeSelector
+                category={product.category}
+                sizes={variantSizes(product, activeColor)}
                 selectedSize={selectedSize}
                 onSelectSize={(s) => {
                   setSelectedSize(s);
@@ -263,16 +271,16 @@ export function ProductDetailPage() {
                 error={error}
               />
               <div role="status" aria-live="polite" className="mt-2">
-                  {selectedSize && !inventory.loading && !inventory.failed && (
+                  {selectedSize !== null && !inventory.loading && !inventory.failed && (
                   <p className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${selectedPreorder ? "bg-amber-500" : "bg-emerald-600"}`} />
                     <span>
                       <span className="text-foreground">
                         {selectedPreorder
-                          ? `${activeColor} in EU ${selectedSize} is available to pre-order.`
+                          ? `${activeColor} · ${sizeLabel(product.category, selectedSize)} is available to pre-order.`
                           : selectedAvailable === undefined
-                            ? `${activeColor} in EU ${selectedSize} is in stock.`
-                            : `${activeColor} in EU ${selectedSize} has ${selectedAvailable} ${selectedAvailable === 1 ? "pair" : "pairs"} available.`}
+                            ? `${activeColor} · ${sizeLabel(product.category, selectedSize)} is in stock.`
+                            : `${activeColor} · ${sizeLabel(product.category, selectedSize)} has ${selectedAvailable} ${sizeSystem(product.category) === "eu" ? (selectedAvailable === 1 ? "pair" : "pairs") : (selectedAvailable === 1 ? "item" : "items")} available.`}
                       </span>
                     </span>
                   </p>
@@ -288,14 +296,14 @@ export function ProductDetailPage() {
             </div>
 
             {/* Size Guide Trigger */}
-            <button
+            {sizeSystem(product.category) === "eu" && <button
               type="button"
               onClick={() => setSizeGuideOpen(true)}
               className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground hover:text-foreground transition-colors w-fit cursor-pointer"
             >
               <Ruler className="h-3.5 w-3.5" />
               Size Guide
-            </button>
+            </button>}
 
             {/* Quantity Stepper */}
             <div className="space-y-2">
@@ -372,7 +380,7 @@ export function ProductDetailPage() {
                   </button>
 
                   <p className="text-center text-[11px] text-muted-foreground">
-                    {!selectedSize && hasTrackedSizes
+                    {selectedSize === null && hasTrackedSizes
                       ? "Select a size to see availability."
                       : <><span className="font-semibold text-foreground">In Stock:</span> Available for nationwide delivery.</>}
                   </p>
@@ -585,7 +593,7 @@ export function ProductDetailPage() {
                     </Link>
                   </div>
                   <span className="shrink-0 font-sans text-sm font-semibold tracking-tight text-foreground">
-                    {formatGHS(p.priceGHS)}
+                    <ProductPrice product={p} />
                   </span>
                 </div>
 
@@ -742,7 +750,7 @@ export function ProductDetailPage() {
                     onClick={() => sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })}
                     className="font-semibold text-foreground underline decoration-border hover:decoration-foreground cursor-pointer shrink-0"
                   >
-                    {selectedSize ? `EU ${selectedSize}` : "Select Size"}
+                    {selectedSize !== null ? sizeLabel(product.category, selectedSize) : "Select Size"}
                   </button>
                 </div>
               </div>

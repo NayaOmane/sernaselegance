@@ -6,7 +6,7 @@ export function inventoryScope(value) {
   const raw = String(value || '').trim().toLowerCase()
   if (raw === 'all') return null
   const entries = raw.split(',').map((entry) => entry.trim())
-  if (!entries.length || entries.some((entry) => !/^[a-z0-9-]+:[a-z0-9-]+:(3[7-9]|4[0-5])$/.test(entry))) {
+  if (!entries.length || entries.some((entry) => !/^[a-z0-9-]+:[a-z0-9-]+:(0|8|10|12|14|16|18|3[7-9]|4[0-5])$/.test(entry))) {
     throw new Error('Inventory checkout scope is not configured.')
   }
   return new Set(entries)

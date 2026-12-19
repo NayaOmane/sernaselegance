@@ -303,10 +303,10 @@ export const COMMERCE_PRODUCTS = [
   }
 ]
 
+import { variantSizes } from './product-sizing.js'
+
 const MAX_LINE_ITEMS = 25
 const MAX_QUANTITY_PER_LINE = 20
-const MIN_SIZE_EU = 37
-const MAX_SIZE_EU = 45
 
 function normalise(value) {
   return String(value || '').trim().toLowerCase()
@@ -328,8 +328,8 @@ export function resolveVariant({ productId, size, colour, quantity }, catalog = 
   if (!product) throw new Error('One of the selected products is no longer available.')
 
   const sizeEu = Number(size)
-  if (!Number.isInteger(sizeEu) || sizeEu < MIN_SIZE_EU || sizeEu > MAX_SIZE_EU) {
-    throw new Error('Please choose a valid EU shoe size.')
+  if (size == null || size === '' || !Number.isInteger(sizeEu) || !variantSizes(product, colour).includes(sizeEu)) {
+    throw new Error('Please choose a valid size for this product.')
   }
 
   const selectedVariant = product.colors.find((option) => normalise(typeof option === 'string' ? option : option?.name) === normalise(colour))

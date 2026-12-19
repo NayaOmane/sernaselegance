@@ -10,8 +10,15 @@ export async function checkStorefrontHealth(fetcher = fetch) {
       signal: AbortSignal.timeout(10000),
       cache: 'no-store',
     })
-    return response.ok && (await response.json())?.status === 'ok'
-  } catch {
+    if (!response.ok) {
+      console.error('storefront_health_http_error', response.status)
+      return false
+    }
+    const ok = (await response.json())?.status === 'ok'
+    if (!ok) console.error('storefront_health_unexpected_status')
+    return ok
+  } catch (error) {
+    console.error('storefront_health_request_failed', error?.name || 'unknown')
     return false
   }
 }

@@ -2,6 +2,7 @@ import { consumeRateLimit } from '../../lib/rate-limit.js'
 import { receiptTokenMatches } from '../../lib/receipt-access.js'
 import { matchesVerifiedPayment } from '../../lib/payment-verification.js'
 import { errorType, getRequestId, logEvent } from '../../lib/observability.js'
+import { buildWhatsAppReceipt } from '../../lib/whatsapp-receipt.js'
 
 const VERIFY_COOLDOWN_SECONDS = 60
 const STATUS_LIMIT_PER_MINUTE = 30
@@ -17,7 +18,7 @@ export async function onRequestGet({ params, request, env, data }) {
     if (!limiter.allowed) return json({ error: 'Too many status requests. Please try again in a minute.' }, 429, { 'Retry-After': String(limiter.retryAfterSeconds) })
 
     let order = await env.DB.prepare(
-      'SELECT id, payment_status, fulfilment_status, fulfilment_type, currency, purchaser_name, subtotal_pesewas, delivery_fee_pesewas, total_pesewas, paystack_reference, payment_paid_at, receipt_access_hash, last_payment_check_at FROM orders WHERE id = ?'
+      'SELECT id, payment_status, fulfilment_status, fulfilment_type, currency, purchaser_name, delivery_json, subtotal_pesewas, delivery_fee_pesewas, total_pesewas, paystack_reference, payment_paid_at, receipt_access_hash, last_payment_check_at FROM orders WHERE id = ?'
     ).bind(orderId).first()
     if (!order || !await receiptTokenMatches(receiptToken, order.receipt_access_hash)) return json({ error: 'Order not found.' }, 404)
 
@@ -29,7 +30,7 @@ export async function onRequestGet({ params, request, env, data }) {
       if (claimed.meta?.changes === 1) {
         await verifyPendingPayment(order, env)
         order = await env.DB.prepare(
-          'SELECT id, payment_status, fulfilment_status, fulfilment_type, currency, purchaser_name, subtotal_pesewas, delivery_fee_pesewas, total_pesewas, paystack_reference, payment_paid_at, receipt_access_hash, last_payment_check_at FROM orders WHERE id = ?'
+          'SELECT id, payment_status, fulfilment_status, fulfilment_type, currency, purchaser_name, delivery_json, subtotal_pesewas, delivery_fee_pesewas, total_pesewas, paystack_reference, payment_paid_at, receipt_access_hash, last_payment_check_at FROM orders WHERE id = ?'
         ).bind(orderId).first()
       }
     }
@@ -76,6 +77,7 @@ function publicOrder(order, items) {
     ...(order.payment_status === 'paid' ? {
       purchaserName: order.purchaser_name,
       paidAt: order.payment_paid_at,
+      whatsappReceiptUrl: buildWhatsAppReceipt(order, items),
       items: items.map((item) => ({
         productName: item.product_name, productCategory: item.product_category, sizeEu: item.size_eu, colourName: item.colour_name,
         quantity: item.quantity, unitPricePesewas: item.unit_price_pesewas,

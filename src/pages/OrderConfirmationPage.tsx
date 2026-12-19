@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { CheckCircle2, Clock3, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Clock3, LoaderCircle, MessageCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { formatGHS } from "@/lib/utils";
 import { createReceiptBlob, type ReceiptOrder } from "@/lib/receipt";
@@ -20,6 +20,7 @@ type Order = {
   dispatchWindow: string;
   purchaserName?: string;
   paidAt?: string | null;
+  whatsappReceiptUrl?: string | null;
   items?: ReceiptOrder["items"];
 };
 
@@ -115,6 +116,15 @@ export function OrderConfirmationPage() {
             </dl>
             {pending && <button type="button" onClick={loadOrder} className="inline-flex w-full items-center justify-center gap-2 border border-foreground px-5 py-3 text-xs font-bold uppercase tracking-wider text-foreground hover:bg-secondary"><RefreshCw className="h-4 w-4" />Check payment status</button>}
             {paid && <div className="border-t border-border pt-5"><div className="mb-3 flex items-start gap-2 text-xs text-muted-foreground"><ShieldCheck className="h-4 w-4 shrink-0 text-accent" />Your private payment receipt is ready. Open it to print or save it as a PDF.</div><div className="grid gap-3 sm:grid-cols-2"><button type="button" onClick={openReceipt} className="border border-foreground bg-foreground px-4 py-3 text-xs font-bold uppercase tracking-wider text-background">Open receipt</button><button type="button" onClick={downloadReceipt} className="border border-foreground px-4 py-3 text-xs font-bold uppercase tracking-wider text-foreground">Download receipt</button></div></div>}
+            {paid && order.whatsappReceiptUrl && (
+              <div className="mt-5 border-t border-border pt-5">
+                <a href={order.whatsappReceiptUrl} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 border border-foreground px-4 py-3 text-xs font-bold uppercase tracking-wider text-foreground hover:bg-secondary">
+                  <MessageCircle className="h-4 w-4" /> Send Receipt to Sernas
+                </a>
+                <p className="mt-2 text-xs text-muted-foreground">Opens WhatsApp with your order and delivery details. Tap Send to share them with Sernas.</p>
+              </div>
+            )}
             <Link to="/collection" className="mt-6 block text-center text-xs font-bold uppercase tracking-wider underline underline-offset-4">Continue shopping</Link>
           </div>
         ) : null}

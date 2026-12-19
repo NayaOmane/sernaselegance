@@ -75,7 +75,7 @@ export function CartPage() {
             Your shopping bag is empty
           </h2>
           <p className="mt-2 text-sm text-muted-foreground max-w-md">
-            Discover our curated lineup of Mary Jane Platform, Flat Sole, Chunky, and Extra Chunky leather loafers.
+            Explore the Sernas collection and add your favourite pieces.
           </p>
           <Link
             to="/collection"

@@ -78,7 +78,7 @@ export function TermsPage() {
                   Need direct assistance with an exchange or payment inquiry?
                 </p>
                 <a
-                  href={`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent("Hello Finesse Loafers, I have a question regarding terms and orders.")}`}
+                  href={`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent("Hello Sernas, I have a question regarding terms and orders.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-foreground bg-foreground px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-background hover:bg-accent hover:border-accent transition-colors"

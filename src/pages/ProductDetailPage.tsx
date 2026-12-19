@@ -651,7 +651,7 @@ export function ProductDetailPage() {
             {/* Modal Body (Scrollable) */}
             <div className="p-5 space-y-4 overflow-y-auto flex-1">
               <p className="text-xs text-muted-foreground leading-relaxed">
-                All Finesse Loafers are sized in <span className="font-semibold text-foreground">EU sizing</span>. Find your UK equivalent size and foot length in centimetres below:
+                Our footwear uses <span className="font-semibold text-foreground">EU sizing</span>. Find your UK equivalent size and foot length in centimetres below:
               </p>
 
               {/* Size Table */}

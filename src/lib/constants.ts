@@ -1,4 +1,4 @@
-export const BRAND_NAME = "Finesse Loafers";
+export const BRAND_NAME = "Sernas";
 
 // Vendor WhatsApp number in international format, digits only.
 export const VENDOR_WHATSAPP = "233545308130";

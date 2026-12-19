@@ -336,7 +336,7 @@ export function CheckoutPage() {
             No items in your shopping bag
           </h2>
           <p className="mt-2 text-sm text-muted-foreground max-w-md">
-            Please add your preferred pair of leather loafers to your shopping bag before proceeding to checkout.
+            Please add a product to your shopping bag before proceeding to checkout.
           </p>
           <Link
             to="/collection"

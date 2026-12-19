@@ -10,7 +10,7 @@ export function Footer() {
             {BRAND_NAME}
           </Link>
           <p className="mt-1 font-sans text-xs text-muted-foreground">
-            Curated premium footwear in beige & brown tones. Delivered across Ghana.
+            Curated footwear and fashion. Delivered across Ghana.
           </p>
         </div>
 

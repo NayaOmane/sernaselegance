@@ -78,7 +78,7 @@ export function PrivacyPolicyPage() {
                   Questions regarding your data or active deliveries? Contact our concierge directly.
                 </p>
                 <a
-                  href={`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent("Hello Finesse Loafers, I have a question regarding my privacy and order data.")}`}
+                  href={`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent("Hello Sernas, I have a question regarding my privacy and order data.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-foreground bg-foreground px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-background hover:bg-accent hover:border-accent transition-colors"
@@ -253,7 +253,7 @@ export function PrivacyPolicyPage() {
                 If you have questions, feedback, or requests regarding this Privacy Policy or how your information is handled, please contact our team:
               </p>
               <div className="border border-border p-5 bg-card space-y-2 text-xs">
-                <p><strong>Brand:</strong> {BRAND_NAME} by Serwaa Naya</p>
+                <p><strong>Brand:</strong> {BRAND_NAME}</p>
                 <p><strong>Official Concierge WhatsApp:</strong> +233 54 530 8130</p>
                 <p><strong>Location:</strong> Greater Accra, Ghana</p>
                 <p><strong>Operating Hours:</strong> Monday – Saturday, 8:00 AM – 7:00 PM GMT</p>

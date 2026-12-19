@@ -253,7 +253,7 @@ const PRODUCT_PRESENTATION: Product[] = [
       { name: "Cognac", hex: "#8B4A24" },
     ],
     details: {
-      description: "Named after the clifftop village carved from tufa stone, the Sorano is rugged in sole and refined in finish. Its chunky platform is squared at the toe for a distinctly modern edge, while the warm Cognac leather option adds an organic richness. A collector's staple in the Finesse Loafers lineup.",
+      description: "Named after the clifftop village carved from tufa stone, the Sorano is rugged in sole and refined in finish. Its chunky platform is squared at the toe for a distinctly modern edge, while the warm Cognac leather option adds an organic richness. A collector's staple in the Sernas lineup.",
       bullets: [
         "Handcrafted from 100% genuine top-grain leather",
         "Square-toe chunky platform construction",
@@ -627,7 +627,7 @@ const PRODUCT_PRESENTATION: Product[] = [
 ];
 
 const REM_TRENCH_DETAILS = {
-  description: "The REM Trench arrives as our most anticipated seasonal release — a flat sole loafer rendered in the season's defining earth tone. Hand-stitched and finished with the same standards as the rest of the Finesse catalogue, it pairs the casual ease of a loafer with a refined material story in warm Taupe leather.",
+  description: "The REM Trench arrives as our most anticipated seasonal release — a flat sole loafer rendered in the season's defining earth tone. Hand-stitched and finished with the same standards as the rest of the Sernas catalogue, it pairs the casual ease of a loafer with a refined material story in warm Taupe leather.",
   bullets: [
     "Handcrafted from 100% genuine top-grain leather",
     "Seasonal Taupe colourway — earthy, warm, versatile",

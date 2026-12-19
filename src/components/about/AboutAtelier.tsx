@@ -13,7 +13,7 @@ const CREDENTIALS = [
   "Nationwide delivery across Ghana; courier fee is paid directly on delivery",
   "Verified payment confirmation and downloadable order receipts",
   "Preorder transparent timeline: 8 – 12 weeks after confirmation",
-  "Curated premium genuine leather loafers in signature beige & brown tones",
+  "Curated footwear and fashion for timeless style",
 ];
 
 export function AboutAtelier() {
@@ -45,13 +45,13 @@ export function AboutAtelier() {
 
               <div className="space-y-4 font-sans text-sm leading-relaxed text-[#FAF8F5]/75">
                 <p>
-                  <strong className="text-[#FAF8F5]">Finesse Loafers by Serwaa Naya</strong> was established to bring curated, high-caliber leather footwear to lovers of timeless style across Ghana. Rooted in an aesthetic of sophisticated beige, brown, and rich earthy tones, our mission is to deliver uncompromising quality directly to your doorstep.
+                  <strong className="text-[#FAF8F5]">Sernas by Serwaa Naya</strong> was established to bring curated fashion to lovers of timeless style across Ghana. Rooted in an aesthetic of sophisticated beige, brown, and rich earthy tones, our mission is to deliver uncompromising quality directly to your doorstep.
                 </p>
                 <p>
-                  Every pair is vetted for genuine leather construction, comfort, and distinction. We deliver across all 16 regions. Select your region at checkout to see the delivery estimate.
+                  We curate pieces for quality, comfort, and distinction. We deliver across all 16 regions. Select your region at checkout to see the delivery estimate.
                 </p>
                 <p>
-                  Whether ordering our in-stock Mary Jane Platform, Flat Sole, Chunky, and Extra Chunky loafers or booking exclusive preorders, we ensure every transaction is securely processed through Paystack, with WhatsApp available for concierge support.
+                  Whether ordering in-stock pieces or booking preorders, we ensure every transaction is securely processed through Paystack, with WhatsApp available for concierge support.
                 </p>
               </div>
 
@@ -125,7 +125,7 @@ export function AboutAtelier() {
               {/* Direct WhatsApp CTA */}
               <div className="mt-10 pt-6 border-t border-white/10">
                 <a
-                  href={`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent("Hello Finesse Loafers, I have an inquiry about your collections.")}`}
+                  href={`https://wa.me/${VENDOR_WHATSAPP}?text=${encodeURIComponent("Hello Sernas, I have an inquiry about your collections.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full items-center justify-center gap-2 bg-[#FAF8F5] px-6 py-4 text-[11px] font-bold uppercase tracking-[0.22em] text-[#181615] transition-all hover:bg-white hover:opacity-95"

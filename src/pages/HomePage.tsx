@@ -8,7 +8,7 @@ import { BRAND_NAME } from "@/lib/constants";
 
 export function HomePage() {
   useEffect(() => {
-    document.title = `${BRAND_NAME} — Premium Leather Loafers, Delivered Nationwide`;
+    document.title = `${BRAND_NAME} — Curated Style, Delivered Nationwide`;
   }, []);
 
   return (

@@ -82,7 +82,7 @@ export function CartDrawer() {
                 Your Bag is Empty
               </p>
               <p className="mt-1 text-xs text-muted-foreground max-w-[240px]">
-                Explore our genuine leather loafers and select your size to begin.
+                Explore the collection and add a piece to begin.
               </p>
               <Link
                 to="/collection"

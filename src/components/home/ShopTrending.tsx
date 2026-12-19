@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Instagram, ShoppingBag } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { ProductCard } from "@/components/product/ProductCard";
+import { useProductCatalog } from "@/context/ProductCatalogContext";
 
 import look1 from "@/assets/clients-look/client_look1.jpg";
 import look2 from "@/assets/clients-look/client_look2.jpg";
@@ -25,6 +27,9 @@ const CLIENT_LOOKS = [
 ];
 
 export function ShopTrending() {
+  const { products } = useProductCatalog();
+  const trending = products.filter((product) => product.isTrending).slice(0, 8);
+
   return (
     <section className="border-t border-border bg-secondary/10 py-16 sm:py-24 lg:py-28 overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
@@ -36,7 +41,7 @@ export function ShopTrending() {
               <div className="flex items-center gap-2">
                 <Instagram className="h-3.5 w-3.5 text-accent" strokeWidth={2.5} />
                 <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
-                  As Worn By
+                  The Collection
                 </p>
               </div>
               <h2
@@ -49,7 +54,7 @@ export function ShopTrending() {
                 Shop Trending.
               </h2>
               <p className="font-sans text-sm leading-relaxed text-muted-foreground mt-1">
-                Real clients. Real outfits. See how our community is styling their Sernas pieces across Ghana and beyond.
+                Explore trending shoes, bags and apparel from Sernas.
               </p>
             </div>
 
@@ -63,13 +68,25 @@ export function ShopTrending() {
           </div>
         </Reveal>
 
-        {/* Masonry Grid */}
+        {trending.length > 0 && (
+          <div className="mb-14 sm:mb-20 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-8 sm:gap-x-6 sm:gap-y-12">
+            {trending.map((product) => <ProductCard key={product.id} product={product} />)}
+          </div>
+        )}
+
+        <div className="mb-6 sm:mb-8">
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">As Worn By</p>
+          <h3 className="mt-2 font-sans text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-foreground">Sernas in Style</h3>
+          <p className="mt-2 font-sans text-sm leading-relaxed text-muted-foreground">See how our clients style their Sernas pieces.</p>
+        </div>
+
+        {/* Client looks */}
         <Reveal delay={80}>
           <div className="[column-count:2] sm:[column-count:3] [column-gap:12px] sm:[column-gap:16px]">
             {CLIENT_LOOKS.map((look) => (
               <Link
                 key={look.id}
-                to="/collection?category=trending"
+                to="/collection"
                 className="group relative block mb-3 sm:mb-4 overflow-hidden break-inside-avoid bg-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 aria-label={look.alt}
               >

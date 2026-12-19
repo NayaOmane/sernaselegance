@@ -24,7 +24,7 @@ export function Hero() {
       <div className="relative z-10 flex h-full min-h-[90vh] md:min-h-screen flex-col items-center justify-center gap-8 px-6 text-center">
         <div className="flex flex-col items-center gap-4">
           <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.32em] text-white/70">
-            Curated Style · Nationwide Delivery
+            Sernas · Ghana
           </p>
           <h1
             className="font-sans font-extrabold uppercase tracking-tight text-white"
@@ -33,7 +33,7 @@ export function Hero() {
               lineHeight: 0.95,
             }}
           >
-            SERNAS
+            Shoes, Bags &amp; Apparel
           </h1>
           <p
             className="max-w-md font-sans font-normal text-white/75"
@@ -41,7 +41,7 @@ export function Hero() {
               fontSize: "clamp(0.9rem, 1.2vw, 1.1rem)",
             }}
           >
-            Curated for distinction. Delivered across all 16 regions of Ghana.
+            Discover styles for everyday wear and special occasions. Delivery available across all 16 regions of Ghana.
           </p>
         </div>
 

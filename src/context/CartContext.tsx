@@ -52,7 +52,7 @@ function cartReducer(state: CartState, action: CartAction): CartState {
       };
 
     case "ADD_ITEM": {
-      const { product, size, color, quantity = 1, openDrawer = true } = action.payload;
+      const { product, size, color, quantity = 1, openDrawer = false } = action.payload;
       const itemId = `${product.id}-${size}-${color}`;
       const existingIndex = state.items.findIndex((item) => item.id === itemId);
 
@@ -197,7 +197,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     size: number,
     color: string,
     quantity = 1,
-    openDrawer = true
+    openDrawer = false
   ) => {
     dispatch({
       type: "ADD_ITEM",

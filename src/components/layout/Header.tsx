@@ -11,8 +11,25 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:h-16 sm:px-8">
-        <Link to="/" className="font-sans font-extrabold uppercase tracking-tight text-base sm:text-lg">
+      <div className="relative mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 sm:h-16 sm:px-8">
+        {/* Mobile Hamburger Toggle (Left) */}
+        <button
+          id="mobile-menu-trigger"
+          onClick={() => setMobileMenuOpen(true)}
+          aria-label="Open navigation menu"
+          aria-haspopup="dialog"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation-dialog"
+          className="inline-flex h-9 w-9 items-center justify-center border border-border text-foreground/80 hover:text-foreground hover:border-foreground transition-colors lg:hidden cursor-pointer"
+        >
+          <Menu className="h-4.5 w-4.5" />
+        </button>
+
+        {/* Brand Name (Centered on mobile, left on desktop) */}
+        <Link
+          to="/"
+          className="absolute left-1/2 -translate-x-1/2 font-sans font-extrabold uppercase tracking-tight text-base sm:text-lg lg:static lg:translate-x-0"
+        >
           {BRAND_NAME}
         </Link>
 
@@ -57,7 +74,7 @@ export function Header() {
           </Link>
         </nav>
 
-        {/* Right Actions / Cart & Mobile Menu */}
+        {/* Right Actions / Cart */}
         <div className="flex items-center gap-2.5 sm:gap-4">
           {/* Cart Drawer Trigger */}
           <button
@@ -74,19 +91,6 @@ export function Header() {
             <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-bold text-background">
               {totalItems}
             </span>
-          </button>
-
-          {/* Hamburger toggle button */}
-          <button
-            id="mobile-menu-trigger"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open navigation menu"
-            aria-haspopup="dialog"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation-dialog"
-            className="inline-flex h-9 w-9 items-center justify-center border border-border text-foreground/80 hover:text-foreground hover:border-foreground transition-colors lg:hidden cursor-pointer"
-          >
-            <Menu className="h-4.5 w-4.5" />
           </button>
         </div>
       </div>

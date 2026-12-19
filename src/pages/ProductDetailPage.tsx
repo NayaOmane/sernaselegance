@@ -61,8 +61,18 @@ export function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [quantity, setQuantity] = useState<number>(1);
   const [error, setError] = useState<string>("");
+  const [addedFeedback, setAddedFeedback] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
+  const addedTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setAddedFeedback(false);
+    return () => {
+      if (addedTimerRef.current !== null) window.clearTimeout(addedTimerRef.current);
+      addedTimerRef.current = null;
+    };
+  }, [productId]);
 
   const ctaSectionRef = useRef<HTMLDivElement>(null);
   const sizeSelectorRef = useRef<HTMLDivElement>(null);
@@ -156,7 +166,10 @@ export function ProductDetailPage() {
       return;
     }
     setError("");
-    addItem(product, selectedSize, activeColor, quantity, true);
+    addItem(product, selectedSize, activeColor, quantity, false);
+    setAddedFeedback(true);
+    if (addedTimerRef.current !== null) window.clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = window.setTimeout(() => setAddedFeedback(false), 1800);
   };
 
   const handleBuyNow = () => {
@@ -177,6 +190,9 @@ export function ProductDetailPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-8 sm:py-12 lg:py-16">
+      <span role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+        {addedFeedback ? "Added to Bag" : ""}
+      </span>
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="mb-8">
         <ol className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
@@ -343,7 +359,7 @@ export function ProductDetailPage() {
                     className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                    Add Pre-Order to Bag
+                    {addedFeedback ? "Added to Bag" : "Add Pre-Order to Bag"}
                   </button>
 
                   <button
@@ -367,7 +383,7 @@ export function ProductDetailPage() {
                     className="w-full inline-flex items-center justify-center gap-2 border border-foreground bg-foreground px-6 py-4 text-xs font-bold uppercase tracking-[0.22em] text-background transition-all duration-200 hover:bg-accent hover:border-accent cursor-pointer shadow-sm"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                    Add to Shopping Bag
+                    {addedFeedback ? "Added to Bag" : "Add to Shopping Bag"}
                   </button>
 
                   <button
@@ -766,7 +782,7 @@ export function ProductDetailPage() {
             >
               <ShoppingBag className="h-3.5 w-3.5" />
               <span>
-                {selectedPreorder ? "Add Pre-Order" : "Add to Bag"}
+                {addedFeedback ? "Added to Bag" : selectedPreorder ? "Add Pre-Order" : "Add to Bag"}
               </span>
             </button>
 

@@ -23,7 +23,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     if (isOpen) {
       setMounted(true);
       // Two nested RAFs: first ensures the element is painted at
-      // translateX(100%), the second flips visible so the transition runs.
+      // translateX(-100%), the second flips visible so the transition runs.
       const raf1 = requestAnimationFrame(() => {
         const raf2 = requestAnimationFrame(() => setVisible(true));
         return () => cancelAnimationFrame(raf2);
@@ -57,16 +57,16 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         aria-hidden="true"
       />
 
-      {/* Slide-out panel — translates from right */}
+      {/* Slide-out panel — translates from left */}
       <div
         ref={dialogRef}
         id="mobile-navigation-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="mobile-navigation-title"
-        className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col justify-between bg-background border-l border-border p-6 shadow-md"
+        className="fixed inset-y-0 left-0 z-50 flex w-full max-w-xs flex-col justify-between bg-background border-r border-border p-6 shadow-md"
         style={{
-          transform: visible ? "translateX(0)" : "translateX(100%)",
+          transform: visible ? "translateX(0)" : "translateX(-100%)",
           transition: "transform 500ms cubic-bezier(0.16, 1, 0.3, 1)",
         }}
       >

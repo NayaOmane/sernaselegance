@@ -1,3 +1,5 @@
+import { checkStorefrontHealth, processOperationsAlerts, reportMonitoringFailure } from './monitor.js'
+
 const ENDPOINT = 'https://shopsernas.com/api/internal/reconcile-inventory'
 
 export async function reconcileInventory(env, fetcher = fetch) {
@@ -25,7 +27,19 @@ export async function reconcileInventory(env, fetcher = fetch) {
 
 export default {
   async scheduled(_controller, env) {
-    const result = await reconcileInventory(env)
-    console.log('inventory_reconciliation_completed', JSON.stringify(result))
+    const healthOk = await checkStorefrontHealth()
+    let reconciliationOk = false
+    try {
+      const result = await reconcileInventory(env)
+      console.log('inventory_reconciliation_completed', JSON.stringify(result))
+      reconciliationOk = !result.actions.verification_unavailable && !result.actions.review_required_mismatch
+    } catch {
+      console.error('inventory_reconciliation_failed')
+    }
+    try {
+      await processOperationsAlerts(env, healthOk, reconciliationOk)
+    } catch {
+      await reportMonitoringFailure(env)
+    }
   },
 }

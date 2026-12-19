@@ -9,3 +9,11 @@ crons = ["*/5 * * * *"]
 
 [observability]
 enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "the-leather-dispatch-production"
+database_id = "642d7fd8-1d2d-45b4-a0aa-0d46bf43cb3c"
+
+[[send_email]]
+name = "ALERT_EMAIL"

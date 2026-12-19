@@ -1,6 +1,7 @@
 import { classifySignedWebhookEvent, isUuid } from '../lib/payment-verification.js'
 import { bodyTextIsTooLarge, declaredBodyIsTooLarge } from '../lib/request-size.js'
 import { errorType, getRequestId, logEvent } from '../lib/observability.js'
+import { recordPaymentAlert } from '../lib/operations-alerts.js'
 
 const MAX_WEBHOOK_BODY_BYTES = 32 * 1024
 
@@ -33,6 +34,7 @@ export async function onRequestPost({ request, env, data }) {
     inserted = await recordWebhookEvent(env.DB, classified)
   } catch (error) {
     logEvent('error', 'webhook_processing_failed', { requestId, orderId: isUuid(orderId) ? orderId : null, errorType: errorType(error) })
+    await recordPaymentAlert(env.DB, 'webhook_processing_failed')
     return text('Temporary webhook failure', 500, requestId)
   }
   if (!inserted) {
@@ -43,6 +45,7 @@ export async function onRequestPost({ request, env, data }) {
 
   if (classified.outcome !== 'accepted') {
     logEvent(classified.outcome === 'rejected' ? 'error' : 'warn', 'webhook_not_accepted', { requestId, eventType: classified.eventType, outcome: classified.outcome, orderId: classified.orderId, reference: classified.reference })
+    if (classified.outcome === 'rejected') await recordPaymentAlert(env.DB, 'webhook_payment_rejected')
     return text('OK', 200, requestId)
   }
 
@@ -52,6 +55,7 @@ export async function onRequestPost({ request, env, data }) {
     ).bind(order.id, classified.payment.reference, classified.payment.amount, classified.payment.currency).run()
   } catch (error) {
     logEvent('error', 'webhook_payment_update_failed', { requestId, orderId: classified.orderId, reference: classified.reference, errorType: errorType(error) })
+    await recordPaymentAlert(env.DB, 'webhook_payment_update_failed')
     return text('Temporary webhook failure', 500, requestId)
   }
 

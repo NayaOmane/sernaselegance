@@ -5,6 +5,7 @@ import { consumeRateLimit } from '../lib/rate-limit.js'
 import { hashReceiptToken, receiptTokenMatches } from '../lib/receipt-access.js'
 import { errorType, getRequestId, logEvent } from '../lib/observability.js'
 import { inventoryCheckoutEnabled, inventoryScope, planInventoryCheckout, reservationStatements } from '../lib/inventory-checkout.js'
+import { buildPaystackMetadata } from '../lib/paystack-metadata.js'
 
 const MAX_CHECKOUT_BODY_BYTES = 32 * 1024
 const CHECKOUT_LIMIT_PER_MINUTE = 5
@@ -91,8 +92,8 @@ export async function onRequestPost({ request, env, data }) {
     let payment
     try {
       payment = await initializePaystackPayment({
-        secret: env.PAYSTACK_SECRET_KEY, request, orderId, email: delivery.email,
-        amountPesewas: totalPesewas, fulfilmentType: order.fulfilmentType, dispatchWindow: order.dispatchWindow, receiptToken,
+        secret: env.PAYSTACK_SECRET_KEY, request, orderId, delivery, order,
+        amountPesewas: totalPesewas, receiptToken,
         ...(inventoryEnabled ? { reference: orderId } : {}),
       })
     } catch (error) {
@@ -148,15 +149,15 @@ async function findExistingCheckout(db, idempotencyKey, receiptToken) {
   throw new Error('This checkout is still being prepared. Please wait a moment and try again.')
 }
 
-async function initializePaystackPayment({ secret, request, orderId, email, amountPesewas, fulfilmentType, dispatchWindow, receiptToken, reference: requestedReference }) {
+async function initializePaystackPayment({ secret, request, orderId, delivery, order, amountPesewas, receiptToken, reference: requestedReference }) {
   const callbackUrl = new URL('/order-confirmation?order=' + encodeURIComponent(orderId) + '&receipt=' + encodeURIComponent(receiptToken), request.url).toString()
   const response = await fetch('https://api.paystack.co/transaction/initialize', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + secret, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      email, amount: amountPesewas, currency: 'GHS', callback_url: callbackUrl,
+      email: delivery.email, amount: amountPesewas, currency: 'GHS', callback_url: callbackUrl,
       ...(requestedReference ? { reference: requestedReference } : {}),
-      metadata: { order_ref: orderId, fulfilment_type: fulfilmentType, dispatch_window: dispatchWindow },
+      metadata: buildPaystackMetadata({ orderId, delivery, order }),
     }),
   })
   const data = await response.json().catch(() => null)

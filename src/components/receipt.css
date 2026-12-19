@@ -56,6 +56,8 @@
   .sernas-receipt li { gap: 9px; font-size: 13px; }
   .sernas-receipt img { width: 44px; height: 52px; }
 }
+.sernas-receipt .receipt-next-step { margin-top: 8px; font-weight: 600; }
 @media print {
+  .sernas-receipt .receipt-next-step { display: none; }
   .sernas-receipt { padding: 0; border: none; box-shadow: none; }
 }

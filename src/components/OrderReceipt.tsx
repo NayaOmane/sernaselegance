@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Check, MessageCircle, Printer } from "lucide-react";
+import { Check, Printer } from "lucide-react";
 import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { BRAND_NAME } from "@/lib/constants";
 import { formatGHS } from "@/lib/utils";
@@ -69,6 +69,11 @@ export function OrderReceipt({ order }: { order: ReceiptDetails }) {
         </header>
         <h1>Payment confirmed</h1>
         <p>Thank you{order.purchaserName ? ", " + order.purchaserName : ""}. We’ve received your order.</p>
+        {order.whatsappReceiptUrl && (
+          <p className="receipt-next-step">
+            Please send your delivery details to Sernas via WhatsApp to help us process your order.
+          </p>
+        )}
         <dl>
           {date && <div><dt>Paid on</dt><dd>{date}</dd></div>}
           <div><dt>Order reference</dt><dd>{order.id}</dd></div>
@@ -100,16 +105,23 @@ export function OrderReceipt({ order }: { order: ReceiptDetails }) {
           Keep your order reference handy if you need help.
         </footer>
       </article>
-      <div className="mt-6 flex flex-col items-center gap-4 text-center print:hidden">
-        {order.whatsappReceiptUrl && (
-          <div className="w-full">
-            <a href={order.whatsappReceiptUrl} target="_blank" rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 bg-foreground px-3 py-4 text-sm font-semibold text-background hover:bg-accent">
-              <MessageCircle size={18} aria-hidden /> Send delivery details to Sernas
-            </a>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Review your order, phone number and address in WhatsApp, then tap Send.</p>
-          </div>
-        )}
+      {order.whatsappReceiptUrl && (
+        <div className="sticky bottom-0 z-20 -mx-3 border-t border-border bg-background px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-center shadow-[0_-4px_16px_#00000008] sm:mx-0 sm:px-4 print:hidden">
+          <a href={order.whatsappReceiptUrl} target="_blank" rel="noopener noreferrer"
+            aria-describedby="whatsapp-instructions"
+            className="flex items-center justify-center gap-2 bg-foreground px-3 py-4 text-sm font-semibold text-background hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2">
+            <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="currentColor" aria-hidden="true">
+              <path fillRule="evenodd" d="M12 1a11 11 0 1 1-5.3 20.64L1 23l1.48-5.48A11 11 0 0 1 12 1Zm0 2a9 9 0 0 0-7.6 13.82l.22.36-.84 3.1 3.23-.77.35.2A9 9 0 1 0 12 3Z" />
+              <path d="M8.4 6.8c-.5 0-1.7 1.1-1.7 2.7 0 2.6 4.1 7.6 8.2 7.6 1.2 0 2.5-.9 2.6-2.3 0-.4-.1-.5-.5-.7l-2.4-1.2c-.4-.2-.6-.1-.8.2l-1 1.2c-.2.2-.4.2-.7.1a8.4 8.4 0 0 1-3.1-3c-.2-.3-.1-.5.1-.7l.8-1c.2-.3.2-.5.1-.8l-.8-1.8c-.1-.3-.4-.3-.8-.3Z" />
+            </svg>
+            Send delivery details to Sernas
+          </a>
+          <p id="whatsapp-instructions" className="mt-2 text-xs text-muted-foreground">
+            Review your details in WhatsApp, then tap Send.
+          </p>
+        </div>
+      )}
+      <div className="mt-3 text-center print:hidden">
         <button type="button" onClick={printReceipt} className="inline-flex items-center gap-2 py-2 text-sm underline underline-offset-4">
           <Printer size={16} aria-hidden /> Print or save as PDF
         </button>

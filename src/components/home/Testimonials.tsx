@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 function StarRating({ rating }: { rating: number }) {
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex items-center gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
@@ -46,12 +46,12 @@ export function Testimonials() {
   ).toFixed(1);
 
   return (
-    <section id="reviews" className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-16 sm:py-24 lg:py-28">
+    <section id="reviews" className="scroll-mt-20 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-16 sm:py-24 lg:py-28">
       <Reveal>
         <div className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col items-start gap-2.5 max-w-xl">
             <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-accent">
-              Verified Customers
+              Customer Reviews
             </p>
             <h2
               className="font-sans font-extrabold uppercase tracking-tight text-foreground"
@@ -60,10 +60,10 @@ export function Testimonials() {
                 lineHeight: 1.05,
               }}
             >
-              Real People. Real Pairs.
+              The Sernas Experience.
             </h2>
             <p className="font-sans text-sm leading-relaxed text-muted-foreground mt-1">
-              Read authentic feedback from customers across Ghana after secure payment and courier delivery.
+              Read what customers across Ghana have shared about their Sernas orders.
             </p>
           </div>
           <div className="flex items-center gap-4 sm:flex-col sm:items-end sm:gap-1 bg-secondary/30 border border-border/60 px-5 py-3.5">
@@ -73,7 +73,7 @@ export function Testimonials() {
             <div className="flex flex-col items-start sm:items-end gap-1">
               <StarRating rating={5} />
               <p className="font-sans text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                {TESTIMONIALS.length} Verified Reviews
+                {TESTIMONIALS.length} Reviews
               </p>
             </div>
           </div>
@@ -86,11 +86,6 @@ export function Testimonials() {
         ))}
       </div>
 
-      <Reveal delay={200}>
-        <p className="mt-8 text-center font-sans text-xs text-muted-foreground sm:mt-10">
-          Reviews verified directly through WhatsApp order follow-ups upon delivery receipt.
-        </p>
-      </Reveal>
     </section>
   );
 }

@@ -62,7 +62,7 @@ export function ShopTrending() {
               to="/collection?category=trending"
               className="hidden sm:inline-flex items-center gap-1.5 border border-border px-4 py-2.5 text-xs uppercase font-medium tracking-wider text-foreground hover:border-foreground hover:bg-foreground hover:text-background transition-all shrink-0"
             >
-              Shop All Pieces
+              Shop Trending
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -114,7 +114,7 @@ export function ShopTrending() {
               to="/collection?category=trending"
               className="inline-flex items-center gap-1.5 border border-foreground bg-foreground px-6 py-3 text-xs font-bold uppercase tracking-[0.22em] text-background hover:bg-accent hover:border-accent transition-all"
             >
-              Shop All Pieces
+              Shop Trending
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

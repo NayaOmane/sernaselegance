@@ -74,7 +74,7 @@ export function ProductSearch({ onClose }: { onClose: () => void }) {
               setQuery(event.target.value);
               setExpanded(false);
             }}
-            className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none"
+            className="min-w-0 flex-1 bg-transparent py-3 text-[16px] outline-none"
           />
         </div>
         {!query.trim() ? (

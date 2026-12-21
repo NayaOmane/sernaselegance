@@ -15,7 +15,7 @@ export function ProductCard({ product }: ProductCardProps) {
         to={`/collection/${product.id}`}
         className="relative aspect-square sm:aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3] block focus-visible:ring-2 focus-visible:ring-accent outline-none"
       >
-        {product.isSoldOut && <span className="absolute left-3 top-3 z-10 bg-foreground px-3 py-1 text-xs font-semibold uppercase text-background">Sold out</span>}
+        {product.isSoldOut && <span className="absolute left-3 top-3 z-10 bg-red-700 px-3 py-1 text-xs font-semibold uppercase text-white">Sold out</span>}
         <img
           src={product.image}
           alt={product.name}

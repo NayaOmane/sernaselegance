@@ -352,7 +352,7 @@ export function ProductDetailPage() {
             {/* Actions */}
             <div ref={ctaSectionRef} className="space-y-3 pt-2">
               {product.isSoldOut ? (
-                <p role="status" className="border border-border px-6 py-4 text-center text-sm font-semibold">Sold out</p>
+                <p role="status" className="border border-red-700 bg-red-700 px-6 py-4 text-center text-sm font-semibold text-white">Sold out</p>
               ) : selectedPreorder ? (
                 <>
                   <button

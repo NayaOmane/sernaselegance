@@ -19,6 +19,7 @@ export interface SanityCatalogProduct {
   featureBullets: string[];
   colours: { name: string; swatchHex: string; availability: "in_stock" | "preorder"; sizes?: number[] }[];
   imageUrl: string;
+  isSoldOut?: boolean;
   isNewArrival: boolean;
   isTrending: boolean;
   sortOrder: number;
@@ -35,6 +36,7 @@ const PRODUCT_QUERY = `*[_type == "product" && defined(productId)] | order(sortO
   featureBullets,
   colours[]{name, swatchHex, availability, sizes},
   "imageUrl": images[0].asset->url,
+  isSoldOut,
   isNewArrival,
   isTrending,
   sortOrder

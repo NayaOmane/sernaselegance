@@ -77,6 +77,7 @@ export const product = defineType({
       validation: (rule) => rule.required().min(1),
     }),
     defineField({ name: "images", title: "Product images", type: "array", group: "media", of: [defineArrayMember({ type: "image", options: { hotspot: true }, fields: [defineField({ name: "alt", title: "Alt text", type: "string", validation: (rule) => rule.required() })] })], validation: (rule) => rule.required().min(1).max(12) }),
+    defineField({ name: "isSoldOut", title: "Sold out", type: "boolean", group: "merchandising", initialValue: false, description: "Keep visible in the catalogue and prevent checkout for all colours and sizes." }),
     defineField({ name: "isNewArrival", title: "Show in New Arrivals", type: "boolean", group: "merchandising", initialValue: false }),
     defineField({ name: "isTrending", title: "Show in Trending", type: "boolean", group: "merchandising", initialValue: false }),
     defineField({ name: "sortOrder", title: "Storefront order", type: "number", group: "merchandising", initialValue: 100, validation: (rule) => rule.required().integer().min(0).max(10000) }),

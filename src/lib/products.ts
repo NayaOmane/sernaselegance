@@ -55,6 +55,7 @@ export interface Product {
   image: string;
   colors: ProductColor[];
   details?: ProductDetails;
+  isSoldOut?: boolean;
   isNewArrival?: boolean;
   isTrending?: boolean;
 }

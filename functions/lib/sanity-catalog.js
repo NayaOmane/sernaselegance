@@ -9,6 +9,7 @@ const COMMERCE_QUERY = `*[_type == "product" && defined(productId)] {
   category,
   sizes,
   unitPricePesewas,
+  isSoldOut,
   colours[]{name, availability, sizes}
 }`
 
@@ -76,6 +77,7 @@ export async function fetchSanityCommerceCatalog() {
         category: product.category.trim(),
         sizes: product.sizes,
         unitPricePesewas: product.unitPricePesewas,
+        isSoldOut: product.isSoldOut === true,
         colors: colours,
       }
     })

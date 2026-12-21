@@ -55,6 +55,7 @@ export function ProductCatalogProvider({ children }: { children: ReactNode }) {
             description: document.description,
             bullets: document.featureBullets || [],
           },
+          isSoldOut: Boolean(document.isSoldOut),
           isNewArrival: Boolean(document.isNewArrival),
           isTrending: Boolean(document.isTrending),
         }));

@@ -159,7 +159,7 @@ export function ProductDetailPage() {
   }
 
   const handleAddToCart = () => {
-    if (inventory.loading || inventory.failed) return;
+    if (product.isSoldOut || inventory.loading || inventory.failed) return;
     if (selectedSize === null) {
       setError("Please select your size before adding to bag.");
       sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -173,7 +173,7 @@ export function ProductDetailPage() {
   };
 
   const handleBuyNow = () => {
-    if (inventory.loading || inventory.failed) return;
+    if (product.isSoldOut || inventory.loading || inventory.failed) return;
     if (selectedSize === null) {
       setError("Please select your size before checkout.");
       sizeSelectorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -276,7 +276,7 @@ export function ProductDetailPage() {
 
             {/* Size Selector */}
             <div ref={sizeSelectorRef}>
-              <SizeSelector
+              {!product.isSoldOut && <SizeSelector
                 category={product.category}
                 sizes={variantSizes(product, activeColor)}
                 selectedSize={selectedSize}
@@ -285,9 +285,9 @@ export function ProductDetailPage() {
                   setError("");
                 }}
                 error={error}
-              />
+              />}
               <div role="status" aria-live="polite" className="mt-2">
-                  {selectedSize !== null && !inventory.loading && !inventory.failed && (
+                  {!product.isSoldOut && selectedSize !== null && !inventory.loading && !inventory.failed && (
                   <p className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${selectedPreorder ? "bg-amber-500" : "bg-emerald-600"}`} />
                     <span>
@@ -351,7 +351,9 @@ export function ProductDetailPage() {
 
             {/* Actions */}
             <div ref={ctaSectionRef} className="space-y-3 pt-2">
-              {selectedPreorder ? (
+              {product.isSoldOut ? (
+                <p role="status" className="border border-border px-6 py-4 text-center text-sm font-semibold">Sold out</p>
+              ) : selectedPreorder ? (
                 <>
                   <button
                     type="button"

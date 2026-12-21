@@ -325,7 +325,7 @@ export function getCatalogProduct(productId, catalog = COMMERCE_PRODUCTS) {
 
 export function resolveVariant({ productId, size, colour, quantity }, catalog = COMMERCE_PRODUCTS) {
   const product = getCatalogProduct(productId, catalog)
-  if (!product) throw new Error('One of the selected products is no longer available.')
+  if (!product || product.isSoldOut === true) throw new Error('One of the selected products is no longer available.')
 
   const sizeEu = Number(size)
   if (size == null || size === '' || !Number.isInteger(sizeEu) || !variantSizes(product, colour).includes(sizeEu)) {

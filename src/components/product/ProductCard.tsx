@@ -15,6 +15,7 @@ export function ProductCard({ product }: ProductCardProps) {
         to={`/collection/${product.id}`}
         className="relative aspect-square sm:aspect-[4/5] w-full overflow-hidden bg-[#F1ECE3] block focus-visible:ring-2 focus-visible:ring-accent outline-none"
       >
+        {product.isSoldOut && <span className="absolute left-3 top-3 z-10 bg-foreground px-3 py-1 text-xs font-semibold uppercase text-background">Sold out</span>}
         <img
           src={product.image}
           alt={product.name}
@@ -67,7 +68,7 @@ export function ProductCard({ product }: ProductCardProps) {
         to={`/collection/${product.id}`}
         className="mt-3 sm:mt-5 inline-flex items-center justify-center border border-foreground bg-foreground px-3 py-2.5 sm:px-5 sm:py-3 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] sm:tracking-[0.22em] text-background transition-colors hover:bg-accent hover:border-accent text-center"
       >
-        Select Size &amp; Buy
+        {product.isSoldOut ? "View Product" : "Select Size & Buy"}
       </Link>
     </article>
   );

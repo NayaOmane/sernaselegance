@@ -6,6 +6,7 @@ import { Layout } from "@/components/layout/Layout";
 import { HomePage } from "@/pages/HomePage";
 
 const CollectionPage = lazy(async () => ({ default: (await import("@/pages/CollectionPage")).CollectionPage }));
+const SearchPage = lazy(async () => ({ default: (await import("@/pages/SearchPage")).SearchPage }));
 const ProductDetailPage = lazy(async () => ({ default: (await import("@/pages/ProductDetailPage")).ProductDetailPage }));
 const CartPage = lazy(async () => ({ default: (await import("@/pages/CartPage")).CartPage }));
 const CheckoutPage = lazy(async () => ({ default: (await import("@/pages/CheckoutPage")).CheckoutPage }));
@@ -33,6 +34,7 @@ export function App() {
             <Route element={<Layout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/collection" element={<CollectionPage />} />
+              <Route path="/search" element={<SearchPage />} />
               <Route path="/collection/:productId" element={<ProductDetailPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/checkout" element={<CheckoutPage />} />

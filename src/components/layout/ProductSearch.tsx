@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Search, X } from "lucide-react";
 import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { searchProducts } from "@/lib/productSearch";
@@ -8,6 +8,7 @@ import { formatGHS } from "@/lib/utils";
 import { isColorInStock } from "@/lib/products";
 
 export function ProductSearch({ onClose }: { onClose: () => void }) {
+  const navigate = useNavigate();
   const { products, newPieces } = useProductCatalog();
   const [query, setQuery] = useState("");
   const [expanded, setExpanded] = useState(false);
@@ -69,7 +70,15 @@ export function ProductSearch({ onClose }: { onClose: () => void }) {
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex items-center gap-3 border border-border px-3 focus-within:border-foreground">
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!query.trim()) return;
+            navigate(`/search?${new URLSearchParams({ q: query.trim() })}`);
+            onClose();
+          }}
+          className="flex items-center gap-3 border border-border px-3 focus-within:border-foreground"
+        >
           <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <input
             ref={inputRef}
@@ -83,7 +92,7 @@ export function ProductSearch({ onClose }: { onClose: () => void }) {
             }}
             className="min-w-0 flex-1 bg-transparent py-3 text-[16px] outline-none"
           />
-        </div>
+        </form>
         {!query.trim() ? (
           <div className="mt-6">
             <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -144,6 +153,13 @@ export function ProductSearch({ onClose }: { onClose: () => void }) {
                 Try a different name, category or colour.
               </p>
             )}
+            <Link
+              to={`/search?${new URLSearchParams({ q: query.trim() })}`}
+              onClick={onClose}
+              className="mb-2 inline-block text-sm font-semibold underline underline-offset-4 hover:text-accent"
+            >
+              View search results and filters
+            </Link>
             <ul className="divide-y divide-border">
               {(expanded ? results : results.slice(0, 8)).map((product) => (
                 <li key={product.id}>

@@ -22,6 +22,7 @@ function sizeBadge(product: Product) {
 export function NewPieces() {
   const { newArrivals } = useProductCatalog();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const homepageArrivals = newArrivals.filter((product) => !product.isSoldOut).slice(0, 10);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -32,6 +33,8 @@ export function NewPieces() {
       });
     }
   };
+
+  if (!homepageArrivals.length) return null;
 
   return (
     <section className="border-t border-border bg-background py-16 sm:py-24 lg:py-28 overflow-hidden">
@@ -89,7 +92,7 @@ export function NewPieces() {
           ref={scrollContainerRef}
           className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-none snap-x snap-mandatory pb-4 pt-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {newArrivals.map((product) => (
+          {homepageArrivals.map((product) => (
             <div
               key={product.id}
               className="w-[280px] sm:w-[320px] lg:w-[340px] shrink-0 snap-start flex flex-col justify-between"

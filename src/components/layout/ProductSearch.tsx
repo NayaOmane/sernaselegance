@@ -17,6 +17,13 @@ export function ProductSearch({ onClose }: { onClose: () => void }) {
     () => searchProducts([...products, ...newPieces], query),
     [products, newPieces, query],
   );
+  const suggestions = useMemo(
+    () =>
+      [...products, ...newPieces]
+        .filter((product) => product.isTrending && !product.isSoldOut)
+        .slice(0, 5),
+    [products, newPieces],
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -94,6 +101,36 @@ export function ProductSearch({ onClose }: { onClose: () => void }) {
                 </button>
               ))}
             </div>
+            {suggestions.length > 0 && (
+              <div className="mt-6">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                  Trending products
+                </p>
+                <ul className="divide-y divide-border">
+                  {suggestions.map((product) => (
+                    <li key={product.id}>
+                      <button
+                        type="button"
+                        onClick={() => setQuery(product.name)}
+                        className="flex w-full items-center gap-3 py-2 text-left hover:text-accent"
+                      >
+                        <img
+                          src={product.image}
+                          alt=""
+                          loading="lazy"
+                          className="h-10 w-9 bg-secondary object-cover"
+                        />
+                        <span className="text-sm font-medium">{product.name}</span>
+                        <Search
+                          className="ml-auto h-3.5 w-3.5 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         ) : (
           <div className="mt-5">

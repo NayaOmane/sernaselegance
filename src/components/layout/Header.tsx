@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, ShoppingBag } from "lucide-react";
+import { Menu, Search, ShoppingBag } from "lucide-react";
 import { BRAND_NAME } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
 import { MobileMenu } from "./MobileMenu";
+import { ProductSearch } from "./ProductSearch";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { totalItems, isOpen: isCartOpen, openCart } = useCart();
 
   return (
@@ -76,6 +78,18 @@ export function Header() {
 
         {/* Right Actions / Cart */}
         <div className="flex items-center gap-2.5 sm:gap-4">
+          <button
+            id="product-search-trigger"
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Search products"
+            aria-haspopup="dialog"
+            aria-expanded={searchOpen}
+            aria-controls="product-search-dialog"
+            className="inline-flex h-9 w-9 items-center justify-center border border-border text-foreground hover:border-foreground transition-colors cursor-pointer"
+          >
+            <Search className="h-4 w-4" />
+          </button>
           {/* Cart Drawer Trigger */}
           <button
             id="cart-drawer-trigger"
@@ -95,10 +109,8 @@ export function Header() {
         </div>
       </div>
 
-      <MobileMenu
-        isOpen={mobileMenuOpen}
-        onClose={() => setMobileMenuOpen(false)}
-      />
+      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
+      {searchOpen && <ProductSearch onClose={() => setSearchOpen(false)} />}
     </header>
   );
 }

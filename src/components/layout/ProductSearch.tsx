@@ -156,7 +156,7 @@ export function ProductSearch({ onClose }: { onClose: () => void }) {
             <Link
               to={`/search?${new URLSearchParams({ q: query.trim() })}`}
               onClick={onClose}
-              className="mb-2 inline-block text-sm font-semibold underline underline-offset-4 hover:text-accent"
+              className="mb-2 inline-block font-sans text-sm font-semibold underline underline-offset-4 hover:text-accent"
             >
               View search results and filters
             </Link>

@@ -78,7 +78,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               id="mobile-navigation-title"
               to="/"
               onClick={onClose}
-              className="font-serif text-base tracking-[0.2em] font-semibold uppercase text-foreground"
+              className="font-sans text-base tracking-[0.2em] font-semibold uppercase text-foreground"
             >
               {BRAND_NAME}
             </Link>

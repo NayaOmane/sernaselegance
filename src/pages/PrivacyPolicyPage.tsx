@@ -21,7 +21,7 @@ export function PrivacyPolicyPage() {
               <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-accent mb-3">
                 Legal &amp; Data Security
               </p>
-              <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
+              <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
                 Privacy Policy
               </h1>
               <p className="mt-4 font-sans text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -94,7 +94,7 @@ export function PrivacyPolicyPage() {
           <div className="lg:col-span-8 space-y-12 text-sm leading-relaxed text-foreground/90">
             {/* Section 1 */}
             <section id="overview" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 1. Overview &amp; Commitment
               </h2>
               <p>
@@ -107,7 +107,7 @@ export function PrivacyPolicyPage() {
 
             {/* Section 2 */}
             <section id="collection" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 2. Information We Collect
               </h2>
               <p>
@@ -143,7 +143,7 @@ export function PrivacyPolicyPage() {
 
             {/* Section 3 */}
             <section id="usage" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 3. Purpose of Processing
               </h2>
               <p>
@@ -187,7 +187,7 @@ export function PrivacyPolicyPage() {
 
             {/* Section 4 */}
             <section id="whatsapp-momo" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 4. Payment Security &amp; Support Channels
               </h2>
               <p>
@@ -205,7 +205,7 @@ export function PrivacyPolicyPage() {
 
             {/* Section 5 */}
             <section id="third-party" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 5. Delivery &amp; Courier Sharing
               </h2>
               <p>
@@ -218,7 +218,7 @@ export function PrivacyPolicyPage() {
 
             {/* Section 6 */}
             <section id="retention" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 6. Storage &amp; Data Retention
               </h2>
               <p>
@@ -231,7 +231,7 @@ export function PrivacyPolicyPage() {
 
             {/* Section 7 */}
             <section id="rights" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 7. Your Rights &amp; Access
               </h2>
               <p>
@@ -246,7 +246,7 @@ export function PrivacyPolicyPage() {
 
             {/* Section 8 */}
             <section id="contact" className="scroll-mt-28 space-y-4 border-t border-border pt-8">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 8. Inquiries &amp; Privacy Officer
               </h2>
               <p>

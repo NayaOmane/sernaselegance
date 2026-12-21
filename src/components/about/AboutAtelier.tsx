@@ -84,7 +84,7 @@ export function AboutAtelier() {
                     </p>
                     <p className="text-xs text-[#FAF8F5]/60">Founder & Curator</p>
                   </div>
-                  <div className="h-10 w-10 rounded-full border border-white/20 flex items-center justify-center font-serif text-lg font-bold">
+                  <div className="h-10 w-10 rounded-full border border-white/20 flex items-center justify-center font-sans text-lg font-bold">
                     FL
                   </div>
                 </div>

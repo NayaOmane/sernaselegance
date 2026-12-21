@@ -21,7 +21,7 @@ export function RefundPolicyPage() {
               <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-accent mb-3">
                 Customer Guarantee &amp; Returns
               </p>
-              <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
+              <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
                 Refund &amp; Return Policy
               </h1>
               <p className="mt-4 font-sans text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -88,7 +88,7 @@ export function RefundPolicyPage() {
           <main className="lg:col-span-8 space-y-12 text-sm leading-relaxed text-muted-foreground">
             {/* Section 1 */}
             <div id="eligibility" className="scroll-mt-28 space-y-4 border-b border-border pb-10">
-              <div className="flex items-center gap-2 text-foreground font-serif text-xl sm:text-2xl font-semibold">
+              <div className="flex items-center gap-2 text-foreground font-sans text-xl sm:text-2xl font-semibold">
                 <ShieldCheck className="h-5 w-5 text-accent" />
                 <h2>1. Return &amp; Refund Eligibility</h2>
               </div>
@@ -122,7 +122,7 @@ export function RefundPolicyPage() {
 
             {/* Section 2 */}
             <div id="timeframe" className="scroll-mt-28 space-y-4 border-b border-border pb-10">
-              <div className="flex items-center gap-2 text-foreground font-serif text-xl sm:text-2xl font-semibold">
+              <div className="flex items-center gap-2 text-foreground font-sans text-xl sm:text-2xl font-semibold">
                 <Clock className="h-5 w-5 text-accent" />
                 <h2>2. 24-Hour Inspection &amp; Notice Window</h2>
               </div>
@@ -136,7 +136,7 @@ export function RefundPolicyPage() {
 
             {/* Section 3 */}
             <div id="delivery-timelines" className="scroll-mt-28 space-y-4 border-b border-border pb-10">
-              <div className="flex items-center gap-2 text-foreground font-serif text-xl sm:text-2xl font-semibold">
+              <div className="flex items-center gap-2 text-foreground font-sans text-xl sm:text-2xl font-semibold">
                 <Truck className="h-5 w-5 text-accent" />
                 <h2>3. Delivery Timelines</h2>
               </div>
@@ -148,7 +148,7 @@ export function RefundPolicyPage() {
 
             {/* Section 4 */}
             <div id="resolution" className="scroll-mt-28 space-y-4 border-b border-border pb-10">
-              <div className="flex items-center gap-2 text-foreground font-serif text-xl sm:text-2xl font-semibold">
+              <div className="flex items-center gap-2 text-foreground font-sans text-xl sm:text-2xl font-semibold">
                 <RotateCcw className="h-5 w-5 text-accent" />
                 <h2>4. Exchange &amp; Refund Process</h2>
               </div>
@@ -167,7 +167,7 @@ export function RefundPolicyPage() {
 
             {/* Section 5 */}
             <div id="exclusions" className="scroll-mt-28 space-y-4 border-b border-border pb-10">
-              <div className="flex items-center gap-2 text-foreground font-serif text-xl sm:text-2xl font-semibold">
+              <div className="flex items-center gap-2 text-foreground font-sans text-xl sm:text-2xl font-semibold">
                 <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
                 <h2>5. Non-Refundable Situations</h2>
               </div>
@@ -183,7 +183,7 @@ export function RefundPolicyPage() {
 
             {/* Section 6 */}
             <div id="contact" className="scroll-mt-28 space-y-4">
-              <div className="flex items-center gap-2 text-foreground font-serif text-xl sm:text-2xl font-semibold">
+              <div className="flex items-center gap-2 text-foreground font-sans text-xl sm:text-2xl font-semibold">
                 <Phone className="h-5 w-5 text-accent" />
                 <h2>6. How to Submit a Claim</h2>
               </div>

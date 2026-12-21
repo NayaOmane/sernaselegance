@@ -21,7 +21,7 @@ export function TermsPage() {
               <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.25em] text-accent mb-3">
                 Customer Agreement
               </p>
-              <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
+              <h1 className="font-sans text-3xl sm:text-5xl font-bold tracking-tight text-foreground">
                 Terms of Service
               </h1>
               <p className="mt-4 font-sans text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -94,7 +94,7 @@ export function TermsPage() {
           <div className="lg:col-span-8 space-y-12 text-sm leading-relaxed text-foreground/90">
             {/* Section 1 */}
             <section id="acceptance" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 1. Acceptance of Terms
               </h2>
               <p>
@@ -104,7 +104,7 @@ export function TermsPage() {
 
             {/* Section 2 */}
             <section id="craft" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 2. Genuine Leather &amp; Sizing Standard
               </h2>
               <p>
@@ -122,7 +122,7 @@ export function TermsPage() {
 
             {/* Section 3 */}
             <section id="ordering" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 3. Order Placement
               </h2>
               <p>
@@ -143,7 +143,7 @@ export function TermsPage() {
 
             {/* Section 4 */}
             <section id="pricing-payment" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 4. Pricing &amp; Secure Payment Policy
               </h2>
               <p>
@@ -165,7 +165,7 @@ export function TermsPage() {
 
             {/* Section 5 */}
             <section id="fulfillment" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 5. Delivery Timelines
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -198,7 +198,7 @@ export function TermsPage() {
             <section id="exchange-policy" className="scroll-mt-28 space-y-4">
               <div className="flex items-center gap-2">
                 <RefreshCw className="h-5 w-5 text-accent" />
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+                <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                   6. Returns &amp; Refund Policy
                 </h2>
               </div>
@@ -233,7 +233,7 @@ export function TermsPage() {
 
             {/* Section 7 */}
             <section id="cancellations" className="scroll-mt-28 space-y-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 7. Cancellations
               </h2>
               <p>
@@ -246,7 +246,7 @@ export function TermsPage() {
 
             {/* Section 8 */}
             <section id="governing-law" className="scroll-mt-28 space-y-4 border-t border-border pt-8">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-foreground">
+              <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
                 8. Governing Law &amp; Dispute Resolution
               </h2>
               <p>

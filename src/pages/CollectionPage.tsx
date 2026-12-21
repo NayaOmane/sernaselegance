@@ -37,6 +37,8 @@ const SIZE_OPTIONS = [
   { id: "all", label: "All Sizes" },
   { id: "0", label: "One Size" },
   ...[8, 10, 12, 14, 16, 18].map((size) => ({ id: String(size), label: `Size ${size}` })),
+  { id: "35", label: "EU 35" },
+  { id: "36", label: "EU 36" },
   { id: "37", label: "EU 37" },
   { id: "38", label: "EU 38" },
   { id: "39", label: "EU 39" },

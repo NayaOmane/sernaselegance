@@ -27,6 +27,8 @@ test('sizes follow the published product and reject unrelated sizes', () => {
   assert.throws(() => resolveVariant({ productId: 'giselle', size: 41, colour: 'Wine', quantity: 1 }, [flats]))
   assert.deepEqual([...inventoryScope('tote:black:0,jeans:blue:10')], ['tote:black:0', 'jeans:blue:10'])
   assert.deepEqual(productSizes({ category: 'Chunky Loafers' }), [37,38,39,40,41,42,43,44,45])
+  assert.deepEqual(productSizes({ category: 'Chunky Loafers', sizes: [35,37,40] }), [35,37,40])
+  assert.deepEqual([...inventoryScope('valleria:black:35')], ['valleria:black:35'])
 })
 
 test('size migration preserves orders, stock, reservations and payment transitions', () => {
@@ -51,6 +53,11 @@ test('size migration preserves orders, stock, reservations and payment transitio
     assert.equal(db.prepare('SELECT status FROM inventory_reservations').get().status, 'sold')
     assert.equal(db.prepare('SELECT quantity_delta FROM inventory_movements').get().quantity_delta, -1)
     db.exec("INSERT INTO inventory_variants (product_id,colour_key,colour_name,size_eu,on_hand) VALUES ('bag','black','Black',0,5), ('jeans','blue','Blue',10,5)")
+    db.exec(readFileSync(new URL('../../migrations/0010_expand_footwear_sizes.sql', import.meta.url), 'utf8'))
+    db.exec("INSERT INTO inventory_variants (product_id,colour_key,colour_name,size_eu,on_hand) VALUES ('valleria','black','Black',35,1)")
+    assert.equal(db.prepare('SELECT on_hand FROM inventory_variants WHERE product_id = ?').get('shoe').on_hand, 4)
+    assert.equal(db.prepare('SELECT quantity_delta FROM inventory_movements').get().quantity_delta, -1)
+    assert.throws(() => db.exec("INSERT INTO inventory_variants (product_id,colour_key,colour_name,size_eu,on_hand) VALUES ('invalid','black','Black',34,1)"))
     assert.equal(db.prepare('PRAGMA foreign_key_check').all().length, 0)
   } finally { db.close() }
 })

@@ -25,7 +25,7 @@ import { isPreorderColor, isColorInStock } from "@/lib/products";
 import { useProductCatalog } from "@/context/ProductCatalogContext";
 import { formatGHS } from "@/lib/utils";
 import { ProductPrice } from "@/components/product/ProductPrice";
-import { variantSizes, sizeLabel, sizeSystem } from "../../functions/lib/product-sizing.js";
+import { productSizes, variantSizes, sizeLabel, sizeSystem } from "../../functions/lib/product-sizing.js";
 import { BRAND_NAME } from "@/lib/constants";
 import { useCart } from "@/hooks/useCart";
 import { useInventoryAvailability } from "@/hooks/useInventoryAvailability";
@@ -630,7 +630,7 @@ export function ProductDetailPage() {
                     </span>
                   </div>
                   <span className="border border-border px-2 py-0.5 uppercase tracking-[0.16em]">
-                    EU 37–45
+                    {p.sizes?.length ? `EU ${productSizes(p).join(", ")}` : "EU 37–45"}
                   </span>
                 </div>
 

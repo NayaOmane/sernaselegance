@@ -32,11 +32,11 @@ export const product = defineType({
       description: "Select the sizes sold for this product. Bags use One Size automatically. Existing loafer products without sizes retain EU 37–45.",
       hidden: ({ document }) => document?.category === "Bags",
       of: [defineArrayMember({ type: "number" })],
-      options: { layout: "grid", list: [8, 10, 12, 14, 16, 18, 37, 38, 39, 40, 41, 42, 43, 44, 45].map((value) => ({ title: String(value), value })) },
+      options: { layout: "grid", list: [8, 10, 12, 14, 16, 18, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45].map((value) => ({ title: String(value), value })) },
       validation: (rule) => rule.unique().custom((value, context) => {
         const category = (context.document as { category?: string } | undefined)?.category;
         if (!category || category === "Bags") return true;
-        const allowed = category === "Apparel" ? [8, 10, 12, 14, 16, 18] : [37, 38, 39, 40, 41, 42, 43, 44, 45];
+        const allowed = category === "Apparel" ? [8, 10, 12, 14, 16, 18] : [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
         if (!value?.length) return upcomingCategories.includes(category) ? "Select at least one size." : true;
         return value.every((size) => typeof size === "number" && allowed.includes(size)) || "Choose sizes appropriate for the category.";
       }),
@@ -64,7 +64,7 @@ export const product = defineType({
             name: "sizes", title: "Sizes for this colour", type: "array", of: [defineArrayMember({ type: "number" })],
             hidden: ({ document }) => document?.category === "Bags",
             description: "Optional. Leave empty to use all product sizes. Otherwise select a subset of the product sizes.",
-            options: { layout: "grid", list: [8,10,12,14,16,18,37,38,39,40,41,42,43,44,45].map((value) => ({ title: String(value), value })) },
+            options: { layout: "grid", list: [8,10,12,14,16,18,35,36,37,38,39,40,41,42,43,44,45].map((value) => ({ title: String(value), value })) },
             validation: (rule) => rule.unique().custom((value, context) => {
               const doc = context.document as { category?: string; sizes?: number[] } | undefined;
               const allowed = doc?.sizes?.length ? doc.sizes : [37,38,39,40,41,42,43,44,45];

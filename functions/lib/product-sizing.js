@@ -1,6 +1,7 @@
 const LEGACY_FOOTWEAR = ['Mary Jane Platform Loafers', 'Flat Sole Loafers', 'Chunky Loafers', 'Extra Chunky Loafers', 'New Piece']
 const FOOTWEAR = [...LEGACY_FOOTWEAR, 'Shoes', 'Sandals', 'Heels']
-export const EU_SIZES = [37, 38, 39, 40, 41, 42, 43, 44, 45]
+export const EU_SIZES = [35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+const LEGACY_EU_SIZES = EU_SIZES.filter(size => size >= 37)
 export const CLOTHING_SIZES = [8, 10, 12, 14, 16, 18]
 
 export function sizeSystem(category) {
@@ -16,7 +17,7 @@ export function productSizes(product) {
   if (Array.isArray(product?.sizes) && product.sizes.length) {
     return [...new Set(product.sizes.filter((size) => Number.isInteger(size) && allowed.includes(size)))].sort((a, b) => a - b)
   }
-  return LEGACY_FOOTWEAR.includes(product?.category) ? [...EU_SIZES] : []
+  return LEGACY_FOOTWEAR.includes(product?.category) ? [...LEGACY_EU_SIZES] : []
 }
 
 export function variantSizes(product, colourName) {
